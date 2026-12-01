@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T14:21:15+08:00",
-  "sourceSha256": "0dc2f58a439685af2970b4dd28b2e138f1ad4390f83f2d21d794a14d6de0df18",
+  "generatedAt": "2026-12-01T19:55:34+08:00",
+  "sourceSha256": "d2d7dfe1ce10ccd1f5a5ae2b2d5c15bcb8882f951bec32971e342de092414822",
   "dataStartDate": "2021-01-04",
-  "dataEndDate": "2026-11-27",
-  "tradingDays": 1469,
+  "dataEndDate": "2026-11-30",
+  "tradingDays": 1470,
   "counts": {
     "institutions": 8,
     "combos": 44,
-    "cells": 640
+    "cells": 642
   },
   "source": {
     "name": "现券二级成交分机构统计 · 同业存单(NCD)二级净买卖",
@@ -18,13 +18,13 @@
   "pages": [
     {
       "file": "信号扫描_web.html",
-      "bytes": 8716641,
-      "sha256": "33a9165890c1b9207348166a3ba7b6fd142083b65ffc6e32126168c5621bc285"
+      "bytes": 8748610,
+      "sha256": "8990115360fc2882cebd8c142c611433d037ce9957df585578d9e81f441a528f"
     },
     {
       "file": "信号工作台.html",
-      "bytes": 8570413,
-      "sha256": "fa18c0123db6498d9d4e0a135bda897d9841634b1745f16601db42181348583b"
+      "bytes": 8593689,
+      "sha256": "dd13c84954d5a5fa145171b05c92c14ef2817e1636b2e64469eeee7475ad5d75"
     }
   ],
   "validation": {
