@@ -1,29 +1,29 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "dominant_contract": "TL2703",
-  "daily_score": -8.110937467,
-  "daily_roll_trial": -13.3522730535,
-  "minute_score": 13.9297601506,
-  "minute_roll_trial": 15.3079202833,
+  "daily_score": 12.9299335198,
+  "daily_roll_trial": 3.5398112994,
+  "minute_score": 35.5646273629,
+  "minute_roll_trial": 36.5695781385,
   "missing": [
     "CTD基差/净基差/IRR",
-    "分钟/日终持仓差异原因待核验：TL2612"
+    "当日席位数据"
   ],
-  "report_url": "https://www.fixcmulti.top/tl/20261130/",
+  "report_url": "https://www.fixcmulti.top/tl/20261201/",
   "files": {
-    "brief.txt": "0c0c571e118bf9d937d9542745965c61be51e1c0bef3ff3777db3dc3a1e48e4c",
-    "daily-outlook.png": "ec00ef4b9dd928094feff604ec142ec4d30f3d339dce2d437f213baec5f3b55e",
-    "daily-signals.png": "1c9007c92b149dc74163fd7f5e8a8827f81dd58f5f562b0261d71ff37069fabc",
-    "data-status.txt": "a85093026317379660969c35330cbcb40a0350afc352dad1a5a754667d29c638",
-    "flow-five-days.json": "c26fd9acba9ccf4c0b02e47fdccc14375cb6f1d21bcdd50ed0861e48870fa6a8",
-    "flow.txt": "17535e4399bde9511db5ae45b210e398b8fd4f662a986c8925ca3055273ba812",
-    "index.html": "e3d642bd6be92a06b3212eca4efb45c96327d0efa1750f757e3b205aedae2935",
-    "intraday.html": "e9353dfb1866bc71066271e160c3448cf8a1d07e3e03575ad0aa933d48e93c23",
-    "overview.png": "16ec6c8da44dc0ffdf6bc46aa5e0e0bc268de21efab2dc9cfb55451ee9cfe7ac",
-    "panorama.html": "0966ad8a7a173269072baf98b30efc8886bc6e2587e95b7d34f6ea296c1688d3",
-    "review.html": "319855f485b661f2f8b48f4b891c81138d94a4af8c11ed5829fdcfd9b04ec1c0",
-    "review.txt": "743df428b217b212c2f9d092d7412cafbbaeb366395869a8f5c15c842415b8bd",
-    "rollover.txt": "57f748a3b34b28395e3c3ab3f2f91acda21f3c097a8058877653aedc88ee15b3",
-    "seats.txt": "89d281ebd5ac8fb7364f440bcba753fa158175c6bad425ecfd339cc86af8e299"
+    "brief.txt": "643b953d1a3a755ef6531f7ee919d743657dfd27df053eec9a384b8c69fd7212",
+    "daily-outlook.png": "8383bd1b00a1dde46abc50614220ad1b8ae7984951ca43f24162fbc548ed828b",
+    "daily-signals.png": "162d026e513f7922fa54994cc432ab7b48b0319335bf82d6584477857351dfcb",
+    "data-status.txt": "1a67dabef57851f64d0decff801f6f1b3c12cd0cb21f51e700b10027c65a37cd",
+    "flow-five-days.json": "936455e15b7f433591b7a6b14bb9c39099067dd548c1a6279f05aa46ce851d68",
+    "flow.txt": "1aabb8784a06e87952a76093625b12f97750f4b45fd5b989c01a513cf272df17",
+    "index.html": "bd363f33ec0d26074a0cd853cbadffe6e3624da4a05faa53584a2c9e03374cb6",
+    "intraday.html": "59755e228f9ed1ff4f08295cdbd3e341cc4578bdf7909ab0d15a10ad312f2ad8",
+    "overview.png": "1804b6d05a7e6bbae60e0f68f99853500306168567fcab61a07752ff6cfe93fb",
+    "panorama.html": "988d835709ed179c12874a3e612600265dc7e648f4ca4ef0443f140c493b452d",
+    "review.html": "b112ad33cfb49c8473a84b9acf737355a25634960725a8a334ab443dac5d303b",
+    "review.txt": "3a794b26ed332fa44eea7c5cbcf8f057312f4611c248991a95ee3e9a89d7a541",
+    "rollover.txt": "72284b84017782f79d8578ae302e442dc4a619a0d3197bb660e37446e68892fb",
+    "seats.txt": "c38d5a207b154444ebd050d146fc62a1744b38891c5355693a779fb1009e1844"
   }
 }
