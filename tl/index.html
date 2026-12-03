@@ -60,7 +60,7 @@ body { font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, system-ui, 
 .ladder-item .name { flex: 1; font-size: 13px; }
 .ladder-item .price { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--neutral-900); min-width: 70px; text-align: right; }
 .ladder-item .diff { font-size: 12px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; color: var(--neutral-500); }
-.ladder-item .diff.pos { color: var(--green); } .ladder-item .diff.neg { color: var(--brand); }
+.ladder-item .diff.pos { color: var(--signal-long); } .ladder-item .diff.neg { color: var(--signal-short); }
 .ladder-item .tag { font-size: 11px; color: var(--neutral-500); background: var(--neutral-100); padding: 2px 8px; border-radius: 4px; min-width: 44px; text-align: center; }
 .ladder-item.current .tag { background: var(--brand); color: white; }
 /* 黄金分割位的 tag 用淡金色区分 */
@@ -115,20 +115,20 @@ body { font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, system-ui, 
 .dist-row .label { width: 100px; font-size: 12px; color: var(--neutral-700); font-weight: 500; flex-shrink: 0; }
 .dist-row .track { flex: 1; height: 12px; background: var(--neutral-200); border-radius: 6px; overflow: hidden; }
 .dist-row .fill { height: 100%; border-radius: 6px; transition: width 0.6s; }
-.dist-row .fill.long { background: linear-gradient(90deg, var(--green) 0%, #6EE7B7 100%); }
-.dist-row .fill.short { background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%); }
+.dist-row .fill.long { background: linear-gradient(90deg, var(--signal-long) 0%, #df8590 100%); }
+.dist-row .fill.short { background: linear-gradient(90deg, var(--signal-short) 0%, #76ad9e 100%); }
 .dist-row .value { width: 80px; text-align: right; font-size: 13px; font-weight: 600; color: var(--neutral-900); font-variant-numeric: tabular-nums; }
 
 .velocity-note { margin-top: 14px; padding: 10px 12px; background: white; border-left: 3px solid var(--brand); border-radius: 4px; font-size: 12px; color: var(--neutral-700); line-height: 1.6; }
 
 .energy-list { display: flex; flex-direction: column; gap: 10px; }
 .energy-item { padding: 10px 12px; border-radius: 6px; border-left: 3px solid; }
-.energy-item.support { background: var(--green-light); border-color: var(--green); }
-.energy-item.pressure { background: var(--brand-bg); border-color: var(--brand); }
+.energy-item.support { background: var(--signal-long-bg); border-color: var(--signal-long); }
+.energy-item.pressure { background: var(--signal-short-bg); border-color: var(--signal-short); }
 .energy-item.turning { background: #FEF3C7; border-color: #BF8F00; }
 .energy-item .head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
-.energy-item.support .head { color: var(--green); }
-.energy-item.pressure .head { color: var(--brand); }
+.energy-item.support .head { color: var(--signal-long); }
+.energy-item.pressure .head { color: var(--signal-short); }
 .energy-item.turning .head { color: #92400E; }
 .energy-item .name { font-size: 13px; font-weight: 600; color: var(--neutral-900); margin-bottom: 2px; }
 .energy-item .detail { font-size: 11px; color: var(--neutral-700); font-variant-numeric: tabular-nums; }
@@ -145,18 +145,18 @@ body { font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, system-ui, 
 .factor-group-header .score-bar .track { flex: 1; height: 8px; background: var(--neutral-100); border-radius: 4px; position: relative; }
 .factor-group-header .score-bar .midline { position: absolute; top: -3px; left: 50%; width: 1px; height: 14px; background: var(--neutral-300); }
 .factor-group-header .score-bar .fill { position: absolute; top: 0; height: 100%; border-radius: 4px; }
-.factor-group-header .score-bar .fill.pos { background: var(--green); left: 50%; }
-.factor-group-header .score-bar .fill.neg { background: var(--brand); right: 50%; }
+.factor-group-header .score-bar .fill.pos { background: var(--signal-long); left: 50%; }
+.factor-group-header .score-bar .fill.neg { background: var(--signal-short); right: 50%; }
 .factor-group-header .score-value { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; font-size: 14px; }
-.factor-group-header .score-value.pos { color: var(--green); } .factor-group-header .score-value.neg { color: var(--brand); } .factor-group-header .score-value.neutral { color: var(--neutral-500); }
+.factor-group-header .score-value.pos { color: var(--signal-long); } .factor-group-header .score-value.neg { color: var(--signal-short); } .factor-group-header .score-value.neutral { color: var(--neutral-500); }
 .factor-group-header .delta { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; }
-.factor-group-header .delta.up { background: var(--green-light); color: var(--green); }
-.factor-group-header .delta.down { background: var(--brand-light); color: var(--brand); }
+.factor-group-header .delta.up { background: var(--signal-long-bg); color: var(--signal-long); }
+.factor-group-header .delta.down { background: var(--signal-short-bg); color: var(--signal-short); }
 .factor-group-header .delta.flat { background: var(--neutral-100); color: var(--neutral-500); }
 .total-score-meta { display: flex; gap: 8px; align-items: baseline; margin-top: 6px; font-size: 13px; color: var(--neutral-500); }
 .total-score-meta .delta { font-weight: 600; padding: 2px 10px; border-radius: 999px; }
-.total-score-meta .delta.up { background: var(--green-light); color: var(--green); }
-.total-score-meta .delta.down { background: var(--brand-light); color: var(--brand); }
+.total-score-meta .delta.up { background: var(--signal-long-bg); color: var(--signal-long); }
+.total-score-meta .delta.down { background: var(--signal-short-bg); color: var(--signal-short); }
 .total-score-meta .delta.flat { background: var(--neutral-100); color: var(--neutral-500); }
 .regime-switch { display: block; margin-top: 8px; font-size: 12px; padding: 6px 12px; background: #FEF3C7; color: #92400E; border-radius: 6px; border-left: 3px solid #BF8F00; }
 .factor-details { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; border-top: 1px solid transparent; }
@@ -168,13 +168,13 @@ body { font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, system-ui, 
 .factor-row .fdetail { color: var(--neutral-500); font-size: 12px; font-variant-numeric: tabular-nums; }
 .factor-row .fjudge { font-size: 12px; color: var(--neutral-700); }
 .factor-row .fscore { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.factor-row .fscore.pos { color: var(--green); } .factor-row .fscore.neg { color: var(--brand); } .factor-row .fscore.zero { color: var(--neutral-400); }
+.factor-row .fscore.pos { color: var(--signal-long); } .factor-row .fscore.neg { color: var(--signal-short); } .factor-row .fscore.zero { color: var(--neutral-400); }
 .total-score-card { background: linear-gradient(135deg, var(--brand-bg) 0%, white 100%); border: 1px solid var(--brand-light); border-radius: 10px; padding: 20px 24px; margin-top: 16px; }
 .total-score-card .header-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
 .total-score-card .title { font-size: 14px; color: var(--neutral-700); }
 .total-score-card .value { font-size: 32px; font-weight: 700; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
 .total-score-card .value-sub { font-size: 14px; color: var(--neutral-500); margin-left: 4px; }
-.total-score-bar { height: 24px; background: linear-gradient(90deg, var(--brand) 0%, var(--brand) 30%, var(--neutral-100) 30%, var(--neutral-100) 70%, var(--green) 70%, var(--green) 100%); border-radius: 6px; position: relative; margin: 12px 0 8px; }
+.total-score-bar { height: 24px; background: linear-gradient(90deg, var(--signal-short) 0%, var(--signal-short) 30%, var(--neutral-100) 30%, var(--neutral-100) 70%, var(--signal-long) 70%, var(--signal-long) 100%); border-radius: 6px; position: relative; margin: 12px 0 8px; }
 .total-score-bar .marker { position: absolute; top: -6px; width: 4px; height: 36px; background: var(--neutral-900); border-radius: 2px; }
 .total-score-bar .marker::before { content: '▼'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); color: var(--neutral-900); font-size: 12px; }
 .total-score-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--neutral-500); }
@@ -190,7 +190,9 @@ body { font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, system-ui, 
 .forecast-table .weight-cell { display: inline-flex; align-items: center; gap: 8px; }
 .forecast-table .weight-bar { width: 50px; height: 6px; background: var(--neutral-100); border-radius: 3px; overflow: hidden; }
 .forecast-table .weight-bar .fill { height: 100%; background: var(--brand); }
-.pct-pos { color: var(--green); font-weight: 600; } .pct-neg { color: var(--brand); font-weight: 600; }
+.forecast-table td.pct-pos, .forecast-table tr.total td.pct-pos { color: var(--signal-long); font-weight: 600; }
+.forecast-table td.pct-neg, .forecast-table tr.total td.pct-neg { color: var(--signal-short); font-weight: 600; }
+.forecast-table td.tone-flat, .forecast-table tr.total td.tone-flat { color: var(--neutral-500); }
 .prob-block { background: var(--neutral-50); border-radius: 8px; padding: 16px; margin-top: 14px; }
 .prob-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .prob-row:last-child { margin-bottom: 0; }
@@ -289,6 +291,16 @@ body { font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, system-ui, 
 .energy-item .name { font-size: 15px !important; }
 .energy-item .detail { font-size: 13px !important; }
 .footer .warn { background: var(--neutral-50); border-left: 3px solid var(--brand); padding: 10px 14px; text-align: left; border-radius: 4px; color: var(--neutral-700); margin-bottom: 16px; font-size: 13px; }
+
+:root { --signal-long: #ae3044; --signal-short: #14775d; --signal-long-bg: #fbe9ec; --signal-short-bg: #e4f3ed; }
+.tone-long { --tone: var(--signal-long); --tone-bg: var(--signal-long-bg); }
+.tone-short { --tone: var(--signal-short); --tone-bg: var(--signal-short-bg); }
+.tone-flat { --tone: #586574; --tone-bg: #edf0f3; }
+.total-score-card .value[class*="tone-"], .stock-bond-item .v[class*="tone-"] { color: var(--tone); }
+.state-tag[class*="tone-"], .nextday-card-title .pos-chip[class*="tone-"],
+.stock-bond-conclude[class*="tone-"] { color: var(--tone); background: var(--tone-bg); border-color: var(--tone); }
+.dual-grid .dv[class*="tone-"] { color: var(--tone); background: var(--tone-bg); border-radius: 5px; padding: 1px 5px; justify-self: start; opacity: 1; }
+.dual-grid .dv small { color: #586574; opacity: 1; }
 </style>
 <style id="web-dashboard-layout">
     .report-links{display:flex;gap:10px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--neutral-200);margin-top:20px}
@@ -339,11 +351,11 @@ body{background:var(--bg);font-variant-numeric:tabular-nums}
 .flow-section{padding:26px}.flow-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.flow-heading h2{border:0;margin:0;padding:0}.flow-heading p{color:var(--neutral-500);font-size:12px;margin:5px 0 0 13px}.flow-dates{display:flex;gap:7px}
 .flow-date{font:inherit;font-size:13px;border:1px solid var(--neutral-200);background:#fff;color:var(--neutral-700);border-radius:9px;min-width:70px;padding:7px 10px;cursor:pointer}.flow-date small{display:block;color:var(--neutral-500);font-size:10px;margin-top:2px}.flow-date[aria-pressed=true]{background:var(--brand-dark);border-color:var(--brand-dark);color:white;box-shadow:0 3px 8px #74272d12}.flow-date[aria-pressed=true] small{color:#eac9cb}.flow-date:hover:not([aria-pressed=true]){background:var(--brand-bg)}
 .flow-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--neutral-700);font-size:12px;margin-bottom:14px}.flow-status strong{font-size:14px;color:#2b3b4b}.flow-contract{background:#eef2f7;color:#516277;border-radius:5px;padding:2px 7px;font-size:11px}.flow-check{margin-left:auto;color:#7d8b98;font-size:11px}
-.flow-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.flow-kpi{border:1px solid #edf0f4;background:#f8f9fb;border-radius:11px;padding:14px 16px}.flow-kpi .label{font-size:11px;color:var(--neutral-500)}.flow-kpi strong{display:block;font-size:25px;font-weight:650;color:#26384b;margin:4px 0 1px;line-height:1.3}.flow-kpi small{font-size:10px;color:#8a929d}.flow-kpi strong.negative,.flow-negative{color:var(--brand)}.flow-kpi strong.positive,.flow-positive{color:var(--green)}
+.flow-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.flow-kpi{border:1px solid #edf0f4;background:#f8f9fb;border-radius:11px;padding:14px 16px}.flow-kpi .label{font-size:11px;color:var(--neutral-500)}.flow-kpi strong{display:block;font-size:25px;font-weight:650;color:#26384b;margin:4px 0 1px;line-height:1.3}.flow-kpi small{font-size:10px;color:#8a929d}.flow-kpi strong.negative,.flow-negative,.flow-readout strong.flow-negative{color:var(--signal-short)}.flow-kpi strong.positive,.flow-positive,.flow-readout strong.flow-positive{color:var(--signal-long)}
 .flow-chart-card{border:1px solid var(--neutral-200);border-radius:12px;overflow:hidden;margin-bottom:20px;background:#fff}.flow-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 0}.flow-chart-heading h3,.flow-subcard h3,.flow-periods h3{font-size:14px;font-weight:600;color:#344356}.flow-chart-heading span{font-size:10px;color:var(--neutral-500)}.flow-chart{height:335px;padding:0 8px;touch-action:pan-y}.flow-chart svg{display:block;width:100%;height:100%;outline-offset:-3px}.flow-readout{border-top:1px solid #edf0f4;background:#fafbfc;padding:10px 18px;font-size:11px;color:#667587;min-height:39px;line-height:1.7;display:flex;gap:15px;flex-wrap:wrap}.flow-readout strong{color:#35475b}.flow-readout span{white-space:nowrap}
 .flow-detail-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:20px}.flow-subcard{background:#fff;border:1px solid var(--neutral-200);border-radius:12px;padding:17px 18px}.flow-subcard h3{margin-bottom:12px}.flow-subcard .subcaption{font-size:10px;color:#89939f;line-height:1.6;margin-top:12px}
 .flow-stack{height:15px;border-radius:5px;overflow:hidden;display:flex;margin-bottom:15px}.flow-stack span{height:100%;min-width:0}.flow-kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}.flow-kind{display:grid;grid-template-columns:8px 28px 1fr 40px;align-items:center;gap:6px;font-size:11px;color:#667587}.flow-kind i{height:6px;width:6px;border-radius:2px}.flow-kind b{text-align:right;font-weight:500;color:#344356}.flow-kind em{text-align:right;font-size:10px;font-style:normal;color:#8a929d}
-.flow-band{margin:14px 0}.flow-band-heading{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#647488}.flow-band-heading strong{font-weight:600;font-size:12px}.flow-band-heading span small{font-size:10px;color:#8b95a0;margin-left:5px}.flow-band-track{height:6px;background:#f0f3f6;border-radius:4px;margin-top:8px;overflow:hidden}.flow-band-track span{height:100%;display:block;border-radius:4px;background:#4f8b7d}.flow-band-track span.negative{background:#b55c62}
+.flow-band{margin:14px 0}.flow-band-heading{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#647488}.flow-band-heading strong{font-weight:600;font-size:12px}.flow-band-heading span small{font-size:10px;color:#8b95a0;margin-left:5px}.flow-band-track{height:6px;background:#f0f3f6;border-radius:4px;margin-top:8px;overflow:hidden}.flow-band-track span{height:100%;display:block;border-radius:4px;background:#647789}.flow-band-track span.negative{background:#a3acb7}
 .flow-periods{border:1px solid var(--neutral-200);border-radius:12px;padding:17px 18px}.flow-periods h3{margin-bottom:9px}.flow-period-table{width:100%;border-collapse:collapse;text-align:right;font-size:12px;color:#526174}.flow-period-table th{font-size:10px;font-weight:500;color:#9099a4;padding:10px 7px;border-bottom:1px solid #e9edf2}.flow-period-table td{padding:12px 7px;border-bottom:1px solid #f0f2f5}.flow-period-table th:first-child,.flow-period-table td:first-child{text-align:left}.flow-period-table tbody tr:last-child td{border:0;background:#fafbfc}.flow-period-table td:first-child{color:#344356;font-weight:500}.flow-periods .subcaption{font-size:10px;color:#89939f;line-height:1.7;margin-top:10px}.flow-footnote{color:#85909d;font-size:10px;line-height:1.85;margin-top:15px}.flow-source-warning{color:#996c38}
 button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 @media(max-width:900px){.flow-heading{flex-wrap:wrap}.flow-dates{margin-left:auto}.flow-detail-grid{grid-template-columns:1fr}.flow-kinds{grid-template-columns:repeat(4,1fr);gap:10px}.flow-kind{grid-template-columns:6px 25px 1fr}.flow-kind em{grid-column:2/4}.flow-period-table{font-size:11px}}
@@ -388,7 +400,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px sol
         <div class="sub">2×ATR · ATR(14)=0.6471</div>
       </div>
     </div>
-    <div class="hero-dual"><div class="dual-grid"><span class="dh"></span><span class="dh">综合评分 / 开仓评分线</span><span class="dh">真实持仓</span><span class="dh">市场状态</span><span class="rk">日线 · 2026-12-03</span><span class="dv">+31.8 <small>/ −15</small></span><span class="dv">空头持仓</span><span class="dv state">🐻📉 熊市趋势</span><span class="rk">60分钟 · 15:15</span><span class="dv">+11.3 <small>/ −15</small></span><span class="dv flat">空仓</span><span class="dv state">🐻📉 熊市趋势</span></div></div>
+    <div class="hero-dual"><div class="dual-grid"><span class="dh"></span><span class="dh">综合评分 / 开仓评分线</span><span class="dh">真实持仓</span><span class="dh">市场状态</span><span class="rk">日线 · 2026-12-03</span><span class="dv tone-long">+31.8 <small>/ −15</small></span><span class="dv tone-short">空头持仓</span><span class="dv state tone-short">🐻📉 熊市趋势</span><span class="rk">60分钟 · 15:15</span><span class="dv tone-long">+11.3 <small>/ −15</small></span><span class="dv tone-flat flat">空仓</span><span class="dv state tone-short">🐻📉 熊市趋势</span></div></div>
   </div>
 
   <div class="two-col">
@@ -421,7 +433,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px sol
           <div class="pval">36.8%</div>
         </div>
       </div>
-      <div class="state-tag">
+      <div class="state-tag tone-short">
         🐻📉 熊市趋势
       </div>
       
@@ -440,7 +452,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px sol
             <div class="total-score-meta"><span class="delta up">▲ 12.7</span><span>昨日 +19.1</span></div>
           </div>
           <div>
-            <span class="value">+31.8</span>
+            <span class="value tone-long">+31.8</span>
             <span class="value-sub">/ ±100</span>
           </div>
         </div>
@@ -473,7 +485,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px sol
     </div>
   </div>
 
-  <section class="section flow-section" id="daily-flow" aria-label="每日分时单流"><div class="flow-heading"><div><h2>每日分时单流</h2><p>近五个交易日 · 当日主力合约</p></div><div class="flow-dates" id="flow-dates" aria-label="选择单流日期"></div></div><div class="flow-status" id="flow-status" aria-live="polite"></div><div class="flow-kpis" id="flow-kpis"></div><div class="flow-chart-card"><div class="flow-chart-heading"><h3>日内价格与开仓方向</h3><span>5分钟聚合 · 午间休市压缩显示 · 触碰曲线查看</span></div><div class="flow-chart" id="flow-chart"></div><div class="flow-readout" id="flow-readout"></div></div><div class="flow-detail-grid"><div class="flow-subcard"><h3>八类开平结构</h3><div class="flow-stack" id="flow-stack"></div><div class="flow-kinds" id="flow-kinds"></div><p class="subcaption" id="flow-close-note"></p></div><div class="flow-subcard"><h3>分价带净增仓 <small style="font-size:10px;font-weight:400;color:#89939f">/ 手</small></h3><div id="flow-bands"></div><p class="subcaption">按当日快照价格区间等分三档；条形长度为绝对变化，正负方向以数值为准。</p></div></div><div class="flow-periods"><h3>分时段拆解</h3><table class="flow-period-table"><thead><tr><th>时段</th><th>成交</th><th>净增仓</th><th>买卖比</th><th>开仓净多</th><th>价格</th></tr></thead><tbody id="flow-period-body"></tbody></table><p class="subcaption">成交及持仓单位为手。早盘含集合竞价；早盘、午后、尾盘覆盖全天，“最后30分钟”为尾盘子集。</p></div><p class="flow-footnote">来源：同花顺 iFinD 快照；方向和开平性质为推导值，仅作描述性跟踪。开仓净多为多开减空开，并非资金金额。主力持仓在换月期受移仓影响。<span class="flow-source-warning" id="flow-source-note"></span></p></section>
+  <section class="section flow-section" id="daily-flow" aria-label="每日分时单流"><div class="flow-heading"><div><h2>每日分时单流</h2><p>近五个交易日 · 当日主力合约</p></div><div class="flow-dates" id="flow-dates" aria-label="选择单流日期"></div></div><div class="flow-status" id="flow-status" aria-live="polite"></div><div class="flow-kpis" id="flow-kpis"></div><div class="flow-chart-card"><div class="flow-chart-heading"><h3>日内价格与开仓方向</h3><span>5分钟聚合 · 午间休市压缩显示 · 触碰曲线查看</span></div><div class="flow-chart" id="flow-chart"></div><div class="flow-readout" id="flow-readout"></div></div><div class="flow-detail-grid"><div class="flow-subcard"><h3>八类开平结构</h3><div class="flow-stack" id="flow-stack"></div><div class="flow-kinds" id="flow-kinds"></div><p class="subcaption">红色为主动买入，绿色为主动卖出，灰色为双边成交。</p><p class="subcaption" id="flow-close-note"></p></div><div class="flow-subcard"><h3>分价带净增仓 <small style="font-size:10px;font-weight:400;color:#89939f">/ 手</small></h3><div id="flow-bands"></div><p class="subcaption">按当日快照价格区间等分三档；条形长度为绝对变化，正负方向以数值为准。</p></div></div><div class="flow-periods"><h3>分时段拆解</h3><table class="flow-period-table"><thead><tr><th>时段</th><th>成交</th><th>净增仓</th><th>买卖比</th><th>开仓净多</th><th>价格</th></tr></thead><tbody id="flow-period-body"></tbody></table><p class="subcaption">成交及持仓单位为手。早盘含集合竞价；早盘、午后、尾盘覆盖全天，“最后30分钟”为尾盘子集。</p></div><p class="flow-footnote">来源：同花顺 iFinD 快照；方向和开平性质为推导值，仅作描述性跟踪。开仓净多为多开减空开，并非资金金额。主力持仓在换月期受移仓影响。<span class="flow-source-warning" id="flow-source-note"></span></p></section>
 <div class="section">
     <h2>因子打分明细 · 点击展开</h2>
     <div style="font-size: 12px; color: var(--neutral-500); margin-bottom: 14px;">
@@ -489,7 +501,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px sol
             <div class="nextday-card">
                 
     <div class="nextday-card-title">
-        <div class="pos"><span class="pos-chip">日线 空头持仓</span><span class="pos-chip m60 flat">60分钟 空仓</span></div>
+        <div class="pos"><span class="pos-chip tone-short">日线 空头持仓</span><span class="pos-chip m60 tone-flat flat">60分钟 空仓</span></div>
         
     </div>
     
@@ -575,7 +587,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px sol
         </div>
         <div class="stock-bond-item">
           <div class="l">近 5 日涨跌</div>
-          <div class="v" style="color: var(--green);">+5.38%</div>
+          <div class="v tone-long">+5.38%</div>
           <div class="s">近 20 日 -0.70%</div>
         </div>
         <div class="stock-bond-item">
@@ -585,11 +597,11 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px sol
         </div>
         <div class="stock-bond-item">
           <div class="l">联合信号</div>
-          <div class="v">-0.112</div>
+          <div class="v tone-short">-0.112</div>
           <div class="s">-0.021 × +5.38%</div>
         </div>
       </div>
-      <div class="stock-bond-conclude">
+      <div class="stock-bond-conclude tone-short">
         <strong>四象限判断</strong>：负相关＋股涨 → 债跌预期　|　
         <strong>概率调整</strong>：-1.5%（月度）  -0.8%（季度）
       </div>
@@ -664,7 +676,7 @@ function renderForecast(period) {
       <td style="font-weight: 500;">${r.method}</td>
       <td><div class="weight-cell"><span>${r.weight}%</span><div class="weight-bar"><div class="fill" style="width: ${r.weight}%;"></div></div></div></td>
       <td style="font-weight: 600;">${r.target.toFixed(3)}</td>
-      <td class="${r.pct >= 0 ? 'pct-pos' : 'pct-neg'}">${r.pct > 0 ? '+' : ''}${r.pct.toFixed(2)}%</td>
+      <td class="${r.pct > 0 ? 'pct-pos' : r.pct < 0 ? 'pct-neg' : 'tone-flat'}">${r.pct > 0 ? '+' : ''}${r.pct.toFixed(2)}%</td>
       <td style="color: var(--neutral-500); font-size: 12px;">${r.note || ''}</td>
     </tr>`).join('');
   const totalSign = data.total_pct > 0 ? '+' : '';
@@ -673,7 +685,7 @@ function renderForecast(period) {
       <td>★ 综合加权</td>
       <td>100%</td>
       <td style="font-size: 15px;">${data.total_target.toFixed(3)}</td>
-      <td class="${data.total_pct >= 0 ? 'pct-pos' : 'pct-neg'}" style="font-size: 14px;">${totalSign}${data.total_pct.toFixed(2)}%</td>
+      <td class="${data.total_pct > 0 ? 'pct-pos' : data.total_pct < 0 ? 'pct-neg' : 'tone-flat'}" style="font-size: 14px;">${totalSign}${data.total_pct.toFixed(2)}%</td>
       <td>${data.total_note || ''}</td>
     </tr>`;
   document.getElementById('period-label').textContent = data.label;
@@ -775,7 +787,12 @@ note.textContent="TL2612持仓-190手，远月合计+5,041手；远月增仓比�
   const signed=v=>(v>0?'+':'')+n(v);
   const cls=v=>v>0?'positive':v<0?'negative':'';
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const colors=['#267f6a','#aa4852','#b6c1cf','#ce9e68','#79ada4','#d1d9e3','#8c9bad','#d9dfe7'];
+  // Same aggressor-side definition as the snapshot classifier.
+  const colors = {
+    '多开':'var(--signal-long)', '空开':'var(--signal-short)', '双开':'#758394',
+    '空平':'#d36574', '多平':'#499b84', '双平':'#b5bdc7',
+    '多换':'#e6a3ab', '空换':'#91c3b4'
+  };
   const week=['日','一','二','三','四','五','六'];
   document.getElementById('flow-dates').innerHTML=days.map((d,i)=>`<button class="flow-date" type="button" data-flow-index="${i}" aria-pressed="${i===selected}" aria-label="查看${d.date}分时单流">${d.date.slice(5).replace('-','/')}<small>${i===days.length-1?'最新':'周'+week[new Date(d.date+'T12:00:00').getDay()]}</small></button>`).join('');
   root.querySelectorAll('.flow-date').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.flowIndex);point=-1;render();}));
@@ -795,7 +812,15 @@ note.textContent="TL2612持仓-190手，远月合计+5,041手；远月增仓比�
       svg+=`<line x1="${L}" x2="${w-R}" y1="${ny(v)}" y2="${ny(v)}" stroke="${v===0?'#cbd2dc':'#f0f2f5'}" stroke-dasharray="${v===0?'3 3':'0'}"/>`;
       if(v===0||Math.abs(ny(v)-ny(0))>14)svg+=`<text x="${L-8}" y="${ny(v)+3}" text-anchor="end" font-size="9" fill="#8a95a3">${Math.abs(v)>=1000?(v/1000).toFixed(1)+'k':n(v)}</text>`;
     }
-    svg+=`<path d="${ppath}" fill="none" stroke="#485f7d" stroke-width="2" stroke-linejoin="round"/><path d="M${x(0)},${ny(0)} ${npath.replace(/^M/,'L')} L${x(s.length-1)},${ny(0)} Z" fill="${d.summary['开仓净多']>=0?'#eef6f3':'#fbf0f1'}"/><path d="${npath}" fill="none" stroke="${d.summary['开仓净多']>=0?'#398d78':'#ac525c'}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    const baseline=ny(0);
+    const fillPath=`M${x(0)},${baseline} ${npath.replace(/^M/,'L')} L${x(s.length-1)},${baseline} Z`;
+    svg+=`<path d="${ppath}" fill="none" stroke="#485f7d" stroke-width="2" stroke-linejoin="round"/>`;
+    for(const [side,top,edge] of [['long',0,baseline],['short',baseline,h]]){
+      const id='flow-region-'+side;
+      svg+=`<defs><clipPath id="${id}"><rect x="0" y="${top}" width="${w}" height="${edge-top}"/></clipPath></defs>
+        <g clip-path="url(#${id})"><path d="${fillPath}" fill="var(--signal-${side}-bg)"/>
+        <path d="${npath}" fill="none" stroke="var(--signal-${side})" stroke-width="1.8" stroke-linejoin="round"/></g>`;
+    }
     const midday=s.findIndex(r=>r.time>='13:00');
     if(midday>0)svg+=`<line x1="${x(midday)-2}" x2="${x(midday)-2}" y1="45" y2="302" stroke="#d8dfe8" stroke-dasharray="2 4"/><text x="${x(midday)+4}" y="42" font-size="9" fill="#9aa3af">午后</text>`;
     tickIndex.forEach(i=>svg+=`<text x="${x(i)}" y="320" text-anchor="middle" font-size="9" fill="#8a95a3">${s[i].time}</text>`);
@@ -805,7 +830,8 @@ note.textContent="TL2612持仓-190手，远月合计+5,041手；远月增仓比�
       const line=document.getElementById('flow-cursor-line');line.setAttribute('x1',xx);line.setAttribute('x2',xx);
       const pd=document.getElementById('flow-price-dot');pd.setAttribute('cx',xx);pd.setAttribute('cy',py(r.price));
       const nd=document.getElementById('flow-net-dot');nd.setAttribute('cx',xx);nd.setAttribute('cy',ny(r.open_cumulative));
-      document.getElementById('flow-readout').innerHTML=`<span><strong>${r.time}</strong> · 价格 <strong>${n(r.price,2)}</strong></span><span>累计开仓净多 <strong>${signed(r.open_cumulative)}</strong></span><span>本时段成交 ${n(r.volume)} · 净增仓 ${signed(r.oi)}</span>`;
+      nd.setAttribute('fill', r.open_cumulative>0?'var(--signal-long)':r.open_cumulative<0?'var(--signal-short)':'#758394');
+      document.getElementById('flow-readout').innerHTML=`<span><strong>${r.time}</strong> · 价格 <strong>${n(r.price,2)}</strong></span><span>累计开仓净多 <strong class="flow-${cls(r.open_cumulative)}">${signed(r.open_cumulative)}</strong></span><span>本时段成交 ${n(r.volume)} · 净增仓 ${signed(r.oi)}</span>`;
     }
     const el=host.querySelector('svg');el.addEventListener('pointermove',e=>{const rect=el.getBoundingClientRect();show(Math.round(((e.clientX-rect.left)*w/rect.width-L)/(w-L-R)*(s.length-1)));});
     el.addEventListener('pointerdown',e=>{const rect=el.getBoundingClientRect();show(Math.round(((e.clientX-rect.left)*w/rect.width-L)/(w-L-R)*(s.length-1)));});
@@ -818,13 +844,13 @@ note.textContent="TL2612持仓-190手，远月合计+5,041手；远月增仓比�
     document.getElementById('flow-status').innerHTML=`<strong>${d.date}</strong><span class="flow-contract">${esc(d.contract)}</span><span class="flow-check">成交量、同合约持仓变化均已核对</span>`;
     const opening=s['开仓净多'];
     const openingHint=Math.abs(opening)<s.vol*.001?'多开 − 空开 · 近乎平衡':opening>0?'多开 − 空开 · 多开较多':'多开 − 空开 · 空开较多';
-    const metrics=[['开仓净多（手）',signed(opening),opening,openingHint],['净增仓',signed(s.oi),s.oi,'手 · 主力合约'],['主动买卖比',n(s.bs_ratio,2),0,`买 ${n(s.buy)} / 卖 ${n(s.sell)}`],['总成交',n(s.vol),0,'手 · 全天成交']];
+    const metrics=[['开仓净多（手）',signed(opening),opening,openingHint],['净增仓',signed(s.oi),0,'手 · 主力合约'],['主动买卖比',n(s.bs_ratio,2),0,`买 ${n(s.buy)} / 卖 ${n(s.sell)}`],['总成交',n(s.vol),0,'手 · 全天成交']];
     document.getElementById('flow-kpis').innerHTML=metrics.map(m=>`<div class="flow-kpi"><div class="label">${m[0]}</div><strong class="${cls(m[2])}">${m[1]}</strong><small>${m[3]}</small></div>`).join('');
-    document.getElementById('flow-stack').innerHTML=data.kind_order.map((k,i)=>`<span style="width:${s[k]/s.vol*100}%;background:${colors[i]}" title="${k} ${n(s[k])}手"></span>`).join('');
-    document.getElementById('flow-kinds').innerHTML=data.kind_order.map((k,i)=>`<div class="flow-kind"><i style="background:${colors[i]}"></i><span>${k}</span><b>${n(s[k])}</b><em>${n(s[k]/s.vol*100,1)}%</em></div>`).join('');
+    document.getElementById('flow-stack').innerHTML=data.kind_order.map(k=>`<span style="width:${s[k]/s.vol*100}%;background:${colors[k]}" title="${k} ${n(s[k])}手"></span>`).join('');
+    document.getElementById('flow-kinds').innerHTML=data.kind_order.map(k=>`<div class="flow-kind"><i style="background:${colors[k]}"></i><span>${k}</span><b>${n(s[k])}</b><em>${n(s[k]/s.vol*100,1)}%</em></div>`).join('');
     document.getElementById('flow-close-note').textContent=`平仓净多 ${signed(s['平仓净多'])} 手（多平 − 空平）；八类成交合计覆盖全天。`;
     const bandMax=Math.max(...d.bands.map(b=>Math.abs(b.oi)),1);
-    document.getElementById('flow-bands').innerHTML=d.bands.map(b=>`<div class="flow-band"><div class="flow-band-heading"><span>${b.name}<small>${n(b.lo,2)}–${n(b.hi,2)}</small></span><strong class="flow-${cls(b.oi)}">${signed(b.oi)}</strong></div><div class="flow-band-track"><span class="${cls(b.oi)}" style="width:${Math.abs(b.oi)/bandMax*100}%"></span></div></div>`).join('');
+    document.getElementById('flow-bands').innerHTML=d.bands.map(b=>`<div class="flow-band"><div class="flow-band-heading"><span>${b.name}<small>${n(b.lo,2)}–${n(b.hi,2)}</small></span><strong class="oi-amount">${signed(b.oi)}</strong></div><div class="flow-band-track"><span class="${cls(b.oi)}" style="width:${Math.abs(b.oi)/bandMax*100}%"></span></div></div>`).join('');
     document.getElementById('flow-period-body').innerHTML=d.segments.map(r=>`<tr><td>${r.name}</td><td data-label="成交">${n(r.vol)}</td><td data-label="净增仓">${signed(r.oi)}</td><td data-label="买卖比">${n(r.bs_ratio,2)}</td><td data-label="开仓净多" class="flow-${cls(r['开仓净多'])}">${signed(r['开仓净多'])}</td><td data-label="价格">${n(r.px0,2)} → ${n(r.px1,2)}</td></tr>`).join('');
     const mismatch=Math.abs(d.daily_high-d.snapshot_high)>.00001;
     document.getElementById('flow-source-note').textContent=mismatch?`本日快照可见高点${n(d.snapshot_high,2)}，日线高点${n(d.daily_high,2)}，保留各源原值。`:'';
