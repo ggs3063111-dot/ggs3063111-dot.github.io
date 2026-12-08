@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【中泰固收】TL2703 量化择时 · 2026-12-07</title>
+<style>
+:root {
+  --brand: #B91C1C; --brand-dark: #7F1D1D; --brand-light: #FEE2E2;
+  --brand-bg: #FEF2F2; --accent: #DC2626;
+  --neutral-900: #111827; --neutral-700: #374151; --neutral-500: #6B7280;
+  --neutral-300: #D1D5DB; --neutral-200: #E5E7EB; --neutral-100: #F3F4F6;
+  --neutral-50: #F9FAFB; --green: #047857; --green-light: #D1FAE5; --bg: #FAFAF9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--neutral-900); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; position: relative; }
+.header { border-bottom: 3px solid var(--brand); padding-bottom: 20px; margin-bottom: 32px; }
+.header h1 { font-size: 28px; font-weight: 700; color: var(--brand-dark); margin-bottom: 8px; }
+.header .meta { color: var(--neutral-500); font-size: 14px; display: flex; gap: 24px; flex-wrap: wrap; }
+.header .meta span { display: inline-flex; align-items: center; gap: 6px; }
+.header .meta strong { color: var(--neutral-700); font-weight: 600; }
+.hero { background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); border-radius: 14px; padding: 28px 32px; color: white; margin-bottom: 32px; box-shadow: 0 4px 16px rgba(185, 28, 28, 0.15); }
+.hero-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; align-items: center; }
+.hero-item .label { font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.hero-item .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.hero-item .sub { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+.hero-item.advice .value { font-size: 22px; }
+.hero-item .badge { display: inline-block; background: rgba(255, 255, 255, 0.18); padding: 3px 10px; border-radius: 999px; font-size: 11px; margin-top: 6px; }
+/* DUAL_TF_MARK: hero 内「日线 / 60分钟」双周期对照条 */
+.hero-dual { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.dual-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px 24px; align-items: center; }
+.dual-grid .dh { font-size: 12px; opacity: 0.62; letter-spacing: 0.5px; }
+.dual-grid .rk { font-size: 13px; font-weight: 600; opacity: 0.78; }
+.dual-grid .dv { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.dual-grid .dv small { font-size: 13px; font-weight: 400; opacity: 0.7; }
+.dual-grid .dv.hit { color: #FFE08A; }
+.dual-grid .dv.flat { opacity: 0.62; font-weight: 600; }
+.dual-grid .dv.state { font-size: 16px; }
+.section { background: white; border-radius: 12px; padding: 24px 28px; margin-bottom: 24px; border: 1px solid var(--neutral-200); }
+.section h2 { font-size: 18px; font-weight: 600; color: var(--brand-dark); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--neutral-200); display: flex; align-items: center; gap: 10px; }
+.section h2::before { content: ''; width: 3px; height: 18px; background: var(--brand); border-radius: 2px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .hero-grid { grid-template-columns: 1fr 1fr; } }
+.winrate-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.winrate-row .label { width: 130px; flex-shrink: 0; font-size: 13px; color: var(--neutral-700); }
+.winrate-row .bar-wrap { flex: 1; background: var(--neutral-100); height: 22px; border-radius: 4px; overflow: hidden; position: relative; }
+.winrate-row .bar { height: 100%; transition: width 0.6s ease-out; border-radius: 4px; }
+.winrate-row .bar.momentum { background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%); }
+.winrate-row .bar.reversion { background: linear-gradient(90deg, #9CA3AF 0%, #6B7280 100%); }
+.winrate-row .pct { width: 50px; text-align: right; font-size: 13px; font-weight: 600; color: var(--neutral-700); }
+.state-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-bg); border: 1px solid var(--brand-light); padding: 8px 14px; border-radius: 8px; color: var(--brand-dark); font-weight: 600; margin-top: 12px; }
+.state-summary { font-size: 13px; color: var(--neutral-500); margin-top: 10px; line-height: 1.7; }
+.price-ladder { position: relative; }
+.ladder-item { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-left: 3px solid transparent; margin-bottom: 2px; transition: background 0.15s; }
+.ladder-item:hover { background: var(--neutral-50); }
+.ladder-item.current { background: var(--brand-bg); border-left-color: var(--brand); font-weight: 600; }
+.ladder-item .arrow { width: 16px; text-align: center; font-size: 14px; color: var(--neutral-500); }
+.ladder-item.current .arrow { color: var(--brand); }
+.ladder-item .name { flex: 1; font-size: 13px; }
+.ladder-item .price { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--neutral-900); min-width: 70px; text-align: right; }
+.ladder-item .diff { font-size: 12px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; color: var(--neutral-500); }
+.ladder-item .diff.pos { color: var(--signal-long); } .ladder-item .diff.neg { color: var(--signal-short); }
+.ladder-item .tag { font-size: 11px; color: var(--neutral-500); background: var(--neutral-100); padding: 2px 8px; border-radius: 4px; min-width: 44px; text-align: center; }
+.ladder-item.current .tag { background: var(--brand); color: white; }
+/* 黄金分割位的 tag 用淡金色区分 */
+.ladder-item .tag.gold { background: #FEF3C7; color: #92400E; }
+/* 价格阶梯分组小标题 */
+.ladder-group-title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600; color: var(--neutral-500);
+  letter-spacing: 0.5px; margin: 14px 4px 6px;
+  text-transform: uppercase;
+}
+.ladder-group-title:first-child { margin-top: 0; }
+.ladder-group-title::before, .ladder-group-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--neutral-200);
+}
+.ladder-group-title.pivot { color: var(--brand); }
+.ladder-group-title.pivot::before, .ladder-group-title.pivot::after { background: var(--brand-light); }
+
+/* NEXTDAY_DASH_MARK: 次日操作预判样式 */
+.nextday-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+@media (max-width: 900px) { .nextday-grid { grid-template-columns: 1fr; } }
+.nextday-card { background: var(--neutral-50); border-radius: 10px; padding: 20px; border: 1px solid var(--neutral-200); }
+.nextday-card-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--neutral-200); }
+.nextday-card-title .pos { font-size: 15px; font-weight: 600; color: var(--neutral-900); display: flex; gap: 8px; align-items: center; }
+/* DUAL_TF_MARK */
+.nextday-card-title .pos-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--brand-light); color: var(--brand-dark); font-size: 13px; font-weight: 600; }
+.nextday-card-title .pos-chip.m60 { background: #FEF3C7; color: #92400E; }
+.nextday-card-title .pos-chip.flat { background: var(--neutral-100); color: var(--neutral-500); }
+.velocity-note.m60 { border-left-color: #D97706; margin-top: 8px; }
+.nextday-card-title .risk-badge { font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+.nextday-card-title .risk-badge.high { background: var(--brand); color: white; }
+.nextday-card-title .risk-badge.mid { background: #FEF3C7; color: #92400E; }
+.nextday-card-title .risk-badge.low { background: var(--green-light); color: var(--green); }
+.nextday-card-title .risk-badge.threshold { background: var(--brand); color: white; }
+
+.exit-progress-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.exit-progress-bar .label { font-size: 12px; color: var(--neutral-500); flex-shrink: 0; }
+.exit-progress-bar .track { flex: 1; height: 10px; background: var(--neutral-200); border-radius: 5px; overflow: hidden; }
+.exit-progress-bar .fill { height: 100%; background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%); border-radius: 5px; transition: width 0.6s; }
+.exit-progress-bar .count { font-size: 13px; font-weight: 600; color: var(--neutral-900); font-variant-numeric: tabular-nums; }
+
+.vote-list { display: flex; flex-direction: column; gap: 8px; }
+.vote-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; transition: background 0.15s; }
+.vote-item.triggered { background: var(--brand-bg); }
+.vote-item .icon { width: 18px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+.vote-item.triggered .icon { background: var(--brand); color: white; }
+.vote-item:not(.triggered) .icon { background: var(--neutral-200); color: var(--neutral-500); }
+.vote-item .name { font-size: 13px; color: var(--neutral-900); font-weight: 500; flex-shrink: 0; }
+.vote-item .hint { font-size: 11px; color: var(--neutral-500); margin-left: auto; text-align: right; }
+
+.dist-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.dist-row .label { width: 100px; font-size: 12px; color: var(--neutral-700); font-weight: 500; flex-shrink: 0; }
+.dist-row .track { flex: 1; height: 12px; background: var(--neutral-200); border-radius: 6px; overflow: hidden; }
+.dist-row .fill { height: 100%; border-radius: 6px; transition: width 0.6s; }
+.dist-row .fill.long { background: linear-gradient(90deg, var(--signal-long) 0%, #df8590 100%); }
+.dist-row .fill.short { background: linear-gradient(90deg, var(--signal-short) 0%, #76ad9e 100%); }
+.dist-row .value { width: 80px; text-align: right; font-size: 13px; font-weight: 600; color: var(--neutral-900); font-variant-numeric: tabular-nums; }
+
+.velocity-note { margin-top: 14px; padding: 10px 12px; background: white; border-left: 3px solid var(--brand); border-radius: 4px; font-size: 12px; color: var(--neutral-700); line-height: 1.6; }
+
+.energy-list { display: flex; flex-direction: column; gap: 10px; }
+.energy-item { padding: 10px 12px; border-radius: 6px; border-left: 3px solid; }
+.energy-item.support { background: var(--signal-long-bg); border-color: var(--signal-long); }
+.energy-item.pressure { background: var(--signal-short-bg); border-color: var(--signal-short); }
+.energy-item.turning { background: #FEF3C7; border-color: #BF8F00; }
+.energy-item .head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.energy-item.support .head { color: var(--signal-long); }
+.energy-item.pressure .head { color: var(--signal-short); }
+.energy-item.turning .head { color: #92400E; }
+.energy-item .name { font-size: 13px; font-weight: 600; color: var(--neutral-900); margin-bottom: 2px; }
+.energy-item .detail { font-size: 11px; color: var(--neutral-700); font-variant-numeric: tabular-nums; }
+
+.empty-state { padding: 20px; text-align: center; color: var(--neutral-500); font-size: 13px; }
+.factor-group { border: 1px solid var(--neutral-200); border-radius: 10px; margin-bottom: 12px; overflow: hidden; transition: box-shadow 0.2s; }
+.factor-group:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.factor-group-header { display: grid; grid-template-columns: 32px 1fr 160px 80px; align-items: center; padding: 14px 16px; cursor: pointer; user-select: none; background: white; transition: background 0.15s; }
+.factor-group-header:hover { background: var(--neutral-50); }
+.factor-group-header .caret { color: var(--neutral-500); transition: transform 0.2s; font-size: 12px; }
+.factor-group.open .caret { transform: rotate(90deg); }
+.factor-group-header .name { font-weight: 600; color: var(--neutral-900); font-size: 14px; }
+.factor-group-header .score-bar { display: flex; align-items: center; gap: 8px; }
+.factor-group-header .score-bar .track { flex: 1; height: 8px; background: var(--neutral-100); border-radius: 4px; position: relative; }
+.factor-group-header .score-bar .midline { position: absolute; top: -3px; left: 50%; width: 1px; height: 14px; background: var(--neutral-300); }
+.factor-group-header .score-bar .fill { position: absolute; top: 0; height: 100%; border-radius: 4px; }
+.factor-group-header .score-bar .fill.pos { background: var(--signal-long); left: 50%; }
+.factor-group-header .score-bar .fill.neg { background: var(--signal-short); right: 50%; }
+.factor-group-header .score-value { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; font-size: 14px; }
+.factor-group-header .score-value.pos { color: var(--signal-long); } .factor-group-header .score-value.neg { color: var(--signal-short); } .factor-group-header .score-value.neutral { color: var(--neutral-500); }
+.factor-group-header .delta { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; }
+.factor-group-header .delta.up { background: var(--signal-long-bg); color: var(--signal-long); }
+.factor-group-header .delta.down { background: var(--signal-short-bg); color: var(--signal-short); }
+.factor-group-header .delta.flat { background: var(--neutral-100); color: var(--neutral-500); }
+.total-score-meta { display: flex; gap: 8px; align-items: baseline; margin-top: 6px; font-size: 13px; color: var(--neutral-500); }
+.total-score-meta .delta { font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.total-score-meta .delta.up { background: var(--signal-long-bg); color: var(--signal-long); }
+.total-score-meta .delta.down { background: var(--signal-short-bg); color: var(--signal-short); }
+.total-score-meta .delta.flat { background: var(--neutral-100); color: var(--neutral-500); }
+.regime-switch { display: block; margin-top: 8px; font-size: 12px; padding: 6px 12px; background: #FEF3C7; color: #92400E; border-radius: 6px; border-left: 3px solid #BF8F00; }
+.factor-details { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; border-top: 1px solid transparent; }
+.factor-group.open .factor-details { max-height: 800px; border-top-color: var(--neutral-200); }
+.factor-details-inner { padding: 6px 16px 12px; }
+.factor-row { display: grid; grid-template-columns: 110px 1fr 150px 60px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--neutral-100); font-size: 13px; }
+.factor-row:last-child { border-bottom: none; }
+.factor-row .fname { color: var(--neutral-700); font-weight: 500; }
+.factor-row .fdetail { color: var(--neutral-500); font-size: 12px; font-variant-numeric: tabular-nums; }
+.factor-row .fjudge { font-size: 12px; color: var(--neutral-700); }
+.factor-row .fscore { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.factor-row .fscore.pos { color: var(--signal-long); } .factor-row .fscore.neg { color: var(--signal-short); } .factor-row .fscore.zero { color: var(--neutral-400); }
+.total-score-card { background: linear-gradient(135deg, var(--brand-bg) 0%, white 100%); border: 1px solid var(--brand-light); border-radius: 10px; padding: 20px 24px; margin-top: 16px; }
+.total-score-card .header-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.total-score-card .title { font-size: 14px; color: var(--neutral-700); }
+.total-score-card .value { font-size: 32px; font-weight: 700; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
+.total-score-card .value-sub { font-size: 14px; color: var(--neutral-500); margin-left: 4px; }
+.total-score-bar { height: 24px; background: linear-gradient(90deg, var(--signal-short) 0%, var(--signal-short) 30%, var(--neutral-100) 30%, var(--neutral-100) 70%, var(--signal-long) 70%, var(--signal-long) 100%); border-radius: 6px; position: relative; margin: 12px 0 8px; }
+.total-score-bar .marker { position: absolute; top: -6px; width: 4px; height: 36px; background: var(--neutral-900); border-radius: 2px; }
+.total-score-bar .marker::before { content: '▼'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); color: var(--neutral-900); font-size: 12px; }
+.total-score-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--neutral-500); }
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--neutral-200); margin-bottom: 18px; }
+.tab { padding: 10px 20px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--neutral-500); border-bottom: 2px solid transparent; transition: all 0.15s; user-select: none; }
+.tab:hover { color: var(--neutral-700); }
+.tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+.forecast-table { width: 100%; border-collapse: collapse; }
+.forecast-table th { background: var(--neutral-50); padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600; color: var(--neutral-700); border-bottom: 1px solid var(--neutral-200); }
+.forecast-table td { padding: 12px 14px; border-bottom: 1px solid var(--neutral-100); font-size: 13px; color: var(--neutral-700); font-variant-numeric: tabular-nums; }
+.forecast-table tr.total { background: var(--brand-bg); font-weight: 600; }
+.forecast-table tr.total td { color: var(--brand-dark); }
+.forecast-table .weight-cell { display: inline-flex; align-items: center; gap: 8px; }
+.forecast-table .weight-bar { width: 50px; height: 6px; background: var(--neutral-100); border-radius: 3px; overflow: hidden; }
+.forecast-table .weight-bar .fill { height: 100%; background: var(--brand); }
+.forecast-table td.pct-pos, .forecast-table tr.total td.pct-pos { color: var(--signal-long); font-weight: 600; }
+.forecast-table td.pct-neg, .forecast-table tr.total td.pct-neg { color: var(--signal-short); font-weight: 600; }
+.forecast-table td.tone-flat, .forecast-table tr.total td.tone-flat { color: var(--neutral-500); }
+.prob-block { background: var(--neutral-50); border-radius: 8px; padding: 16px; margin-top: 14px; }
+.prob-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.prob-row:last-child { margin-bottom: 0; }
+.prob-row .plabel { width: 100px; font-size: 13px; color: var(--neutral-700); font-weight: 500; }
+.prob-row .ptrack { flex: 1; height: 14px; background: var(--neutral-200); border-radius: 7px; overflow: hidden; }
+.prob-row .pfill { height: 100%; background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%); border-radius: 7px; transition: width 0.6s ease-out; }
+.prob-row .pval { font-size: 13px; font-weight: 600; color: var(--neutral-900); width: 50px; text-align: right; font-variant-numeric: tabular-nums; }
+.stock-bond { background: var(--neutral-50); border-radius: 10px; padding: 18px 20px; margin-top: 16px; }
+.stock-bond-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 14px; }
+.stock-bond-item .l { font-size: 11px; color: var(--neutral-500); margin-bottom: 4px; }
+.stock-bond-item .v { font-size: 16px; font-weight: 600; color: var(--neutral-900); font-variant-numeric: tabular-nums; }
+.stock-bond-item .s { font-size: 11px; color: var(--neutral-500); margin-top: 2px; }
+.stock-bond-conclude { padding: 12px 14px; background: var(--brand-bg); border-radius: 6px; border-left: 3px solid var(--brand); font-size: 13px; color: var(--brand-dark); }
+.footer { text-align: center; padding: 24px 0 8px; color: var(--neutral-500); font-size: 14px; }
+
+/* BRANDING_PATCH_MARK: 品牌样式 */
+.footer .brand-footer {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--neutral-50);
+  color: var(--neutral-700);
+  font-size: 13px;
+  text-align: center;
+}
+.footer .brand-footer strong { color: var(--brand-dark); }
+
+/* BRANDING_PATCH_MARK: 角落水印（绑定 container，每页结构里都有） */
+.brand-watermark-tr {
+  position: absolute;
+  top: 22px;
+  right: 32px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(155, 28, 28, 0.55);
+  letter-spacing: 1px;
+  pointer-events: none;
+  z-index: 9998;
+  user-select: none;
+}
+.brand-watermark-bl {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(120, 120, 120, 0.85);
+  letter-spacing: 3px;
+  user-select: none;
+}
+
+/* BRANDING_PATCH_MARK: 字号全档位放大（手机/微信查看友好） */
+/* 标题区 */
+.header h1 { font-size: 32px !important; }
+.header .meta { font-size: 15px !important; }
+.section h2 { font-size: 20px !important; }
+
+/* Hero 卡 */
+.hero-item .label { font-size: 13px !important; }
+.hero-item .value { font-size: 28px !important; }
+.hero-item .sub { font-size: 14px !important; }
+.hero-item.advice .value { font-size: 24px !important; }
+.hero-item .badge { font-size: 12px !important; }
+.dual-grid .dh { font-size: 13px !important; }
+.dual-grid .rk { font-size: 14px !important; }
+.dual-grid .dv { font-size: 22px !important; }
+.dual-grid .dv small { font-size: 14px !important; }
+.dual-grid .dv.state { font-size: 17px !important; }
+
+/* 板块内容 */
+.winrate-row .label { font-size: 15px !important; }
+.winrate-row .pct { font-size: 15px !important; }
+.state-summary { font-size: 15px !important; }
+
+/* 价格阶梯 */
+.ladder-item .arrow { font-size: 16px !important; }
+.ladder-item .name { font-size: 15px !important; }
+.ladder-item .price { font-size: 16px !important; }
+.ladder-item .diff { font-size: 14px !important; }
+.ladder-item .tag { font-size: 13px !important; }
+
+/* 因子组 */
+.factor-group-header .name { font-size: 16px !important; }
+
+/* 次日预判 */
+.nextday-card-title .pos { font-size: 17px !important; }
+.nextday-card-title .risk-badge { font-size: 13px !important; }
+.exit-progress-bar .label { font-size: 14px !important; }
+.exit-progress-bar .count { font-size: 15px !important; }
+.vote-item .icon { font-size: 14px !important; }
+.vote-item .name { font-size: 15px !important; }
+.vote-item .hint { font-size: 13px !important; }
+.dist-row .label { font-size: 14px !important; }
+.dist-row .value { font-size: 15px !important; }
+.velocity-note { font-size: 14px !important; }
+.nextday-card-title .pos-chip { font-size: 14px !important; }
+.energy-item .head { font-size: 14px !important; }
+.energy-item .name { font-size: 15px !important; }
+.energy-item .detail { font-size: 13px !important; }
+.footer .warn { background: var(--neutral-50); border-left: 3px solid var(--brand); padding: 10px 14px; text-align: left; border-radius: 4px; color: var(--neutral-700); margin-bottom: 16px; font-size: 13px; }
+
+:root { --signal-long: #ae3044; --signal-short: #14775d; --signal-long-bg: #fbe9ec; --signal-short-bg: #e4f3ed; }
+.tone-long { --tone: var(--signal-long); --tone-bg: var(--signal-long-bg); }
+.tone-short { --tone: var(--signal-short); --tone-bg: var(--signal-short-bg); }
+.tone-flat { --tone: #586574; --tone-bg: #edf0f3; }
+.total-score-card .value[class*="tone-"], .stock-bond-item .v[class*="tone-"] { color: var(--tone); }
+.state-tag[class*="tone-"], .nextday-card-title .pos-chip[class*="tone-"],
+.stock-bond-conclude[class*="tone-"] { color: var(--tone); background: var(--tone-bg); border-color: var(--tone); }
+.dual-grid .dv[class*="tone-"] { color: var(--tone); background: var(--tone-bg); border-radius: 5px; padding: 1px 5px; justify-self: start; opacity: 1; }
+.dual-grid .dv small { color: #586574; opacity: 1; }
+</style>
+<style id="web-dashboard-layout">
+    .report-links{display:flex;gap:10px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--neutral-200);margin-top:20px}
+    .report-links a{color:var(--brand-dark);font-size:14px;text-decoration:none;border:1px solid var(--neutral-200);border-radius:6px;padding:7px 12px;background:white}
+    .report-links a:hover{background:var(--brand-bg)}
+    [role=button]:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+    @media(max-width:600px){
+      .container{padding:20px 12px}.header{padding-bottom:16px;margin-bottom:20px}
+      .header h1{font-size:22px!important;line-height:1.45}.header .meta{font-size:12px!important;gap:6px 12px}.header .meta span{flex-wrap:wrap}
+      .brand-watermark-tr{display:none}.hero{padding:20px 16px;margin-bottom:20px}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 12px}
+      .hero-item{min-width:0}.hero-item .value{font-size:25px!important}.hero-item.advice .value{font-size:20px!important}.hero-item .sub{font-size:12px!important}
+      .dual-grid{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px 7px}
+      .dual-grid>span{min-width:0;overflow-wrap:anywhere}.dual-grid .dh{font-size:10px!important;letter-spacing:0}.dual-grid .rk{font-size:12px!important}
+      .dual-grid .dv{font-size:16px!important}.dual-grid .dv small{font-size:11px!important}.dual-grid .dv.state{font-size:12px!important}
+      .section{padding:18px 14px;margin-bottom:16px;min-width:0}.section h2{font-size:18px!important}.two-col,.nextday-grid{gap:0}
+      .winrate-row{gap:8px}.winrate-row .label{width:103px;font-size:13px!important}.winrate-row .pct{width:43px;font-size:13px!important}
+      .prob-block{padding:12px}.prob-row{gap:8px}.prob-row .plabel{width:92px}.prob-row .pval{width:43px}
+      .total-score-card{padding:15px}.total-score-legend{font-size:10px}.state-summary{font-size:13px!important}
+      .factor-group-header{grid-template-columns:14px minmax(0,1fr) 38px 76px;gap:4px;padding:12px 10px}
+      .factor-group-header .name{font-size:14px!important}.factor-group-header .score-value{font-size:13px}.factor-group-header .delta{margin-left:0;font-size:11px}
+      .factor-details-inner{padding:4px 12px 10px}.factor-row{grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:11px 0}
+      .factor-row .fname{grid-area:1/1}.factor-row .fscore{grid-area:1/2}.factor-row .fdetail{grid-area:2/1/3/3;overflow-wrap:anywhere}.factor-row .fjudge{grid-area:3/1/4/3;text-align:left}
+      .factor-group.open .factor-details{max-height:none}.roll-context{overflow-wrap:anywhere}
+      .nextday-card{padding:14px;margin-bottom:12px}.nextday-card-title .pos{flex-wrap:wrap}.velocity-note{font-size:13px!important}
+      .tabs .tab{padding:10px 12px}.forecast-table,.forecast-table tbody{display:block}.forecast-table thead{display:none}
+      .forecast-table tr{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--neutral-200);border-radius:8px;margin-bottom:10px;padding:8px}
+      .forecast-table td{display:block;padding:4px;border:0;min-width:0;overflow-wrap:anywhere}.forecast-table td:first-child,.forecast-table td:last-child{grid-column:1/-1}
+      .forecast-table td:nth-child(2):before{content:'权重'}.forecast-table td:nth-child(3):before{content:'目标价'}.forecast-table td:nth-child(4):before{content:'预期涨跌'}
+      .forecast-table td:before{display:block;color:var(--neutral-500);font-size:11px;font-weight:400}.forecast-table .weight-bar{display:none}
+      .forecast-table+div{grid-template-columns:1fr!important;gap:12px!important}
+      .ladder-item{display:grid;grid-template-columns:12px minmax(0,1fr) 65px 55px;gap:5px;padding:9px 5px}
+      .ladder-item .name{font-size:13px!important}.ladder-item .price{font-size:14px!important;min-width:0}.ladder-item .diff{font-size:12px!important;min-width:0}
+      .ladder-item .tag{grid-column:2;justify-self:start;font-size:10px!important;min-width:0;padding:1px 6px}
+      .stock-bond{padding:14px}.stock-bond-grid{grid-template-columns:1fr 1fr}.stock-bond-conclude{font-size:12px}
+      .report-links{gap:8px}.report-links a{font-size:13px;padding:7px 9px}
+    }</style><style id="tl-report-design">/* Public report: original model content, refined reading layout and embedded flow. */
+:root{--bg:#f4f5f7;--brand:#a22c35;--brand-dark:#75252c;--brand-bg:#fcf4f4;--brand-light:#f9e4e5;--neutral-900:#222b38;--neutral-700:#475465;--neutral-500:#7b8593;--neutral-200:#e6e9ee;--neutral-50:#f7f8fa;--green:#187f6d}
+body{background:var(--bg);font-variant-numeric:tabular-nums}
+.container{max-width:1220px;padding:38px 26px 24px}.brand-watermark-tr{display:none}
+.header{border:0;padding:0;margin:0 0 20px}.brandline{color:var(--brand);font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:9px}
+.report-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}.header h1{font-size:30px!important;letter-spacing:-.5px;line-height:1.35;margin:0}.header h1 span{font-size:17px;color:var(--neutral-500);font-weight:400;white-space:nowrap;letter-spacing:0}
+.report-date{text-align:right;flex:none}.report-date strong{display:block;color:var(--neutral-700);font-size:18px}.report-date small{color:var(--neutral-500);font-size:11px}
+.report-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:var(--neutral-500);font-size:12px}.report-meta span+span:before{content:'·';margin-right:14px;color:#aeb6c1}
+.daily-note{background:#fff;border:1px solid var(--neutral-200);border-radius:13px;display:flex;align-items:flex-start;gap:18px;padding:17px 22px;margin-bottom:22px;box-shadow:0 3px 12px #182d4b03}
+.brief-label{white-space:nowrap;color:var(--brand);font-size:12px;font-weight:700;padding-top:2px;letter-spacing:.7px}.daily-note p{font-size:14px;color:var(--neutral-700);line-height:1.8;margin:0}
+.hero{background:linear-gradient(115deg,#74272d,#a3323c);border-radius:18px;padding:28px 30px;box-shadow:0 8px 22px #74272d10;margin-bottom:24px}.hero-item .label{font-size:12px!important;opacity:.75}.hero-item .value{font-size:29px!important}.hero-item .sub{font-size:12px!important;opacity:.85}.hero-item.advice .value{font-size:23px!important}.hero-dual{margin-top:24px;padding-top:20px}.dual-grid .dv{font-size:20px!important}.dual-grid .dv.state{font-size:15px!important}.dual-grid .dh{font-size:11px!important}.dual-grid .rk{font-size:12px!important}
+.section{padding:24px;border:1px solid var(--neutral-200);border-radius:16px;box-shadow:0 4px 18px #182d4b02;margin-bottom:22px}.section h2{font-size:18px!important;color:#313d4d;margin-bottom:20px;padding-bottom:14px;letter-spacing:.1px}.section h2:before{height:15px;width:3px}.two-col{gap:22px}.two-col>.section{margin-bottom:22px}.total-score-card{background:#fffafb;border-color:#f3dee0}.total-score-bar{height:18px}.factor-group{border-radius:10px;box-shadow:none!important}.factor-group-header{background:#fcfcfd;padding:15px 17px}.factor-group-header .name{font-size:15px!important}.factor-details-inner{padding:7px 18px 13px}.factor-row{gap:10px;padding:10px 0;font-size:13px}.factor-group-header .delta{font-size:11px}.roll-context{font-size:12px!important;background:#f7f8fa!important;padding:10px 16px!important}.nextday-card{border-radius:11px;background:#f9fafb}.energy-item.turning{background:#faf4e5;border-color:#c7a75d}.forecast-table td{padding:14px}.footer{font-size:12px;padding-top:12px}.footer .warn{background:transparent;border-left:2px solid #d5a1a6;font-size:11px;line-height:1.8}.brand-watermark-bl{font-size:11px}.footer .brand-footer{background:transparent}
+.flow-section{padding:26px}.flow-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.flow-heading h2{border:0;margin:0;padding:0}.flow-heading p{color:var(--neutral-500);font-size:12px;margin:5px 0 0 13px}.flow-dates{display:flex;gap:7px}
+.flow-date{font:inherit;font-size:13px;border:1px solid var(--neutral-200);background:#fff;color:var(--neutral-700);border-radius:9px;min-width:70px;padding:7px 10px;cursor:pointer}.flow-date small{display:block;color:var(--neutral-500);font-size:10px;margin-top:2px}.flow-date[aria-pressed=true]{background:var(--brand-dark);border-color:var(--brand-dark);color:white;box-shadow:0 3px 8px #74272d12}.flow-date[aria-pressed=true] small{color:#eac9cb}.flow-date:hover:not([aria-pressed=true]){background:var(--brand-bg)}
+.flow-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--neutral-700);font-size:12px;margin-bottom:14px}.flow-status strong{font-size:14px;color:#2b3b4b}.flow-contract{background:#eef2f7;color:#516277;border-radius:5px;padding:2px 7px;font-size:11px}.flow-check{margin-left:auto;color:#7d8b98;font-size:11px}
+.flow-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.flow-kpi{border:1px solid #edf0f4;background:#f8f9fb;border-radius:11px;padding:14px 16px}.flow-kpi .label{font-size:11px;color:var(--neutral-500)}.flow-kpi strong{display:block;font-size:25px;font-weight:650;color:#26384b;margin:4px 0 1px;line-height:1.3}.flow-kpi small{font-size:10px;color:#8a929d}.flow-kpi strong.negative,.flow-negative,.flow-readout strong.flow-negative{color:var(--signal-short)}.flow-kpi strong.positive,.flow-positive,.flow-readout strong.flow-positive{color:var(--signal-long)}
+.flow-chart-card{border:1px solid var(--neutral-200);border-radius:12px;overflow:hidden;margin-bottom:20px;background:#fff}.flow-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 0}.flow-chart-heading h3,.flow-subcard h3,.flow-periods h3{font-size:14px;font-weight:600;color:#344356}.flow-chart-heading span{font-size:10px;color:var(--neutral-500)}.flow-chart{height:335px;padding:0 8px;touch-action:pan-y}.flow-chart svg{display:block;width:100%;height:100%;outline-offset:-3px}.flow-readout{border-top:1px solid #edf0f4;background:#fafbfc;padding:10px 18px;font-size:11px;color:#667587;min-height:39px;line-height:1.7;display:flex;gap:15px;flex-wrap:wrap}.flow-readout strong{color:#35475b}.flow-readout span{white-space:nowrap}
+.flow-detail-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:20px}.flow-subcard{background:#fff;border:1px solid var(--neutral-200);border-radius:12px;padding:17px 18px}.flow-subcard h3{margin-bottom:12px}.flow-subcard .subcaption{font-size:10px;color:#89939f;line-height:1.6;margin-top:12px}
+.flow-stack{height:15px;border-radius:5px;overflow:hidden;display:flex;margin-bottom:15px}.flow-stack span{height:100%;min-width:0}.flow-kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}.flow-kind{display:grid;grid-template-columns:8px 28px 1fr 40px;align-items:center;gap:6px;font-size:11px;color:#667587}.flow-kind i{height:6px;width:6px;border-radius:2px}.flow-kind b{text-align:right;font-weight:500;color:#344356}.flow-kind em{text-align:right;font-size:10px;font-style:normal;color:#8a929d}
+.flow-band{margin:14px 0}.flow-band-heading{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#647488}.flow-band-heading strong{font-weight:600;font-size:12px}.flow-band-heading span small{font-size:10px;color:#8b95a0;margin-left:5px}.flow-band-track{height:6px;background:#f0f3f6;border-radius:4px;margin-top:8px;overflow:hidden}.flow-band-track span{height:100%;display:block;border-radius:4px;background:#647789}.flow-band-track span.negative{background:#a3acb7}
+.flow-periods{border:1px solid var(--neutral-200);border-radius:12px;padding:17px 18px}.flow-periods h3{margin-bottom:9px}.flow-period-table{width:100%;border-collapse:collapse;text-align:right;font-size:12px;color:#526174}.flow-period-table th{font-size:10px;font-weight:500;color:#9099a4;padding:10px 7px;border-bottom:1px solid #e9edf2}.flow-period-table td{padding:12px 7px;border-bottom:1px solid #f0f2f5}.flow-period-table th:first-child,.flow-period-table td:first-child{text-align:left}.flow-period-table tbody tr:last-child td{border:0;background:#fafbfc}.flow-period-table td:first-child{color:#344356;font-weight:500}.flow-periods .subcaption{font-size:10px;color:#89939f;line-height:1.7;margin-top:10px}.flow-footnote{color:#85909d;font-size:10px;line-height:1.85;margin-top:15px}.flow-source-warning{color:#996c38}
+button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media(max-width:900px){.flow-heading{flex-wrap:wrap}.flow-dates{margin-left:auto}.flow-detail-grid{grid-template-columns:1fr}.flow-kinds{grid-template-columns:repeat(4,1fr);gap:10px}.flow-kind{grid-template-columns:6px 25px 1fr}.flow-kind em{grid-column:2/4}.flow-period-table{font-size:11px}}
+@media(max-width:600px){
+ .container{padding:22px 12px 18px}.brandline{font-size:10px;letter-spacing:1.5px}.report-heading{gap:9px;align-items:flex-start}.header h1{font-size:23px!important}.header h1 span{display:block;font-size:13px;margin-top:3px;letter-spacing:1px}.report-date strong{font-size:14px}.report-date small{font-size:10px}.report-meta{font-size:10px;gap:7px}.report-meta span+span:before{margin-right:7px}
+ .daily-note{display:block;padding:14px 16px;margin-bottom:17px;border-radius:11px}.brief-label{font-size:10px;margin-bottom:6px}.daily-note p{font-size:12px;line-height:1.85}
+ .hero{padding:21px 17px;border-radius:15px;margin-bottom:17px}.hero-grid{gap:20px 12px}.hero-item .value{font-size:25px!important}.hero-item.advice .value{font-size:20px!important}.hero-item .sub{font-size:11px!important}.hero-item .label{font-size:11px!important}.hero-dual{padding-top:16px;margin-top:20px}.dual-grid{grid-template-columns:68px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px 7px}.dual-grid .dh{font-size:9px!important}.dual-grid .rk{font-size:11px!important}.dual-grid .dv{font-size:15px!important}.dual-grid .dv.state{font-size:11px!important}
+ .section{padding:19px 15px;border-radius:13px;margin-bottom:17px}.section h2{font-size:16px!important;margin-bottom:16px}.two-col{gap:0}.two-col>.section{margin-bottom:17px}.factor-row{gap:4px}.factor-group-header .name{font-size:13px!important}.nextday-card{padding:13px}.footer .warn{font-size:10px}.footer .brand-footer{font-size:11px}
+ .flow-section{padding:19px 14px}.flow-heading{display:block;margin-bottom:15px}.flow-heading h2{margin-bottom:0}.flow-heading p{font-size:10px;margin-top:4px}.flow-dates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:16px}.flow-date{min-width:0;padding:7px 3px;font-size:12px;border-radius:7px}.flow-date small{font-size:9px}
+ .flow-status{font-size:10px;gap:6px;margin-bottom:12px}.flow-status strong{font-size:12px}.flow-check{font-size:9px;margin-left:0;flex-basis:100%}.flow-contract{font-size:10px}.flow-kpis{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}.flow-kpi{padding:11px 12px;border-radius:8px}.flow-kpi .label{font-size:10px}.flow-kpi strong{font-size:22px;margin-top:3px}.flow-kpi small{font-size:9px}
+ .flow-chart-card{margin-bottom:15px}.flow-chart-heading{display:block;padding:13px 13px 0}.flow-chart-heading h3{font-size:12px}.flow-chart-heading span{font-size:9px;display:block;margin-top:3px}.flow-chart{height:335px;padding:0}.flow-readout{font-size:10px;padding:9px 12px;gap:2px 12px;min-height:54px}
+ .flow-detail-grid{gap:13px;margin-bottom:15px}.flow-subcard{padding:14px}.flow-subcard h3,.flow-periods h3{font-size:12px}.flow-kinds{grid-template-columns:1fr 1fr;gap:10px 14px}.flow-kind{grid-template-columns:6px 26px 1fr 35px;font-size:10px;gap:4px}.flow-kind em{grid-column:auto;font-size:9px}.flow-stack{height:12px}
+ .flow-periods{padding:14px 12px}.flow-period-table thead{display:none}.flow-period-table,.flow-period-table tbody{display:block}.flow-period-table tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;border-bottom:1px solid #edf0f4;padding:10px 0}.flow-period-table td{display:flex;justify-content:space-between;text-align:right;gap:5px;padding:2px 0;border:0;font-size:10px}.flow-period-table td:first-child{grid-column:1/-1;text-align:left;font-size:11px;margin-bottom:3px}.flow-period-table td:before{content:attr(data-label);color:#8c96a2;font-size:9px}.flow-period-table td:first-child:before{content:none}.flow-period-table tr:last-child{border:0}.flow-period-table tbody tr:last-child td{background:transparent}.flow-period-table td:last-child{grid-column:1/-1}.flow-periods .subcaption,.flow-footnote{font-size:9px}
+}
+</style></head>
+<body>
+<div class="container">
+<!-- BRANDING_PATCH_MARK: 右上角水印 -->
+<div class="brand-watermark-tr">【中泰固收团队】</div>
+
+  <header class="header"><div class="brandline">中泰固收 · 量化研究</div><div class="report-heading"><h1>TL2703 量化择时 <span>· 每日报告</span></h1><div class="report-date"><strong>2026.12.07</strong><small>收盘更新</small></div></div><div class="report-meta"><span>主力合约 <strong>TL2703</strong></span><span>30年期国债期货</span><span>熊市趋势</span><span>日线 × 60分钟</span></div></header><section class="daily-note" aria-label="每日简报"><div class="brief-label">每日简报</div><p>TL2703收于118.64，日线评分+33.8（较昨日+12.6），60分钟+23.5，日线空仓，60分钟空仓。C 趋势结构是主要拖累；换月调整试算分别为+34.7、+23.9，正式信号保持原口径。分钟试算采用盘中持仓，与日终口径差异待核验。</p></section>
+<div class="hero">
+    <div class="hero-grid">
+      <div class="hero-item advice">
+        <div class="label">日线模型建议</div>
+        <div class="value">— 观望 —</div>
+        <div class="sub">日线实际：空仓 · 综合评分 +33.8 / ±100</div>
+      </div>
+      <div class="hero-item">
+        <div class="label">TL2703 当前价</div>
+        <div class="value">118.640</div>
+        <div class="sub">基准日收盘</div>
+      </div>
+      <div class="hero-item">
+        <div class="label">月度目标 (20D)</div>
+        <div class="value">118.960</div>
+        <div class="sub">综合预测 · 上涨概率 65.1%</div>
+      </div>
+      <div class="hero-item">
+        <div class="label">参考止损</div>
+        <div class="value">±1.1786</div>
+        <div class="sub">2×ATR · ATR(14)=0.5893</div>
+      </div>
+    </div>
+    <div class="hero-dual"><div class="dual-grid"><span class="dh"></span><span class="dh">综合评分 / 开仓评分线</span><span class="dh">真实持仓</span><span class="dh">市场状态</span><span class="rk">日线 · 2026-12-07</span><span class="dv tone-long">+33.8 <small>/ −15</small></span><span class="dv tone-flat flat">空仓</span><span class="dv state tone-short">🐻📉 熊市趋势</span><span class="rk">60分钟 · 15:15</span><span class="dv tone-long">+23.5 <small>/ −15</small></span><span class="dv tone-flat flat">空仓</span><span class="dv state tone-short">🐻📉 熊市趋势</span></div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="section">
+      <h2>市场状态判断</h2>
+      <div style="margin-bottom: 8px; font-size: 13px; color: var(--neutral-500);">
+        判断依据：过去 40 日动量信号 vs 均值回归信号的实际胜率对比
+      </div>
+      <div style="margin-top: 18px;">
+        <div class="winrate-row">
+          <div class="label">动量胜率（趋势市）</div>
+          <div class="bar-wrap"><div class="bar momentum" style="width: 48.5%"></div></div>
+          <div class="pct">48.5%</div>
+        </div>
+        <div class="winrate-row">
+          <div class="label">回归胜率（震荡市）</div>
+          <div class="bar-wrap"><div class="bar reversion" style="width: 44.7%"></div></div>
+          <div class="pct">44.7%</div>
+        </div>
+      </div>
+      <div class="prob-block">
+        <div class="prob-row">
+          <div class="plabel">趋势市概率</div>
+          <div class="ptrack"><div class="pfill" style="width: 56.2%"></div></div>
+          <div class="pval">56.2%</div>
+        </div>
+        <div class="prob-row">
+          <div class="plabel">震荡市概率</div>
+          <div class="ptrack"><div class="pfill" style="width: 43.8%; opacity: 0.5;"></div></div>
+          <div class="pval">43.8%</div>
+        </div>
+      </div>
+      <div class="state-tag tone-short">
+        🐻📉 熊市趋势
+      </div>
+      
+      <div class="state-summary">
+        胜率差 +3.7% → 中等置信度<br>
+        近 10 日变化：动量 -5.6% · 回归 +0.3%
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>综合评分</h2>
+      <div class="total-score-card">
+        <div class="header-row">
+          <div class="title">
+            22 因子综合得分
+            <div class="total-score-meta"><span class="delta up">▲ 12.6</span><span>昨日 +21.3</span></div>
+          </div>
+          <div>
+            <span class="value tone-long">+33.8</span>
+            <span class="value-sub">/ ±100</span>
+          </div>
+        </div>
+        <div class="total-score-bar">
+          <div class="marker" style="left: calc(66.9% - 2px);"></div>
+        </div>
+        <div class="total-score-legend">
+          <span>-100 强空</span><span>-30</span>
+          <span style="color: var(--neutral-700); font-weight: 600;">0 中性 · 刻度非开仓门槛</span>
+          <span>+30</span><span>+100 强多</span>
+        </div>
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--neutral-200); font-size: 13px; color: var(--neutral-700);">
+          开空评分线 −15，禁止开多；官方建议：<strong>— 观望 —</strong>；日线实际：<strong>空仓</strong>
+        </div>
+      </div>
+      <div style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+        <div style="text-align: center; padding: 12px; background: var(--neutral-50); border-radius: 8px;">
+          <div style="font-size: 11px; color: var(--neutral-500);">ATR(14)</div>
+          <div style="font-size: 18px; font-weight: 600; margin-top: 2px;">0.5893</div>
+        </div>
+        <div style="text-align: center; padding: 12px; background: var(--neutral-50); border-radius: 8px;">
+          <div style="font-size: 11px; color: var(--neutral-500);">HV20</div>
+          <div style="font-size: 18px; font-weight: 600; margin-top: 2px;">6.18%</div>
+        </div>
+        <div style="text-align: center; padding: 12px; background: var(--neutral-50); border-radius: 8px;">
+          <div style="font-size: 11px; color: var(--neutral-500);">趋势强度</div>
+          <div style="font-size: 18px; font-weight: 600; margin-top: 2px;">0.56</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section flow-section" id="daily-flow" aria-label="每日分时单流"><div class="flow-heading"><div><h2>每日分时单流</h2><p>近五个交易日 · 当日主力合约</p></div><div class="flow-dates" id="flow-dates" aria-label="选择单流日期"></div></div><div class="flow-status" id="flow-status" aria-live="polite"></div><div class="flow-kpis" id="flow-kpis"></div><div class="flow-chart-card"><div class="flow-chart-heading"><h3>日内价格与开仓方向</h3><span>5分钟聚合 · 午间休市压缩显示 · 触碰曲线查看</span></div><div class="flow-chart" id="flow-chart"></div><div class="flow-readout" id="flow-readout"></div></div><div class="flow-detail-grid"><div class="flow-subcard"><h3>八类开平结构</h3><div class="flow-stack" id="flow-stack"></div><div class="flow-kinds" id="flow-kinds"></div><p class="subcaption">红色为主动买入，绿色为主动卖出，灰色为双边成交。</p><p class="subcaption" id="flow-close-note"></p></div><div class="flow-subcard"><h3>分价带净增仓 <small style="font-size:10px;font-weight:400;color:#89939f">/ 手</small></h3><div id="flow-bands"></div><p class="subcaption">按当日快照价格区间等分三档；条形长度为绝对变化，正负方向以数值为准。</p></div></div><div class="flow-periods"><h3>分时段拆解</h3><table class="flow-period-table"><thead><tr><th>时段</th><th>成交</th><th>净增仓</th><th>买卖比</th><th>开仓净多</th><th>价格</th></tr></thead><tbody id="flow-period-body"></tbody></table><p class="subcaption">成交及持仓单位为手。早盘含集合竞价；早盘、午后、尾盘覆盖全天，“最后30分钟”为尾盘子集。</p></div><p class="flow-footnote">来源：同花顺 iFinD 快照；方向和开平性质为推导值，仅作描述性跟踪。开仓净多为多开减空开，并非资金金额。主力持仓在换月期受移仓影响。<span class="flow-source-warning" id="flow-source-note"></span></p></section>
+<div class="section">
+    <h2>因子打分明细 · 点击展开</h2>
+    <div style="font-size: 12px; color: var(--neutral-500); margin-bottom: 14px;">
+      mode = bear_trend · 板块分 = 板块原始分 × 当日权重 × 100；子项为看盘参考，不参与汇总
+    </div>
+    <div id="factor-groups"></div>
+  </div>
+
+  
+    <div class="section">
+        <h2>次日操作预判</h2>
+        <div class="nextday-grid">
+            <div class="nextday-card">
+                
+    <div class="nextday-card-title">
+        <div class="pos"><span class="pos-chip tone-flat flat">日线 空仓</span><span class="pos-chip m60 tone-flat flat">60分钟 空仓</span></div>
+        
+    </div>
+    
+                
+            <div style="font-size:13px;color:var(--neutral-700);margin-bottom:14px;">
+                当前评分 <strong style="font-size:18px;color:var(--brand-dark);">+33.8</strong>
+            </div>
+            
+            <div class="dist-row">
+                <span class="label">距做多线 +15</span>
+                <div class="track"><div class="fill long" style="width:37%"></div></div>
+                <span class="value">-18.8 分</span>
+            </div>
+            
+            <div class="dist-row">
+                <span class="label">距做空线 -15</span>
+                <div class="track"><div class="fill short" style="width:0%"></div></div>
+                <span class="value">-48.8 分</span>
+            </div>
+            <div class="velocity-note long-blocked">当前状态<strong>禁开多</strong>；跨越做多评分线不代表开多信号。</div><div class="velocity-note m60">⏱ 60 分钟 15:15　评分 <strong>+23.5</strong> / 空≤-15，禁开多　持仓 <strong>空仓</strong>；持仓退出另按交易规则。</div>
+            </div>
+            
+            <div class="nextday-card">
+                <div style="font-size:14px;font-weight:600;color:var(--neutral-700);margin-bottom:14px;">
+                    因子 10 日能量榜
+                </div>
+                <div class="energy-list">
+                <div class="energy-item turning">
+                    <div class="head">⇌ 转折信号</div>
+                    <div class="name">A 动量外推</div>
+                    <div class="detail">5日累计 +19.6 → 改善中</div>
+                </div>
+                
+                <div class="energy-item turning">
+                    <div class="head">⇌ 转折信号</div>
+                    <div class="name">C 趋势结构</div>
+                    <div class="detail">5日累计 +15.6 → 改善中</div>
+                </div>
+                
+                <div class="energy-item turning">
+                    <div class="head">⇌ 转折信号</div>
+                    <div class="name">D 持仓资金</div>
+                    <div class="detail">5日累计 +6.6 → 改善中</div>
+                </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+
+  <div class="section">
+    <h2>三方法综合预测</h2>
+    <div class="tabs">
+      <div class="tab active" data-tab="monthly">月度（20 日）</div>
+      <div class="tab" data-tab="quarterly">季度（60 日）</div>
+    </div>
+    <table class="forecast-table">
+      <thead>
+        <tr>
+          <th>方法</th><th style="width: 140px;">权重</th>
+          <th>目标价</th><th>预期涨跌</th><th>说明</th>
+        </tr>
+      </thead>
+      <tbody id="forecast-body"></tbody>
+    </table>
+    <div style="margin-top: 18px; padding: 16px; background: var(--neutral-50); border-radius: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <div>
+        <div style="font-size: 12px; color: var(--neutral-500); margin-bottom: 4px;">ATR 区间（<span id="period-label">月度</span>）</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--neutral-700); font-variant-numeric: tabular-nums;" id="atr-range">—</div>
+      </div>
+      <div>
+        <div style="font-size: 12px; color: var(--neutral-500); margin-bottom: 4px;">历史相似区间</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--neutral-700); font-variant-numeric: tabular-nums;" id="hist-range">—</div>
+      </div>
+      <div>
+        <div style="font-size: 12px; color: var(--neutral-500); margin-bottom: 4px;">上涨概率</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--brand); font-variant-numeric: tabular-nums;" id="up-prob">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>关键价位阶梯</h2>
+    <div style="font-size: 12px; color: var(--neutral-500); margin-bottom: 14px;">
+      按价格由高到低排列 · 阻力（上方）/ 支撑（下方）一目了然
+    </div>
+    <div class="price-ladder" id="price-ladder"></div>
+  </div>
+
+  <div class="section">
+    <h2>股债联合因子背景</h2>
+    <div class="stock-bond">
+      <div class="stock-bond-grid">
+        <div class="stock-bond-item">
+          <div class="l">上证综指</div>
+          <div class="v">3600.62</div>
+          <div class="s">日涨跌 —</div>
+        </div>
+        <div class="stock-bond-item">
+          <div class="l">近 5 日涨跌</div>
+          <div class="v tone-short">-2.01%</div>
+          <div class="s">近 20 日 -1.64%</div>
+        </div>
+        <div class="stock-bond-item">
+          <div class="l">20 日相关系数</div>
+          <div class="v">+0.024</div>
+          <div class="s">60 日 +0.085</div>
+        </div>
+        <div class="stock-bond-item">
+          <div class="l">联合信号</div>
+          <div class="v tone-short">-0.047</div>
+          <div class="s">+0.024 × -2.01%</div>
+        </div>
+      </div>
+      <div class="stock-bond-conclude tone-short">
+        <strong>四象限判断</strong>：正相关＋股跌 → 债跌预期　|　
+        <strong>概率调整</strong>：-1.5%（月度）  -0.8%（季度）
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="warn">
+      ⚠ <strong>纯技术预测，不含基本面。</strong>历史相似样本 = 227 个，置信度较高。本报告由 TL 量化择时模型 v3.3-FINAL 自动生成，不构成投资建议。
+    </div>
+    <div class="brand-footer">
+      <strong>中泰证券固定收益研究</strong> · 联系人：<strong>吕品 / 苏鸿婷</strong>
+    </div>
+    <div>TL 量化择时模型 · v3.3-FINAL · 每日报告</div>
+    <!-- BRANDING_PATCH_MARK: 左下 slogan -->
+    <div class="brand-watermark-bl">诚实 · 工匠 · 品味</div>
+  </div>
+
+</div>
+<script>
+const DATA = {"factor_groups": [{"name": "A 动量外推因子", "score": 14.9, "max_score": 29.0, "score_change": 4.4, "prev_score": 10.6, "items": [{"name": "MACD", "detail": "DIF=0.17098  DEA=0.07594  柱=0.19009", "judge": "金叉+红柱伸长 ✓", "score": 12.0, "max_score": 12.0}, {"name": "RSI(14)", "detail": "66.41  ↓", "judge": "正区间↓ ✓", "score": 10.0, "max_score": 10.0}, {"name": "ROC(10)", "detail": "+0.876%", "judge": "正向动量 ✓ (+0.876%)", "score": 7.0, "max_score": 7.0}]}, {"name": "B 均值回归因子", "score": 0.0, "max_score": 21.0, "score_change": 0.0, "prev_score": -0.0, "items": [{"name": "Stoch", "detail": "K=95.8  D=87.6", "judge": "金叉/超买区", "score": 4.0, "max_score": 8.0}, {"name": "CCI(20)", "detail": "+122.4", "judge": "正区间 ✓ (+122.4)", "score": 5.0, "max_score": 5.0}, {"name": "布林中轨", "detail": "收盘=118.640  中轨=117.588  昨收=118.000", "judge": "中轨上方·继续上行 ✓", "score": 8.0, "max_score": 8.0}]}, {"name": "C 趋势结构因子", "score": 11.5, "max_score": 30.0, "score_change": -4.2, "prev_score": 15.7, "items": [{"name": "均线排列", "detail": "MA快线=118.128 / MA慢线=117.588 / MA趋势线=117.252", "judge": "多头排列 ✓", "score": 15.0, "max_score": 15.0}, {"name": "布林带宽", "detail": "", "judge": "扩张中 ✓ (0.0177 > 均值0.0170)", "score": 5.0, "max_score": 5.0}, {"name": "布林突破", "detail": "上轨=118.628  下轨=116.548", "judge": "突破上轨 ✓", "score": 10.0, "max_score": 10.0}]}, {"name": "D 持仓资金因子", "score": 7.5, "max_score": 20.0, "score_change": 12.5, "prev_score": -5.0, "items": [{"name": "持仓量", "detail": "OI=209208  变化=+18.60%", "judge": "OI增+价涨=多头入场 ✓", "score": 12.0, "max_score": 12.0}, {"name": "成交量", "detail": "132777（20日均量131134）", "judge": "量能正常上涨 (1.01×均量)", "score": 0.0, "max_score": 8.0}]}, {"name": "E 股债联合因子", "score": -0.1, "max_score": 15.0, "score_change": -0.1, "prev_score": 0.0, "items": [{"name": "综合结论", "detail": "弱空信号   （联合值 = -0.05）", "judge": "弱空信号   （联合值 = -0.05）", "score": -3.0, "max_score": 15.0}]}], "monthly": {"label": "月度", "rows": [{"method": "①动量外推", "weight": 39, "target": 119.977, "pct": 1.13, "note": "动量综合强度 +1.30"}, {"method": "②均值回归", "weight": 31, "target": 117.465, "pct": -0.99, "note": "回归中枢 117.454 · 半衰期 3.0日"}, {"method": "③历史形态", "weight": 30, "target": 119.154, "pct": 0.43, "note": "227 个相似样本"}], "total_target": 118.96, "total_pct": 0.27, "total_note": "—", "atr_range": "115.798 ~ 122.123", "hist_range": "118.259 ~ 120.051", "up_prob": "65.1%"}, "quarterly": {"label": "季度", "rows": [{"method": "①动量外推", "weight": 39, "target": 122.651, "pct": 3.38, "note": "动量综合强度 +1.30"}, {"method": "②均值回归", "weight": 31, "target": 117.454, "pct": -1.0, "note": "回归中枢 117.454 · 半衰期 3.0日"}, {"method": "③历史形态", "weight": 30, "target": 119.924, "pct": 1.08, "note": "227 个相似样本"}], "total_target": 120.239, "total_pct": 1.35, "total_note": "—", "atr_range": "114.762 ~ 125.717", "hist_range": "118.749 ~ 121.514", "up_prob": "78.4%"}, "price_ladder": [{"name": "季度ATR上轨", "price": 125.717, "diff": 5.96, "tag": "阻力", "kind": "resistance"}, {"name": "月度ATR上轨", "price": 122.123, "diff": 2.94, "tag": "阻力", "kind": "resistance"}, {"name": "动量月度目标", "price": 119.977, "diff": 1.13, "tag": "参考", "kind": "resistance"}, {"name": "当前价格", "price": 118.64, "diff": 0.0, "tag": "基准", "kind": "current"}, {"name": "布林上轨", "price": 118.628, "diff": -0.01, "tag": "阻力", "kind": "support"}, {"name": "黄金 78.6%", "price": 118.403, "diff": -0.2, "tag": "黄金", "kind": "support"}, {"name": "黄金 61.8%", "price": 118.028, "diff": -0.52, "tag": "黄金", "kind": "support"}, {"name": "黄金 50.0%", "price": 117.765, "diff": -0.74, "tag": "黄金", "kind": "support"}, {"name": "MA20均线", "price": 117.588, "diff": -0.89, "tag": "支撑", "kind": "support"}, {"name": "黄金 38.2%", "price": 117.502, "diff": -0.96, "tag": "黄金", "kind": "support"}, {"name": "均值回归中枢", "price": 117.454, "diff": -1.0, "tag": "均值", "kind": "support"}, {"name": "黄金 23.6%", "price": 117.176, "diff": -1.23, "tag": "黄金", "kind": "support"}, {"name": "MA100均线", "price": 116.681, "diff": -1.65, "tag": "支撑", "kind": "support"}, {"name": "布林下轨", "price": 116.548, "diff": -1.76, "tag": "支撑", "kind": "support"}, {"name": "月度ATR下轨", "price": 115.798, "diff": -2.4, "tag": "支撑", "kind": "support"}, {"name": "季度ATR下轨", "price": 114.762, "diff": -3.27, "tag": "支撑", "kind": "support"}]};
+
+function renderFactorGroups() {
+  const container = document.getElementById('factor-groups');
+  DATA.factor_groups.forEach((grp, idx) => {
+    const ratio = grp.max_score > 0 ? (grp.score / grp.max_score) : 0;
+    const absPct = Math.min(Math.abs(ratio) * 100, 100);
+    const scoreClass = grp.score > 0.1 ? 'pos' : (grp.score < -0.1 ? 'neg' : 'neutral');
+    const fillHtml = grp.score > 0
+      ? `<div class="fill pos" style="width: ${absPct/2}%;"></div>`
+      : (grp.score < 0 ? `<div class="fill neg" style="width: ${absPct/2}%;"></div>` : '');
+    const itemsHtml = grp.items.map(it => {
+      const itClass = it.score > 0 ? 'pos' : (it.score < 0 ? 'neg' : 'zero');
+      const sign = it.score > 0 ? '+' : '';
+      return `
+        <div class="factor-row">
+          <div class="fname">${it.name}</div>
+          <div class="fdetail">${it.detail}</div>
+          <div class="fjudge">${it.judge}</div>
+          <div class="fscore ${itClass}">${sign}${it.score} / ${it.max_score}</div>
+        </div>`;
+    }).join('');
+    const groupEl = document.createElement('div');
+    groupEl.className = 'factor-group';
+    const scoreSign = grp.score > 0 ? '+' : '';
+    groupEl.innerHTML = `
+      <div class="factor-group-header">
+        <span class="caret">▶</span>
+        <span class="name">${grp.name}</span>
+        <div class="score-bar"><div class="track"><div class="midline"></div>${fillHtml}</div></div>
+        <span class="score-value ${scoreClass}">${scoreSign}${grp.score.toFixed(1)} / ${grp.max_score}${
+          grp.prev_score !== null && grp.prev_score !== undefined
+            ? ` <span class="delta ${grp.score_change > 0 ? 'up' : grp.score_change < 0 ? 'down' : 'flat'}">${grp.score_change > 0 ? '▲' : grp.score_change < 0 ? '▼' : '─'} ${Math.abs(grp.score_change).toFixed(1)}</span>`
+            : ''
+        }</span>
+      </div>
+      <div class="factor-details"><div class="factor-details-inner">${itemsHtml}</div></div>`;
+    container.appendChild(groupEl);
+    groupEl.querySelector('.factor-group-header').addEventListener('click', () => {
+      groupEl.classList.toggle('open');
+    });
+    if (idx === 0) groupEl.classList.add('open');
+  });
+}
+
+function renderForecast(period) {
+  const data = DATA[period];
+  if (!data) return;
+  const tbody = document.getElementById('forecast-body');
+  const rowsHtml = data.rows.map(r => `
+    <tr>
+      <td style="font-weight: 500;">${r.method}</td>
+      <td><div class="weight-cell"><span>${r.weight}%</span><div class="weight-bar"><div class="fill" style="width: ${r.weight}%;"></div></div></div></td>
+      <td style="font-weight: 600;">${r.target.toFixed(3)}</td>
+      <td class="${r.pct > 0 ? 'pct-pos' : r.pct < 0 ? 'pct-neg' : 'tone-flat'}">${r.pct > 0 ? '+' : ''}${r.pct.toFixed(2)}%</td>
+      <td style="color: var(--neutral-500); font-size: 12px;">${r.note || ''}</td>
+    </tr>`).join('');
+  const totalSign = data.total_pct > 0 ? '+' : '';
+  tbody.innerHTML = rowsHtml + `
+    <tr class="total">
+      <td>★ 综合加权</td>
+      <td>100%</td>
+      <td style="font-size: 15px;">${data.total_target.toFixed(3)}</td>
+      <td class="${data.total_pct > 0 ? 'pct-pos' : data.total_pct < 0 ? 'pct-neg' : 'tone-flat'}" style="font-size: 14px;">${totalSign}${data.total_pct.toFixed(2)}%</td>
+      <td>${data.total_note || ''}</td>
+    </tr>`;
+  document.getElementById('period-label').textContent = data.label;
+  document.getElementById('atr-range').textContent = data.atr_range;
+  document.getElementById('hist-range').textContent = data.hist_range;
+  document.getElementById('up-prob').textContent = data.up_prob;
+}
+
+function renderPriceLadder() {
+  const container = document.getElementById('price-ladder');
+  const PIVOT_THRESHOLD = 0.3;  // ±0.3% 视为中枢
+
+  // 分组
+  const resistance = [];
+  const pivot = [];
+  const support = [];
+  DATA.price_ladder.forEach(p => {
+    if (p.kind === 'current') {
+      pivot.push(p);
+    } else if (Math.abs(p.diff) <= PIVOT_THRESHOLD) {
+      pivot.push(p);
+    } else if (p.diff > 0) {
+      resistance.push(p);
+    } else {
+      support.push(p);
+    }
+  });
+
+  // 每组内按价格从高到低排
+  const byPriceDesc = (a, b) => b.price - a.price;
+  resistance.sort(byPriceDesc);
+  pivot.sort(byPriceDesc);
+  support.sort(byPriceDesc);
+
+  // 渲染一行
+  function row(p) {
+    const arrow = p.kind === 'current' ? '●' : (p.diff > 0 ? '▲' : '▼');
+    const diffClass = p.diff > 0 ? 'pos' : (p.diff < 0 ? 'neg' : '');
+    const sign = p.diff > 0 ? '+' : '';
+    // 黄金分割位 tag 加额外类名
+    const tagClass = p.tag === '黄金' ? 'tag gold' : 'tag';
+    return `
+      <div class="ladder-item ${p.kind}">
+        <span class="arrow">${arrow}</span>
+        <span class="name">${p.name}</span>
+        <span class="price">${p.price.toFixed(3)}</span>
+        <span class="diff ${diffClass}">${sign}${p.diff.toFixed(2)}%</span>
+        <span class="${tagClass}">${p.tag}</span>
+      </div>`;
+  }
+
+  const sections = [];
+  if (resistance.length) {
+    sections.push(`<div class="ladder-group-title">阻力区 · 上方 ${resistance.length} 档</div>`);
+    sections.push(resistance.map(row).join(''));
+  }
+  if (pivot.length) {
+    sections.push(`<div class="ladder-group-title pivot">中枢区 · ±${PIVOT_THRESHOLD}% 内 ${pivot.length} 档</div>`);
+    sections.push(pivot.map(row).join(''));
+  }
+  if (support.length) {
+    sections.push(`<div class="ladder-group-title">支撑区 · 下方 ${support.length} 档</div>`);
+    sections.push(support.map(row).join(''));
+  }
+  container.innerHTML = sections.join('');
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderForecast(tab.dataset.tab);
+  });
+});
+
+renderFactorGroups();
+renderForecast('monthly');
+renderPriceLadder();
+</script>
+<script>document.addEventListener('DOMContentLoaded',()=>{
+const group=[...document.querySelectorAll('.factor-group')].find(e=>e.textContent.includes('D 持仓资金'));
+if(group){const note=document.createElement('div');note.className='roll-context';
+note.style.cssText='font-size:13px;line-height:1.6;padding:6px 14px;color:#546171;background:#f4f6f8';
+note.textContent="TL2612持仓-18手，远月合计+12,244手；远月增仓比近月减仓多12,226手，不能全部归为移仓；全合约净变动+12,226手（+5.52%）。持仓口径差异：TL2612日线持仓4,969手、末根分钟持仓4,970手。分钟试算沿用盘中持仓，日终差异原因待核验。 日线全合约持仓试算+34.7；正式评分不变。";group.appendChild(note);}});</script><script>document.addEventListener('DOMContentLoaded',()=>{
+      document.querySelectorAll('.factor-group').forEach(group=>{
+        group.classList.add('open');const h=group.querySelector('.factor-group-header');h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','true');
+        h.addEventListener('click',()=>h.setAttribute('aria-expanded',String(group.classList.contains('open'))));
+        h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click();}});
+      });
+      document.querySelectorAll('.tab').forEach(tab=>{tab.setAttribute('role','button');tab.tabIndex=0;tab.setAttribute('aria-pressed',String(tab.classList.contains('active')));
+        tab.addEventListener('click',()=>document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',String(t.classList.contains('active')))));
+        tab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tab.click();}});
+      });
+    });</script><script>const FLOW_DATA = {"as_of":"2026-12-07","days":[{"date":"2026-12-01","contract":"TL2703","summary":{"vol":133382.0,"oi":9022.0,"buy":71560.0,"sell":61822.0,"bs_ratio":1.157516741613018,"px0":117.5,"px1":117.88,"多开":34298.0,"空开":29700.0,"双开":4019.0,"多平":24595.0,"空平":27624.0,"双平":2698.0,"多换":6008.0,"空换":4440.0,"开仓量":68017.0,"平仓量":54917.0,"换手量":10448.0,"开仓净多":4598.0,"平仓净多":-3029.0},"series":[{"time":"09:30","price":117.53,"volume":238,"oi":10,"open_net":130,"open_cumulative":130,"oi_cumulative":10},{"time":"09:35","price":117.64,"volume":11268,"oi":560,"open_net":867,"open_cumulative":997,"oi_cumulative":570},{"time":"09:40","price":117.66,"volume":5504,"oi":421,"open_net":-225,"open_cumulative":772,"oi_cumulative":991},{"time":"09:45","price":117.78,"volume":6245,"oi":997,"open_net":507,"open_cumulative":1279,"oi_cumulative":1988},{"time":"09:50","price":117.76,"volume":6068,"oi":513,"open_net":581,"open_cumulative":1860,"oi_cumulative":2501},{"time":"09:55","price":117.74,"volume":4818,"oi":879,"open_net":16,"open_cumulative":1876,"oi_cumulative":3380},{"time":"10:00","price":117.79,"volume":4671,"oi":697,"open_net":539,"open_cumulative":2415,"oi_cumulative":4077},{"time":"10:05","price":117.79,"volume":3959,"oi":1207,"open_net":438,"open_cumulative":2853,"oi_cumulative":5284},{"time":"10:10","price":117.75,"volume":3128,"oi":519,"open_net":-25,"open_cumulative":2828,"oi_cumulative":5803},{"time":"10:15","price":117.67,"volume":3523,"oi":-218,"open_net":-542,"open_cumulative":2286,"oi_cumulative":5585},{"time":"10:20","price":117.73,"volume":2483,"oi":128,"open_net":398,"open_cumulative":2684,"oi_cumulative":5713},{"time":"10:25","price":117.71,"volume":1698,"oi":-55,"open_net":-33,"open_cumulative":2651,"oi_cumulative":5658},{"time":"10:30","price":117.76,"volume":2157,"oi":17,"open_net":332,"open_cumulative":2983,"oi_cumulative":5675},{"time":"10:35","price":117.72,"volume":1840,"oi":186,"open_net":126,"open_cumulative":3109,"oi_cumulative":5861},{"time":"10:40","price":117.77,"volume":2061,"oi":-202,"open_net":251,"open_cumulative":3360,"oi_cumulative":5659},{"time":"10:45","price":117.74,"volume":1504,"oi":-72,"open_net":-235,"open_cumulative":3125,"oi_cumulative":5587},{"time":"10:50","price":117.71,"volume":1728,"oi":124,"open_net":-34,"open_cumulative":3091,"oi_cumulative":5711},{"time":"10:55","price":117.71,"volume":1116,"oi":-35,"open_net":26,"open_cumulative":3117,"oi_cumulative":5676},{"time":"11:00","price":117.76,"volume":1447,"oi":65,"open_net":205,"open_cumulative":3322,"oi_cumulative":5741},{"time":"11:05","price":117.81,"volume":2801,"oi":473,"open_net":568,"open_cumulative":3890,"oi_cumulative":6214},{"time":"11:10","price":117.84,"volume":5061,"oi":162,"open_net":659,"open_cumulative":4549,"oi_cumulative":6376},{"time":"11:15","price":117.82,"volume":1819,"oi":139,"open_net":65,"open_cumulative":4614,"oi_cumulative":6515},{"time":"11:20","price":117.84,"volume":2874,"oi":-59,"open_net":-156,"open_cumulative":4458,"oi_cumulative":6456},{"time":"11:25","price":117.87,"volume":2903,"oi":178,"open_net":76,"open_cumulative":4534,"oi_cumulative":6634},{"time":"11:30","price":117.89,"volume":2920,"oi":-20,"open_net":570,"open_cumulative":5104,"oi_cumulative":6614},{"time":"13:00","price":117.91,"volume":160,"oi":89,"open_net":160,"open_cumulative":5264,"oi_cumulative":6703},{"time":"13:05","price":117.93,"volume":4053,"oi":355,"open_net":211,"open_cumulative":5475,"oi_cumulative":7058},{"time":"13:10","price":117.89,"volume":1720,"oi":262,"open_net":-25,"open_cumulative":5450,"oi_cumulative":7320},{"time":"13:15","price":117.83,"volume":1968,"oi":171,"open_net":97,"open_cumulative":5547,"oi_cumulative":7491},{"time":"13:20","price":117.84,"volume":1532,"oi":133,"open_net":17,"open_cumulative":5564,"oi_cumulative":7624},{"time":"13:25","price":117.79,"volume":2473,"oi":-32,"open_net":-304,"open_cumulative":5260,"oi_cumulative":7592},{"time":"13:30","price":117.79,"volume":1947,"oi":439,"open_net":-202,"open_cumulative":5058,"oi_cumulative":8031},{"time":"13:35","price":117.82,"volume":1887,"oi":405,"open_net":261,"open_cumulative":5319,"oi_cumulative":8436},{"time":"13:40","price":117.81,"volume":911,"oi":166,"open_net":-57,"open_cumulative":5262,"oi_cumulative":8602},{"time":"13:45","price":117.73,"volume":2385,"oi":45,"open_net":-477,"open_cumulative":4785,"oi_cumulative":8647},{"time":"13:50","price":117.75,"volume":2324,"oi":33,"open_net":-63,"open_cumulative":4722,"oi_cumulative":8680},{"time":"13:55","price":117.79,"volume":1500,"oi":35,"open_net":217,"open_cumulative":4939,"oi_cumulative":8715},{"time":"14:00","price":117.77,"volume":1323,"oi":144,"open_net":39,"open_cumulative":4978,"oi_cumulative":8859},{"time":"14:05","price":117.68,"volume":4236,"oi":-424,"open_net":-402,"open_cumulative":4576,"oi_cumulative":8435},{"time":"14:10","price":117.68,"volume":2021,"oi":-38,"open_net":-375,"open_cumulative":4201,"oi_cumulative":8397},{"time":"14:15","price":117.7,"volume":919,"oi":-31,"open_net":-24,"open_cumulative":4177,"oi_cumulative":8366},{"time":"14:20","price":117.69,"volume":1327,"oi":89,"open_net":-165,"open_cumulative":4012,"oi_cumulative":8455},{"time":"14:25","price":117.74,"volume":1619,"oi":385,"open_net":-157,"open_cumulative":3855,"oi_cumulative":8840},{"time":"14:30","price":117.74,"volume":1653,"oi":-9,"open_net":63,"open_cumulative":3918,"oi_cumulative":8831},{"time":"14:35","price":117.78,"volume":1009,"oi":241,"open_net":-15,"open_cumulative":3903,"oi_cumulative":9072},{"time":"14:40","price":117.79,"volume":980,"oi":160,"open_net":65,"open_cumulative":3968,"oi_cumulative":9232},{"time":"14:45","price":117.78,"volume":1337,"oi":-21,"open_net":-191,"open_cumulative":3777,"oi_cumulative":9211},{"time":"14:50","price":117.85,"volume":1649,"oi":147,"open_net":370,"open_cumulative":4147,"oi_cumulative":9358},{"time":"14:55","price":117.85,"volume":1614,"oi":77,"open_net":137,"open_cumulative":4284,"oi_cumulative":9435},{"time":"15:00","price":117.85,"volume":1335,"oi":-83,"open_net":80,"open_cumulative":4364,"oi_cumulative":9352},{"time":"15:05","price":117.84,"volume":2137,"oi":-21,"open_net":22,"open_cumulative":4386,"oi_cumulative":9331},{"time":"15:10","price":117.8,"volume":797,"oi":-107,"open_net":-83,"open_cumulative":4303,"oi_cumulative":9224},{"time":"15:15","price":117.88,"volume":2732,"oi":-202,"open_net":295,"open_cumulative":4598,"oi_cumulative":9022}],"segments":[{"name":"早盘","vol":83834.0,"oi":6614.0,"buy":46035.0,"sell":37799.0,"bs_ratio":1.2178893621524378,"px0":117.5,"px1":117.89,"多开":23049.0,"空开":17945.0,"双开":2432.0,"多平":15864.0,"空平":17792.0,"双平":1233.0,"多换":3138.0,"空换":2381.0,"开仓量":43426.0,"平仓量":34889.0,"换手量":5519.0,"开仓净多":5104.0,"平仓净多":-1928.0},{"name":"午后","vol":24134.0,"oi":2233.0,"buy":12553.0,"sell":11581.0,"bs_ratio":1.0839305759433555,"px0":117.9,"px1":117.78,"多开":6281.0,"空开":6361.0,"双开":615.0,"多平":3955.0,"空平":4378.0,"双平":541.0,"多换":1204.0,"空换":799.0,"开仓量":13257.0,"平仓量":8874.0,"换手量":2003.0,"开仓净多":-80.0,"平仓净多":-423.0},{"name":"尾盘","vol":25414.0,"oi":175.0,"buy":12972.0,"sell":12442.0,"bs_ratio":1.0425976531104324,"px0":117.78,"px1":117.88,"多开":4968.0,"空开":5394.0,"双开":972.0,"多平":4776.0,"空平":5454.0,"双平":924.0,"多换":1666.0,"空换":1260.0,"开仓量":11334.0,"平仓量":11154.0,"换手量":2926.0,"开仓净多":-426.0,"平仓净多":-678.0},{"name":"最后30分钟","vol":10283.0,"oi":-183.0,"buy":5770.0,"sell":4513.0,"bs_ratio":1.2785286948814536,"px0":117.78,"px1":117.88,"多开":2214.0,"空开":1412.0,"双开":454.0,"多平":2120.0,"空平":2175.0,"双平":359.0,"多换":950.0,"空换":599.0,"开仓量":4080.0,"平仓量":4654.0,"换手量":1549.0,"开仓净多":802.0,"平仓净多":-55.0}],"bands":[{"name":"高位带","lo":117.82,"hi":117.98,"vol":35174.0,"oi":3002.0,"share":26.370874630759772},{"name":"中位带","lo":117.66,"hi":117.81,"vol":84071.0,"oi":5226.0,"share":63.030243960954245},{"name":"低位带","lo":117.49,"hi":117.65,"vol":14137.0,"oi":794.0,"share":10.598881408285976}],"snapshot_count":11844,"validation":{"volume":true,"same_contract_oi":true,"close":true},"snapshot_high":117.98,"daily_high":117.98},{"date":"2026-12-02","contract":"TL2703","summary":{"vol":109856.0,"oi":3421.0,"buy":58051.0,"sell":51805.0,"bs_ratio":1.120567512788341,"px0":117.86,"px1":118.01,"多开":27916.0,"空开":22583.0,"双开":3092.0,"多平":22236.0,"空平":21365.0,"双平":3168.0,"多换":5111.0,"空换":4385.0,"开仓量":53591.0,"平仓量":46769.0,"换手量":9496.0,"开仓净多":5333.0,"平仓净多":871.0},"series":[{"time":"09:30","price":117.92,"volume":309,"oi":-4,"open_net":156,"open_cumulative":156,"oi_cumulative":-4},{"time":"09:35","price":117.76,"volume":7571,"oi":-897,"open_net":-107,"open_cumulative":49,"oi_cumulative":-901},{"time":"09:40","price":117.82,"volume":4907,"oi":-192,"open_net":401,"open_cumulative":450,"oi_cumulative":-1093},{"time":"09:45","price":117.85,"volume":3085,"oi":30,"open_net":716,"open_cumulative":1166,"oi_cumulative":-1063},{"time":"09:50","price":117.85,"volume":4016,"oi":468,"open_net":426,"open_cumulative":1592,"oi_cumulative":-595},{"time":"09:55","price":117.92,"volume":3245,"oi":258,"open_net":486,"open_cumulative":2078,"oi_cumulative":-337},{"time":"10:00","price":117.91,"volume":2596,"oi":242,"open_net":329,"open_cumulative":2407,"oi_cumulative":-95},{"time":"10:05","price":117.91,"volume":1551,"oi":20,"open_net":-189,"open_cumulative":2218,"oi_cumulative":-75},{"time":"10:10","price":117.85,"volume":1945,"oi":-60,"open_net":-103,"open_cumulative":2115,"oi_cumulative":-135},{"time":"10:15","price":117.85,"volume":1357,"oi":46,"open_net":29,"open_cumulative":2144,"oi_cumulative":-89},{"time":"10:20","price":117.85,"volume":1783,"oi":200,"open_net":-12,"open_cumulative":2132,"oi_cumulative":111},{"time":"10:25","price":117.89,"volume":1158,"oi":11,"open_net":209,"open_cumulative":2341,"oi_cumulative":122},{"time":"10:30","price":117.86,"volume":1004,"oi":-177,"open_net":-26,"open_cumulative":2315,"oi_cumulative":-55},{"time":"10:35","price":117.96,"volume":2257,"oi":335,"open_net":716,"open_cumulative":3031,"oi_cumulative":280},{"time":"10:40","price":117.93,"volume":3609,"oi":471,"open_net":464,"open_cumulative":3495,"oi_cumulative":751},{"time":"10:45","price":117.89,"volume":2110,"oi":-114,"open_net":-405,"open_cumulative":3090,"oi_cumulative":637},{"time":"10:50","price":117.93,"volume":1123,"oi":39,"open_net":306,"open_cumulative":3396,"oi_cumulative":676},{"time":"10:55","price":117.99,"volume":2373,"oi":225,"open_net":641,"open_cumulative":4037,"oi_cumulative":901},{"time":"11:00","price":118.03,"volume":2972,"oi":512,"open_net":328,"open_cumulative":4365,"oi_cumulative":1413},{"time":"11:05","price":118.06,"volume":3746,"oi":943,"open_net":673,"open_cumulative":5038,"oi_cumulative":2356},{"time":"11:10","price":118.08,"volume":3848,"oi":753,"open_net":401,"open_cumulative":5439,"oi_cumulative":3109},{"time":"11:15","price":118.02,"volume":2433,"oi":-310,"open_net":-409,"open_cumulative":5030,"oi_cumulative":2799},{"time":"11:20","price":118.04,"volume":1680,"oi":121,"open_net":24,"open_cumulative":5054,"oi_cumulative":2920},{"time":"11:25","price":117.95,"volume":2289,"oi":252,"open_net":-617,"open_cumulative":4437,"oi_cumulative":3172},{"time":"11:30","price":117.98,"volume":1940,"oi":-165,"open_net":-79,"open_cumulative":4358,"oi_cumulative":3007},{"time":"13:00","price":117.97,"volume":102,"oi":-25,"open_net":-63,"open_cumulative":4295,"oi_cumulative":2982},{"time":"13:05","price":117.99,"volume":2775,"oi":63,"open_net":188,"open_cumulative":4483,"oi_cumulative":3045},{"time":"13:10","price":117.97,"volume":1215,"oi":-178,"open_net":-64,"open_cumulative":4419,"oi_cumulative":2867},{"time":"13:15","price":117.95,"volume":893,"oi":-8,"open_net":-11,"open_cumulative":4408,"oi_cumulative":2859},{"time":"13:20","price":117.97,"volume":1397,"oi":-91,"open_net":-3,"open_cumulative":4405,"oi_cumulative":2768},{"time":"13:25","price":117.97,"volume":1402,"oi":76,"open_net":190,"open_cumulative":4595,"oi_cumulative":2844},{"time":"13:30","price":117.99,"volume":1557,"oi":-137,"open_net":-21,"open_cumulative":4574,"oi_cumulative":2707},{"time":"13:35","price":118.03,"volume":1677,"oi":98,"open_net":99,"open_cumulative":4673,"oi_cumulative":2805},{"time":"13:40","price":118.03,"volume":1496,"oi":220,"open_net":-224,"open_cumulative":4449,"oi_cumulative":3025},{"time":"13:45","price":117.98,"volume":914,"oi":-65,"open_net":-207,"open_cumulative":4242,"oi_cumulative":2960},{"time":"13:50","price":118.01,"volume":1792,"oi":98,"open_net":40,"open_cumulative":4282,"oi_cumulative":3058},{"time":"13:55","price":118.06,"volume":2038,"oi":197,"open_net":241,"open_cumulative":4523,"oi_cumulative":3255},{"time":"14:00","price":118.07,"volume":1345,"oi":247,"open_net":205,"open_cumulative":4728,"oi_cumulative":3502},{"time":"14:05","price":118.05,"volume":1187,"oi":82,"open_net":-124,"open_cumulative":4604,"oi_cumulative":3584},{"time":"14:10","price":118.03,"volume":1290,"oi":52,"open_net":47,"open_cumulative":4651,"oi_cumulative":3636},{"time":"14:15","price":118.0,"volume":1341,"oi":104,"open_net":-260,"open_cumulative":4391,"oi_cumulative":3740},{"time":"14:20","price":118.0,"volume":830,"oi":135,"open_net":-43,"open_cumulative":4348,"oi_cumulative":3875},{"time":"14:25","price":117.94,"volume":3136,"oi":-319,"open_net":-137,"open_cumulative":4211,"oi_cumulative":3556},{"time":"14:30","price":117.89,"volume":3693,"oi":-19,"open_net":254,"open_cumulative":4465,"oi_cumulative":3537},{"time":"14:35","price":117.91,"volume":2908,"oi":180,"open_net":-166,"open_cumulative":4299,"oi_cumulative":3717},{"time":"14:40","price":117.96,"volume":1824,"oi":58,"open_net":30,"open_cumulative":4329,"oi_cumulative":3775},{"time":"14:45","price":117.98,"volume":1163,"oi":124,"open_net":299,"open_cumulative":4628,"oi_cumulative":3899},{"time":"14:50","price":118.02,"volume":2638,"oi":57,"open_net":462,"open_cumulative":5090,"oi_cumulative":3956},{"time":"14:55","price":118.0,"volume":1746,"oi":-29,"open_net":31,"open_cumulative":5121,"oi_cumulative":3927},{"time":"15:00","price":118.03,"volume":1257,"oi":-176,"open_net":59,"open_cumulative":5180,"oi_cumulative":3751},{"time":"15:05","price":117.99,"volume":1005,"oi":-117,"open_net":-47,"open_cumulative":5133,"oi_cumulative":3634},{"time":"15:10","price":118.02,"volume":853,"oi":-67,"open_net":79,"open_cumulative":5212,"oi_cumulative":3567},{"time":"15:15","price":118.01,"volume":1475,"oi":-146,"open_net":121,"open_cumulative":5333,"oi_cumulative":3421}],"segments":[{"name":"早盘","vol":64907.0,"oi":3007.0,"buy":34631.0,"sell":30276.0,"bs_ratio":1.143843308230942,"px0":117.86,"px1":117.98,"多开":17467.0,"空开":13109.0,"双开":1793.0,"多平":13530.0,"空平":12349.0,"双平":1497.0,"多换":2864.0,"空换":2298.0,"开仓量":32369.0,"平仓量":27376.0,"换手量":5162.0,"开仓净多":4358.0,"平仓净多":1181.0},{"name":"午后","vol":18599.0,"oi":493.0,"buy":9897.0,"sell":8702.0,"bs_ratio":1.1373247529303607,"px0":117.97,"px1":118.07,"多开":4579.0,"空开":4213.0,"双开":595.0,"多平":3280.0,"空平":3526.0,"双平":708.0,"多换":962.0,"空换":736.0,"开仓量":9387.0,"平仓量":7514.0,"换手量":1698.0,"开仓净多":366.0,"平仓净多":-246.0},{"name":"尾盘","vol":26350.0,"oi":-79.0,"buy":13523.0,"sell":12827.0,"bs_ratio":1.0542605441646526,"px0":118.07,"px1":118.01,"多开":5870.0,"空开":5261.0,"双开":704.0,"多平":5426.0,"空平":5490.0,"双平":963.0,"多换":1285.0,"空换":1351.0,"开仓量":11835.0,"平仓量":11879.0,"换手量":2636.0,"开仓净多":609.0,"平仓净多":-64.0},{"name":"最后30分钟","vol":8989.0,"oi":-467.0,"buy":5233.0,"sell":3756.0,"bs_ratio":1.393237486687966,"px0":117.98,"px1":118.01,"多开":1940.0,"空开":1221.0,"双开":274.0,"多平":1659.0,"空平":2313.0,"双平":451.0,"多换":605.0,"空换":526.0,"开仓量":3435.0,"平仓量":4423.0,"换手量":1131.0,"开仓净多":719.0,"平仓净多":-654.0}],"bands":[{"name":"高位带","lo":117.99,"hi":118.12,"vol":41503.0,"oi":3158.0,"share":37.77945674337314},{"name":"中位带","lo":117.85,"hi":117.98,"vol":51573.0,"oi":1426.0,"share":46.94600203903291},{"name":"低位带","lo":117.71,"hi":117.84,"vol":16780.0,"oi":-1163.0,"share":15.27454121759394}],"snapshot_count":11219,"validation":{"volume":true,"same_contract_oi":true,"close":true},"snapshot_high":118.12,"daily_high":118.12},{"date":"2026-12-03","contract":"TL2703","summary":{"vol":128371.0,"oi":4970.0,"buy":64333.0,"sell":64038.0,"bs_ratio":1.0046066398076143,"px0":117.96,"px1":118.11,"多开":31488.0,"空开":28205.0,"双开":4142.0,"多平":27696.0,"空平":23101.0,"双平":3179.0,"多换":5936.0,"空换":4624.0,"开仓量":63835.0,"平仓量":53976.0,"换手量":10560.0,"开仓净多":3283.0,"平仓净多":4595.0},"series":[{"time":"09:30","price":117.96,"volume":77,"oi":2,"open_net":-30,"open_cumulative":-30,"oi_cumulative":2},{"time":"09:35","price":117.95,"volume":4182,"oi":-81,"open_net":51,"open_cumulative":21,"oi_cumulative":-79},{"time":"09:40","price":117.94,"volume":2498,"oi":-45,"open_net":-311,"open_cumulative":-290,"oi_cumulative":-124},{"time":"09:45","price":117.92,"volume":2457,"oi":-152,"open_net":175,"open_cumulative":-115,"oi_cumulative":-276},{"time":"09:50","price":117.97,"volume":2173,"oi":101,"open_net":119,"open_cumulative":4,"oi_cumulative":-175},{"time":"09:55","price":118.0,"volume":2845,"oi":173,"open_net":100,"open_cumulative":104,"oi_cumulative":-2},{"time":"10:00","price":118.07,"volume":2636,"oi":190,"open_net":-19,"open_cumulative":85,"oi_cumulative":188},{"time":"10:05","price":118.09,"volume":2384,"oi":161,"open_net":356,"open_cumulative":441,"oi_cumulative":349},{"time":"10:10","price":118.1,"volume":2680,"oi":-101,"open_net":541,"open_cumulative":982,"oi_cumulative":248},{"time":"10:15","price":118.14,"volume":2034,"oi":81,"open_net":273,"open_cumulative":1255,"oi_cumulative":329},{"time":"10:20","price":118.2,"volume":4778,"oi":943,"open_net":1042,"open_cumulative":2297,"oi_cumulative":1272},{"time":"10:25","price":118.17,"volume":3567,"oi":369,"open_net":-556,"open_cumulative":1741,"oi_cumulative":1641},{"time":"10:30","price":118.16,"volume":1656,"oi":90,"open_net":-209,"open_cumulative":1532,"oi_cumulative":1731},{"time":"10:35","price":118.2,"volume":2534,"oi":337,"open_net":645,"open_cumulative":2177,"oi_cumulative":2068},{"time":"10:40","price":118.2,"volume":1918,"oi":110,"open_net":252,"open_cumulative":2429,"oi_cumulative":2178},{"time":"10:45","price":118.17,"volume":979,"oi":-184,"open_net":-87,"open_cumulative":2342,"oi_cumulative":1994},{"time":"10:50","price":118.22,"volume":2594,"oi":436,"open_net":442,"open_cumulative":2784,"oi_cumulative":2430},{"time":"10:55","price":118.25,"volume":2786,"oi":147,"open_net":320,"open_cumulative":3104,"oi_cumulative":2577},{"time":"11:00","price":118.25,"volume":2397,"oi":415,"open_net":132,"open_cumulative":3236,"oi_cumulative":2992},{"time":"11:05","price":118.29,"volume":3403,"oi":448,"open_net":240,"open_cumulative":3476,"oi_cumulative":3440},{"time":"11:10","price":118.33,"volume":3790,"oi":651,"open_net":314,"open_cumulative":3790,"oi_cumulative":4091},{"time":"11:15","price":118.29,"volume":2545,"oi":-225,"open_net":-131,"open_cumulative":3659,"oi_cumulative":3866},{"time":"11:20","price":118.26,"volume":2646,"oi":-107,"open_net":46,"open_cumulative":3705,"oi_cumulative":3759},{"time":"11:25","price":118.26,"volume":2692,"oi":-338,"open_net":59,"open_cumulative":3764,"oi_cumulative":3421},{"time":"11:30","price":118.25,"volume":1268,"oi":4,"open_net":-113,"open_cumulative":3651,"oi_cumulative":3425},{"time":"13:00","price":118.25,"volume":18,"oi":0,"open_net":0,"open_cumulative":3651,"oi_cumulative":3425},{"time":"13:05","price":118.3,"volume":2254,"oi":177,"open_net":469,"open_cumulative":4120,"oi_cumulative":3602},{"time":"13:10","price":118.29,"volume":1388,"oi":315,"open_net":24,"open_cumulative":4144,"oi_cumulative":3917},{"time":"13:15","price":118.3,"volume":1250,"oi":124,"open_net":25,"open_cumulative":4169,"oi_cumulative":4041},{"time":"13:20","price":118.35,"volume":2643,"oi":473,"open_net":200,"open_cumulative":4369,"oi_cumulative":4514},{"time":"13:25","price":118.35,"volume":2855,"oi":-142,"open_net":155,"open_cumulative":4524,"oi_cumulative":4372},{"time":"13:30","price":118.37,"volume":1735,"oi":149,"open_net":27,"open_cumulative":4551,"oi_cumulative":4521},{"time":"13:35","price":118.38,"volume":3047,"oi":776,"open_net":131,"open_cumulative":4682,"oi_cumulative":5297},{"time":"13:40","price":118.32,"volume":1614,"oi":14,"open_net":-162,"open_cumulative":4520,"oi_cumulative":5311},{"time":"13:45","price":118.15,"volume":7895,"oi":75,"open_net":-797,"open_cumulative":3723,"oi_cumulative":5386},{"time":"13:50","price":118.22,"volume":5840,"oi":168,"open_net":73,"open_cumulative":3796,"oi_cumulative":5554},{"time":"13:55","price":118.15,"volume":3377,"oi":-72,"open_net":-176,"open_cumulative":3620,"oi_cumulative":5482},{"time":"14:00","price":118.21,"volume":2956,"oi":-199,"open_net":-28,"open_cumulative":3592,"oi_cumulative":5283},{"time":"14:05","price":118.23,"volume":2153,"oi":330,"open_net":-40,"open_cumulative":3552,"oi_cumulative":5613},{"time":"14:10","price":118.23,"volume":1553,"oi":-75,"open_net":141,"open_cumulative":3693,"oi_cumulative":5538},{"time":"14:15","price":118.24,"volume":2213,"oi":227,"open_net":-439,"open_cumulative":3254,"oi_cumulative":5765},{"time":"14:20","price":118.28,"volume":1428,"oi":-32,"open_net":90,"open_cumulative":3344,"oi_cumulative":5733},{"time":"14:25","price":118.28,"volume":1936,"oi":146,"open_net":117,"open_cumulative":3461,"oi_cumulative":5879},{"time":"14:30","price":118.32,"volume":1525,"oi":73,"open_net":291,"open_cumulative":3752,"oi_cumulative":5952},{"time":"14:35","price":118.26,"volume":2226,"oi":-109,"open_net":-133,"open_cumulative":3619,"oi_cumulative":5843},{"time":"14:40","price":118.24,"volume":724,"oi":47,"open_net":8,"open_cumulative":3627,"oi_cumulative":5890},{"time":"14:45","price":118.17,"volume":1743,"oi":-377,"open_net":-119,"open_cumulative":3508,"oi_cumulative":5513},{"time":"14:50","price":118.2,"volume":1152,"oi":122,"open_net":236,"open_cumulative":3744,"oi_cumulative":5635},{"time":"14:55","price":118.26,"volume":1722,"oi":-158,"open_net":187,"open_cumulative":3931,"oi_cumulative":5477},{"time":"15:00","price":118.2,"volume":1591,"oi":-67,"open_net":95,"open_cumulative":4026,"oi_cumulative":5410},{"time":"15:05","price":118.18,"volume":2137,"oi":83,"open_net":-89,"open_cumulative":3937,"oi_cumulative":5493},{"time":"15:10","price":118.17,"volume":2658,"oi":-226,"open_net":-248,"open_cumulative":3689,"oi_cumulative":5267},{"time":"15:15","price":118.11,"volume":3219,"oi":-297,"open_net":-406,"open_cumulative":3283,"oi_cumulative":4970}],"segments":[{"name":"早盘","vol":63519.0,"oi":3425.0,"buy":33400.0,"sell":30119.0,"bs_ratio":1.1089345595803313,"px0":117.96,"px1":118.25,"多开":16885.0,"空开":13234.0,"双开":2083.0,"多平":12905.0,"空平":11566.0,"双平":1511.0,"多换":3043.0,"空换":2292.0,"开仓量":32202.0,"平仓量":25982.0,"换手量":5335.0,"开仓净多":3651.0,"平仓净多":1339.0},{"name":"午后","vol":36807.0,"oi":1824.0,"buy":17183.0,"sell":19624.0,"bs_ratio":0.8756114961271912,"px0":118.25,"px1":118.2,"多开":9003.0,"空开":9127.0,"双开":1087.0,"多平":8410.0,"空平":5822.0,"双平":733.0,"多换":1450.0,"空换":1175.0,"开仓量":19217.0,"平仓量":14965.0,"换手量":2625.0,"开仓净多":-124.0,"平仓净多":2588.0},{"name":"尾盘","vol":28045.0,"oi":-279.0,"buy":13750.0,"sell":14295.0,"bs_ratio":0.9618747813920951,"px0":118.2,"px1":118.11,"多开":5600.0,"空开":5844.0,"双开":972.0,"多平":6381.0,"空平":5713.0,"双平":935.0,"多换":1443.0,"空换":1157.0,"开仓量":12416.0,"平仓量":13029.0,"换手量":2600.0,"开仓净多":-244.0,"平仓净多":668.0},{"name":"最后30分钟","vol":12488.0,"oi":-543.0,"buy":5991.0,"sell":6497.0,"bs_ratio":0.9221179005694936,"px0":118.18,"px1":118.11,"多开":2272.0,"空开":2497.0,"双开":421.0,"多平":3073.0,"空平":2578.0,"双平":414.0,"多换":706.0,"空换":527.0,"开仓量":5190.0,"平仓量":6065.0,"换手量":1233.0,"开仓净多":-225.0,"平仓净多":495.0}],"bands":[{"name":"高位带","lo":118.24,"hi":118.4,"vol":50131.0,"oi":3379.0,"share":39.051654968801365},{"name":"中位带","lo":118.08,"hi":118.23,"vol":60657.0,"oi":1388.0,"share":47.251326234118295},{"name":"低位带","lo":117.91,"hi":118.07,"vol":17583.0,"oi":203.0,"share":13.697018797080338}],"snapshot_count":12357,"validation":{"volume":true,"same_contract_oi":true,"close":true},"snapshot_high":118.4,"daily_high":118.4},{"date":"2026-12-04","contract":"TL2703","summary":{"vol":120033.0,"oi":3457.0,"buy":55683.0,"sell":64350.0,"bs_ratio":0.8653146853146854,"px0":118.19,"px1":118.0,"多开":25396.0,"空开":29740.0,"双开":3677.0,"多平":24312.0,"空平":22377.0,"双平":3887.0,"多换":4777.0,"空换":5867.0,"开仓量":58813.0,"平仓量":50576.0,"换手量":10644.0,"开仓净多":-4344.0,"平仓净多":1935.0},"series":[{"time":"09:30","price":118.2,"volume":206,"oi":33,"open_net":169,"open_cumulative":169,"oi_cumulative":33},{"time":"09:35","price":118.16,"volume":4972,"oi":259,"open_net":618,"open_cumulative":787,"oi_cumulative":292},{"time":"09:40","price":118.12,"volume":3219,"oi":99,"open_net":-137,"open_cumulative":650,"oi_cumulative":391},{"time":"09:45","price":118.12,"volume":2976,"oi":180,"open_net":260,"open_cumulative":910,"oi_cumulative":571},{"time":"09:50","price":118.09,"volume":3375,"oi":33,"open_net":-116,"open_cumulative":794,"oi_cumulative":604},{"time":"09:55","price":118.11,"volume":1787,"oi":-214,"open_net":194,"open_cumulative":988,"oi_cumulative":390},{"time":"10:00","price":118.16,"volume":2873,"oi":149,"open_net":-64,"open_cumulative":924,"oi_cumulative":539},{"time":"10:05","price":118.13,"volume":2067,"oi":130,"open_net":-236,"open_cumulative":688,"oi_cumulative":669},{"time":"10:10","price":118.1,"volume":2586,"oi":-99,"open_net":-366,"open_cumulative":322,"oi_cumulative":570},{"time":"10:15","price":118.1,"volume":1077,"oi":77,"open_net":79,"open_cumulative":401,"oi_cumulative":647},{"time":"10:20","price":118.04,"volume":3193,"oi":36,"open_net":-650,"open_cumulative":-249,"oi_cumulative":683},{"time":"10:25","price":118.07,"volume":2198,"oi":237,"open_net":155,"open_cumulative":-94,"oi_cumulative":920},{"time":"10:30","price":118.06,"volume":1520,"oi":83,"open_net":-13,"open_cumulative":-107,"oi_cumulative":1003},{"time":"10:35","price":118.13,"volume":2711,"oi":103,"open_net":-42,"open_cumulative":-149,"oi_cumulative":1106},{"time":"10:40","price":118.15,"volume":2207,"oi":279,"open_net":11,"open_cumulative":-138,"oi_cumulative":1385},{"time":"10:45","price":118.23,"volume":2675,"oi":431,"open_net":723,"open_cumulative":585,"oi_cumulative":1816},{"time":"10:50","price":118.19,"volume":3244,"oi":289,"open_net":-422,"open_cumulative":163,"oi_cumulative":2105},{"time":"10:55","price":118.16,"volume":1095,"oi":-23,"open_net":24,"open_cumulative":187,"oi_cumulative":2082},{"time":"11:00","price":118.15,"volume":897,"oi":97,"open_net":38,"open_cumulative":225,"oi_cumulative":2179},{"time":"11:05","price":118.16,"volume":1624,"oi":-42,"open_net":21,"open_cumulative":246,"oi_cumulative":2137},{"time":"11:10","price":118.15,"volume":840,"oi":-67,"open_net":4,"open_cumulative":250,"oi_cumulative":2070},{"time":"11:15","price":118.18,"volume":1271,"oi":-85,"open_net":204,"open_cumulative":454,"oi_cumulative":1985},{"time":"11:20","price":118.25,"volume":3126,"oi":297,"open_net":430,"open_cumulative":884,"oi_cumulative":2282},{"time":"11:25","price":118.24,"volume":1574,"oi":18,"open_net":7,"open_cumulative":891,"oi_cumulative":2300},{"time":"11:30","price":118.15,"volume":1852,"oi":-190,"open_net":-211,"open_cumulative":680,"oi_cumulative":2110},{"time":"13:00","price":118.14,"volume":19,"oi":-5,"open_net":0,"open_cumulative":680,"oi_cumulative":2105},{"time":"13:05","price":118.09,"volume":2784,"oi":-193,"open_net":-81,"open_cumulative":599,"oi_cumulative":1912},{"time":"13:10","price":118.13,"volume":1797,"oi":170,"open_net":172,"open_cumulative":771,"oi_cumulative":2082},{"time":"13:15","price":118.17,"volume":1236,"oi":55,"open_net":285,"open_cumulative":1056,"oi_cumulative":2137},{"time":"13:20","price":118.21,"volume":1804,"oi":309,"open_net":-141,"open_cumulative":915,"oi_cumulative":2446},{"time":"13:25","price":118.23,"volume":2796,"oi":483,"open_net":-161,"open_cumulative":754,"oi_cumulative":2929},{"time":"13:30","price":118.17,"volume":2268,"oi":-9,"open_net":-387,"open_cumulative":367,"oi_cumulative":2920},{"time":"13:35","price":118.14,"volume":1806,"oi":86,"open_net":-291,"open_cumulative":76,"oi_cumulative":3006},{"time":"13:40","price":118.15,"volume":978,"oi":-56,"open_net":67,"open_cumulative":143,"oi_cumulative":2950},{"time":"13:45","price":118.2,"volume":1405,"oi":2,"open_net":141,"open_cumulative":284,"oi_cumulative":2952},{"time":"13:50","price":118.17,"volume":798,"oi":-32,"open_net":-15,"open_cumulative":269,"oi_cumulative":2920},{"time":"13:55","price":118.15,"volume":708,"oi":-12,"open_net":-176,"open_cumulative":93,"oi_cumulative":2908},{"time":"14:00","price":118.08,"volume":1855,"oi":31,"open_net":-248,"open_cumulative":-155,"oi_cumulative":2939},{"time":"14:05","price":118.06,"volume":3394,"oi":146,"open_net":-147,"open_cumulative":-302,"oi_cumulative":3085},{"time":"14:10","price":118.06,"volume":2520,"oi":361,"open_net":-458,"open_cumulative":-760,"oi_cumulative":3446},{"time":"14:15","price":118.02,"volume":4261,"oi":186,"open_net":-1236,"open_cumulative":-1996,"oi_cumulative":3632},{"time":"14:20","price":117.96,"volume":4336,"oi":546,"open_net":-375,"open_cumulative":-2371,"oi_cumulative":4178},{"time":"14:25","price":117.97,"volume":3908,"oi":262,"open_net":-10,"open_cumulative":-2381,"oi_cumulative":4440},{"time":"14:30","price":117.96,"volume":3638,"oi":-124,"open_net":-792,"open_cumulative":-3173,"oi_cumulative":4316},{"time":"14:35","price":117.93,"volume":2217,"oi":-4,"open_net":-107,"open_cumulative":-3280,"oi_cumulative":4312},{"time":"14:40","price":117.89,"volume":2426,"oi":272,"open_net":-630,"open_cumulative":-3910,"oi_cumulative":4584},{"time":"14:45","price":117.87,"volume":4609,"oi":461,"open_net":-491,"open_cumulative":-4401,"oi_cumulative":5045},{"time":"14:50","price":117.92,"volume":3309,"oi":-460,"open_net":-183,"open_cumulative":-4584,"oi_cumulative":4585},{"time":"14:55","price":117.91,"volume":1387,"oi":-125,"open_net":45,"open_cumulative":-4539,"oi_cumulative":4460},{"time":"15:00","price":117.96,"volume":3587,"oi":-393,"open_net":201,"open_cumulative":-4338,"oi_cumulative":4067},{"time":"15:05","price":117.95,"volume":1631,"oi":-57,"open_net":81,"open_cumulative":-4257,"oi_cumulative":4010},{"time":"15:10","price":117.97,"volume":1381,"oi":-187,"open_net":14,"open_cumulative":-4243,"oi_cumulative":3823},{"time":"15:15","price":118.0,"volume":2010,"oi":-366,"open_net":-101,"open_cumulative":-4344,"oi_cumulative":3457}],"segments":[{"name":"早盘","vol":55165.0,"oi":2110.0,"buy":26421.0,"sell":28744.0,"bs_ratio":0.9191831338714166,"px0":118.19,"px1":118.15,"多开":13193.0,"空开":12513.0,"双开":1810.0,"多平":11493.0,"空平":9805.0,"双平":1675.0,"多换":2090.0,"空换":2586.0,"开仓量":27516.0,"平仓量":22973.0,"换手量":4676.0,"开仓净多":680.0,"平仓净多":1688.0},{"name":"午后","vol":20222.0,"oi":846.0,"buy":9515.0,"sell":10707.0,"bs_ratio":0.8886709629214532,"px0":118.14,"px1":118.09,"多开":4334.0,"空开":5169.0,"双开":702.0,"多平":3974.0,"空平":3488.0,"双平":686.0,"多换":953.0,"空换":916.0,"开仓量":10205.0,"平仓量":8148.0,"换手量":1869.0,"开仓净多":-835.0,"平仓净多":486.0},{"name":"尾盘","vol":44646.0,"oi":501.0,"buy":19747.0,"sell":24899.0,"bs_ratio":0.7930840596007872,"px0":118.09,"px1":118.0,"多开":7869.0,"空开":12058.0,"双开":1165.0,"多平":8845.0,"空平":9084.0,"双平":1526.0,"多换":1734.0,"空换":2365.0,"开仓量":21092.0,"平仓量":19455.0,"换手量":4099.0,"开仓净多":-4189.0,"平仓净多":-239.0},{"name":"最后30分钟","vol":13305.0,"oi":-1588.0,"buy":7247.0,"sell":6058.0,"bs_ratio":1.1962693958402113,"px0":117.87,"px1":118.0,"多开":2253.0,"空开":2196.0,"双开":309.0,"多平":2560.0,"空平":3749.0,"双平":877.0,"多换":654.0,"空换":707.0,"开仓量":4758.0,"平仓量":7186.0,"换手量":1361.0,"开仓净多":57.0,"平仓净多":-1189.0}],"bands":[{"name":"高位带","lo":118.12,"hi":118.26,"vol":55381.0,"oi":2829.0,"share":46.13814534336391},{"name":"中位带","lo":117.98,"hi":118.11,"vol":35495.0,"oi":1093.0,"share":29.57103463214283},{"name":"低位带","lo":117.83,"hi":117.97,"vol":29157.0,"oi":-465.0,"share":24.290820024493264}],"snapshot_count":13589,"validation":{"volume":true,"same_contract_oi":true,"close":true},"snapshot_high":118.26,"daily_high":118.26},{"date":"2026-12-07","contract":"TL2703","summary":{"vol":132777.0,"oi":11946.0,"buy":71728.0,"sell":61049.0,"bs_ratio":1.1749250601975463,"px0":118.14,"px1":118.64,"多开":37171.0,"空开":29106.0,"双开":4874.0,"多平":24433.0,"空平":23610.0,"双平":3161.0,"多换":5985.0,"空换":4437.0,"开仓量":71151.0,"平仓量":51204.0,"换手量":10422.0,"开仓净多":8065.0,"平仓净多":823.0},"series":[{"time":"09:30","price":118.14,"volume":98,"oi":30,"open_net":98,"open_cumulative":98,"oi_cumulative":30},{"time":"09:35","price":118.21,"volume":5661,"oi":-102,"open_net":587,"open_cumulative":685,"oi_cumulative":-72},{"time":"09:40","price":118.26,"volume":5233,"oi":676,"open_net":-178,"open_cumulative":507,"oi_cumulative":604},{"time":"09:45","price":118.35,"volume":5195,"oi":1010,"open_net":1108,"open_cumulative":1615,"oi_cumulative":1614},{"time":"09:50","price":118.42,"volume":7712,"oi":1227,"open_net":820,"open_cumulative":2435,"oi_cumulative":2841},{"time":"09:55","price":118.44,"volume":5396,"oi":300,"open_net":-3,"open_cumulative":2432,"oi_cumulative":3141},{"time":"10:00","price":118.44,"volume":5681,"oi":733,"open_net":220,"open_cumulative":2652,"oi_cumulative":3874},{"time":"10:05","price":118.44,"volume":2622,"oi":549,"open_net":-63,"open_cumulative":2589,"oi_cumulative":4423},{"time":"10:10","price":118.39,"volume":1763,"oi":407,"open_net":-354,"open_cumulative":2235,"oi_cumulative":4830},{"time":"10:15","price":118.39,"volume":1470,"oi":-149,"open_net":-142,"open_cumulative":2093,"oi_cumulative":4681},{"time":"10:20","price":118.41,"volume":1521,"oi":341,"open_net":237,"open_cumulative":2330,"oi_cumulative":5022},{"time":"10:25","price":118.38,"volume":1071,"oi":236,"open_net":50,"open_cumulative":2380,"oi_cumulative":5258},{"time":"10:30","price":118.36,"volume":1315,"oi":39,"open_net":-53,"open_cumulative":2327,"oi_cumulative":5297},{"time":"10:35","price":118.38,"volume":1871,"oi":166,"open_net":332,"open_cumulative":2659,"oi_cumulative":5463},{"time":"10:40","price":118.3,"volume":2818,"oi":-545,"open_net":-208,"open_cumulative":2451,"oi_cumulative":4918},{"time":"10:45","price":118.27,"volume":3047,"oi":-262,"open_net":-371,"open_cumulative":2080,"oi_cumulative":4656},{"time":"10:50","price":118.31,"volume":1847,"oi":-21,"open_net":-42,"open_cumulative":2038,"oi_cumulative":4635},{"time":"10:55","price":118.35,"volume":1704,"oi":-158,"open_net":122,"open_cumulative":2160,"oi_cumulative":4477},{"time":"11:00","price":118.26,"volume":1205,"oi":69,"open_net":-259,"open_cumulative":1901,"oi_cumulative":4546},{"time":"11:05","price":118.3,"volume":1371,"oi":293,"open_net":103,"open_cumulative":2004,"oi_cumulative":4839},{"time":"11:10","price":118.31,"volume":1098,"oi":104,"open_net":-304,"open_cumulative":1700,"oi_cumulative":4943},{"time":"11:15","price":118.3,"volume":1201,"oi":76,"open_net":123,"open_cumulative":1823,"oi_cumulative":5019},{"time":"11:20","price":118.33,"volume":720,"oi":96,"open_net":-32,"open_cumulative":1791,"oi_cumulative":5115},{"time":"11:25","price":118.28,"volume":1621,"oi":459,"open_net":-91,"open_cumulative":1700,"oi_cumulative":5574},{"time":"11:30","price":118.29,"volume":876,"oi":-152,"open_net":-65,"open_cumulative":1635,"oi_cumulative":5422},{"time":"13:05","price":118.3,"volume":1007,"oi":38,"open_net":-94,"open_cumulative":1541,"oi_cumulative":5460},{"time":"13:10","price":118.32,"volume":1086,"oi":332,"open_net":202,"open_cumulative":1743,"oi_cumulative":5792},{"time":"13:15","price":118.32,"volume":1426,"oi":149,"open_net":-168,"open_cumulative":1575,"oi_cumulative":5941},{"time":"13:20","price":118.33,"volume":1538,"oi":228,"open_net":304,"open_cumulative":1879,"oi_cumulative":6169},{"time":"13:25","price":118.35,"volume":1164,"oi":73,"open_net":32,"open_cumulative":1911,"oi_cumulative":6242},{"time":"13:30","price":118.31,"volume":1692,"oi":-374,"open_net":-185,"open_cumulative":1726,"oi_cumulative":5868},{"time":"13:35","price":118.36,"volume":1739,"oi":-28,"open_net":133,"open_cumulative":1859,"oi_cumulative":5840},{"time":"13:40","price":118.39,"volume":2146,"oi":205,"open_net":61,"open_cumulative":1920,"oi_cumulative":6045},{"time":"13:45","price":118.4,"volume":2351,"oi":204,"open_net":228,"open_cumulative":2148,"oi_cumulative":6249},{"time":"13:50","price":118.44,"volume":2352,"oi":528,"open_net":518,"open_cumulative":2666,"oi_cumulative":6777},{"time":"13:55","price":118.37,"volume":2649,"oi":-54,"open_net":-90,"open_cumulative":2576,"oi_cumulative":6723},{"time":"14:00","price":118.37,"volume":1051,"oi":59,"open_net":-44,"open_cumulative":2532,"oi_cumulative":6782},{"time":"14:05","price":118.42,"volume":1173,"oi":245,"open_net":221,"open_cumulative":2753,"oi_cumulative":7027},{"time":"14:10","price":118.37,"volume":2097,"oi":272,"open_net":-149,"open_cumulative":2604,"oi_cumulative":7299},{"time":"14:15","price":118.31,"volume":2302,"oi":-33,"open_net":-135,"open_cumulative":2469,"oi_cumulative":7266},{"time":"14:20","price":118.38,"volume":2918,"oi":16,"open_net":631,"open_cumulative":3100,"oi_cumulative":7282},{"time":"14:25","price":118.45,"volume":2910,"oi":661,"open_net":307,"open_cumulative":3407,"oi_cumulative":7943},{"time":"14:30","price":118.44,"volume":2692,"oi":469,"open_net":395,"open_cumulative":3802,"oi_cumulative":8412},{"time":"14:35","price":118.55,"volume":5059,"oi":1345,"open_net":1710,"open_cumulative":5512,"oi_cumulative":9757},{"time":"14:40","price":118.65,"volume":7027,"oi":2104,"open_net":1102,"open_cumulative":6614,"oi_cumulative":11861},{"time":"14:45","price":118.71,"volume":7438,"oi":861,"open_net":830,"open_cumulative":7444,"oi_cumulative":12722},{"time":"14:50","price":118.64,"volume":4549,"oi":-198,"open_net":-311,"open_cumulative":7133,"oi_cumulative":12524},{"time":"14:55","price":118.62,"volume":2068,"oi":-162,"open_net":-4,"open_cumulative":7129,"oi_cumulative":12362},{"time":"15:00","price":118.66,"volume":2918,"oi":191,"open_net":427,"open_cumulative":7556,"oi_cumulative":12553},{"time":"15:05","price":118.64,"volume":1907,"oi":-144,"open_net":137,"open_cumulative":7693,"oi_cumulative":12409},{"time":"15:10","price":118.64,"volume":1210,"oi":67,"open_net":30,"open_cumulative":7723,"oi_cumulative":12476},{"time":"15:15","price":118.64,"volume":2191,"oi":-530,"open_net":342,"open_cumulative":8065,"oi_cumulative":11946}],"segments":[{"name":"早盘","vol":64117.0,"oi":5422.0,"buy":33253.0,"sell":30864.0,"bs_ratio":1.0774040953862105,"px0":118.14,"px1":118.29,"多开":17038.0,"空开":15403.0,"双开":1998.0,"多平":11758.0,"空平":11261.0,"双平":1546.0,"多换":2927.0,"空换":2186.0,"开仓量":34439.0,"平仓量":24565.0,"换手量":5113.0,"开仓净多":1635.0,"平仓净多":497.0},{"name":"午后","vol":20200.0,"oi":1361.0,"buy":11398.0,"sell":8802.0,"bs_ratio":1.2949329697795955,"px0":118.29,"px1":118.38,"多开":5119.0,"空开":4222.0,"双开":966.0,"多平":3637.0,"空平":4173.0,"双平":470.0,"多换":1045.0,"空换":568.0,"开仓量":10307.0,"平仓量":8280.0,"换手量":1613.0,"开仓净多":897.0,"平仓净多":-536.0},{"name":"尾盘","vol":48460.0,"oi":5163.0,"buy":27077.0,"sell":21383.0,"bs_ratio":1.2662863022026845,"px0":118.37,"px1":118.64,"多开":15014.0,"空开":9481.0,"双开":1910.0,"多平":9038.0,"空平":8176.0,"双平":1145.0,"多换":2013.0,"空换":1683.0,"开仓量":26405.0,"平仓量":18359.0,"换手量":3696.0,"开仓净多":5533.0,"平仓净多":862.0},{"name":"最后30分钟","vol":14961.0,"oi":-691.0,"buy":7054.0,"sell":7907.0,"bs_ratio":0.8921209055267485,"px0":118.71,"px1":118.64,"多开":3107.0,"空开":2530.0,"双开":515.0,"多平":4280.0,"空平":2475.0,"双平":611.0,"多换":859.0,"空换":584.0,"开仓量":6152.0,"平仓量":7366.0,"换手量":1443.0,"开仓净多":577.0,"平仓净多":1805.0}],"bands":[{"name":"高位带","lo":118.54,"hi":118.74,"vol":30960.0,"oi":2681.0,"share":23.317291398359654},{"name":"中位带","lo":118.33,"hi":118.53,"vol":65932.0,"oi":8191.0,"share":49.656190454672114},{"name":"低位带","lo":118.12,"hi":118.32,"vol":35885.0,"oi":1074.0,"share":27.026518146968225}],"snapshot_count":12356,"validation":{"volume":true,"same_contract_oi":true,"close":true},"snapshot_high":118.74,"daily_high":118.74}],"kind_order":["多开","空开","双开","多平","空平","双平","多换","空换"],"source":"同花顺 iFinD THS_Snapshot","method":"成交方向和开平性质由快照推导，属于描述性跟踪。净增仓按同一合约前收持仓核对；换月期间不等同于全品种资金流入。"};
+(() => {
+  const data=FLOW_DATA, days=data.days, root=document.getElementById('daily-flow');
+  let selected=days.length-1, point=-1;
+  const n=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const signed=v=>(v>0?'+':'')+n(v);
+  const cls=v=>v>0?'positive':v<0?'negative':'';
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Same aggressor-side definition as the snapshot classifier.
+  const colors = {
+    '多开':'var(--signal-long)', '空开':'var(--signal-short)', '双开':'#758394',
+    '空平':'#d36574', '多平':'#499b84', '双平':'#b5bdc7',
+    '多换':'#e6a3ab', '空换':'#91c3b4'
+  };
+  const week=['日','一','二','三','四','五','六'];
+  document.getElementById('flow-dates').innerHTML=days.map((d,i)=>`<button class="flow-date" type="button" data-flow-index="${i}" aria-pressed="${i===selected}" aria-label="查看${d.date}分时单流">${d.date.slice(5).replace('-','/')}<small>${i===days.length-1?'最新':'周'+week[new Date(d.date+'T12:00:00').getDay()]}</small></button>`).join('');
+  root.querySelectorAll('.flow-date').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.flowIndex);point=-1;render();}));
+  function drawChart(){
+    const d=days[selected],s=d.series,host=document.getElementById('flow-chart');
+    const w=Math.max(280,Math.round(host.getBoundingClientRect().width)),h=335,L=w<500?45:57,R=18,x=i=>L+i*(w-L-R)/(s.length-1);
+    const pp=s.map(r=>r.price),nn=s.map(r=>r.open_cumulative);
+    let pmin=Math.min(...pp),pmax=Math.max(...pp),pad=Math.max((pmax-pmin)*.15,.025);pmin-=pad;pmax+=pad;
+    let nmin=Math.min(0,...nn),nmax=Math.max(0,...nn),np=Math.max((nmax-nmin)*.12,1);nmin-=np;nmax+=np;
+    const py=v=>52+(pmax-v)/(pmax-pmin)*112,ny=v=>220+(nmax-v)/(nmax-nmin)*77;
+    const poly=(key,y)=>s.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(r[key]).toFixed(1)).join(' ');
+    const ppath=poly('price',py),npath=poly('open_cumulative',ny);
+    const ticks=vals=>[...new Set(vals)];const tickIndex=ticks([0,Math.round((s.length-1)*.25),s.findIndex(r=>r.time>='13:00'),Math.round((s.length-1)*.75),s.length-1]).filter(i=>i>=0);
+    let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" tabindex="0" aria-label="${d.date}日内价格及累计开仓净多，左右方向键查看五分钟数据"><text x="${L}" y="30" fill="#7d8795" font-size="10">价格（5分钟末价）</text><text x="${L}" y="202" fill="#7d8795" font-size="10">累计开仓净多（手）</text>`;
+    for(const v of [pmax,(pmax+pmin)/2,pmin]) svg+=`<line x1="${L}" x2="${w-R}" y1="${py(v)}" y2="${py(v)}" stroke="#edf0f4"/><text x="${L-8}" y="${py(v)+3}" text-anchor="end" font-size="9" fill="#8a95a3">${v.toFixed(2)}</text>`;
+    for(const v of [nmin,0,nmax]){
+      svg+=`<line x1="${L}" x2="${w-R}" y1="${ny(v)}" y2="${ny(v)}" stroke="${v===0?'#cbd2dc':'#f0f2f5'}" stroke-dasharray="${v===0?'3 3':'0'}"/>`;
+      if(v===0||Math.abs(ny(v)-ny(0))>14)svg+=`<text x="${L-8}" y="${ny(v)+3}" text-anchor="end" font-size="9" fill="#8a95a3">${Math.abs(v)>=1000?(v/1000).toFixed(1)+'k':n(v)}</text>`;
+    }
+    const baseline=ny(0);
+    const fillPath=`M${x(0)},${baseline} ${npath.replace(/^M/,'L')} L${x(s.length-1)},${baseline} Z`;
+    svg+=`<path d="${ppath}" fill="none" stroke="#485f7d" stroke-width="2" stroke-linejoin="round"/>`;
+    for(const [side,top,edge] of [['long',0,baseline],['short',baseline,h]]){
+      const id='flow-region-'+side;
+      svg+=`<defs><clipPath id="${id}"><rect x="0" y="${top}" width="${w}" height="${edge-top}"/></clipPath></defs>
+        <g clip-path="url(#${id})"><path d="${fillPath}" fill="var(--signal-${side}-bg)"/>
+        <path d="${npath}" fill="none" stroke="var(--signal-${side})" stroke-width="1.8" stroke-linejoin="round"/></g>`;
+    }
+    const midday=s.findIndex(r=>r.time>='13:00');
+    if(midday>0)svg+=`<line x1="${x(midday)-2}" x2="${x(midday)-2}" y1="45" y2="302" stroke="#d8dfe8" stroke-dasharray="2 4"/><text x="${x(midday)+4}" y="42" font-size="9" fill="#9aa3af">午后</text>`;
+    tickIndex.forEach(i=>svg+=`<text x="${x(i)}" y="320" text-anchor="middle" font-size="9" fill="#8a95a3">${s[i].time}</text>`);
+    svg+='<g id="flow-cursor" pointer-events="none"><line id="flow-cursor-line" y1="45" y2="303" stroke="#77869a" stroke-dasharray="3 3"/><circle id="flow-price-dot" r="3.2" fill="#485f7d" stroke="white" stroke-width="1.4"/><circle id="flow-net-dot" r="3.2" fill="#a34e58" stroke="white" stroke-width="1.4"/></g></svg>';
+    host.innerHTML=svg;
+    function show(i){point=Math.max(0,Math.min(s.length-1,i));const r=s[point];const xx=x(point);
+      const line=document.getElementById('flow-cursor-line');line.setAttribute('x1',xx);line.setAttribute('x2',xx);
+      const pd=document.getElementById('flow-price-dot');pd.setAttribute('cx',xx);pd.setAttribute('cy',py(r.price));
+      const nd=document.getElementById('flow-net-dot');nd.setAttribute('cx',xx);nd.setAttribute('cy',ny(r.open_cumulative));
+      nd.setAttribute('fill', r.open_cumulative>0?'var(--signal-long)':r.open_cumulative<0?'var(--signal-short)':'#758394');
+      document.getElementById('flow-readout').innerHTML=`<span><strong>${r.time}</strong> · 价格 <strong>${n(r.price,2)}</strong></span><span>累计开仓净多 <strong class="flow-${cls(r.open_cumulative)}">${signed(r.open_cumulative)}</strong></span><span>本时段成交 ${n(r.volume)} · 净增仓 ${signed(r.oi)}</span>`;
+    }
+    const el=host.querySelector('svg');el.addEventListener('pointermove',e=>{const rect=el.getBoundingClientRect();show(Math.round(((e.clientX-rect.left)*w/rect.width-L)/(w-L-R)*(s.length-1)));});
+    el.addEventListener('pointerdown',e=>{const rect=el.getBoundingClientRect();show(Math.round(((e.clientX-rect.left)*w/rect.width-L)/(w-L-R)*(s.length-1)));});
+    el.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?s.length-1:point+(e.key==='ArrowRight'?1:-1));}});
+    show(point<0?s.length-1:point);
+  }
+  function render(){
+    const d=days[selected],s=d.summary;root.dataset.selectedDate=d.date;
+    root.querySelectorAll('.flow-date').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+    document.getElementById('flow-status').innerHTML=`<strong>${d.date}</strong><span class="flow-contract">${esc(d.contract)}</span><span class="flow-check">成交量、同合约持仓变化均已核对</span>`;
+    const opening=s['开仓净多'];
+    const openingHint=Math.abs(opening)<s.vol*.001?'多开 − 空开 · 近乎平衡':opening>0?'多开 − 空开 · 多开较多':'多开 − 空开 · 空开较多';
+    const metrics=[['开仓净多（手）',signed(opening),opening,openingHint],['净增仓',signed(s.oi),0,'手 · 主力合约'],['主动买卖比',n(s.bs_ratio,2),0,`买 ${n(s.buy)} / 卖 ${n(s.sell)}`],['总成交',n(s.vol),0,'手 · 全天成交']];
+    document.getElementById('flow-kpis').innerHTML=metrics.map(m=>`<div class="flow-kpi"><div class="label">${m[0]}</div><strong class="${cls(m[2])}">${m[1]}</strong><small>${m[3]}</small></div>`).join('');
+    document.getElementById('flow-stack').innerHTML=data.kind_order.map(k=>`<span style="width:${s[k]/s.vol*100}%;background:${colors[k]}" title="${k} ${n(s[k])}手"></span>`).join('');
+    document.getElementById('flow-kinds').innerHTML=data.kind_order.map(k=>`<div class="flow-kind"><i style="background:${colors[k]}"></i><span>${k}</span><b>${n(s[k])}</b><em>${n(s[k]/s.vol*100,1)}%</em></div>`).join('');
+    document.getElementById('flow-close-note').textContent=`平仓净多 ${signed(s['平仓净多'])} 手（多平 − 空平）；八类成交合计覆盖全天。`;
+    const bandMax=Math.max(...d.bands.map(b=>Math.abs(b.oi)),1);
+    document.getElementById('flow-bands').innerHTML=d.bands.map(b=>`<div class="flow-band"><div class="flow-band-heading"><span>${b.name}<small>${n(b.lo,2)}–${n(b.hi,2)}</small></span><strong class="oi-amount">${signed(b.oi)}</strong></div><div class="flow-band-track"><span class="${cls(b.oi)}" style="width:${Math.abs(b.oi)/bandMax*100}%"></span></div></div>`).join('');
+    document.getElementById('flow-period-body').innerHTML=d.segments.map(r=>`<tr><td>${r.name}</td><td data-label="成交">${n(r.vol)}</td><td data-label="净增仓">${signed(r.oi)}</td><td data-label="买卖比">${n(r.bs_ratio,2)}</td><td data-label="开仓净多" class="flow-${cls(r['开仓净多'])}">${signed(r['开仓净多'])}</td><td data-label="价格">${n(r.px0,2)} → ${n(r.px1,2)}</td></tr>`).join('');
+    const mismatch=Math.abs(d.daily_high-d.snapshot_high)>.00001;
+    document.getElementById('flow-source-note').textContent=mismatch?`本日快照可见高点${n(d.snapshot_high,2)}，日线高点${n(d.daily_high,2)}，保留各源原值。`:'';
+    drawChart();
+  }
+  let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(drawChart,90);});
+  render();
+})();
+
+document.addEventListener('DOMContentLoaded',()=>{const note=document.querySelector('.roll-context');if(note)note.append(document.createTextNode(" 60分钟全合约试算+23.9；近月减远月价差+0.260。基差、净基差及IRR未核验。"));});</script></body>
+</html>
