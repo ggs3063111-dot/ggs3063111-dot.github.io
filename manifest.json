@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T14:05:38+08:00",
-  "sourceSha256": "9ede5ba88d4e83131d9ca72a2525ca999efedb428fff887ae7311978b5b0b538",
+  "generatedAt": "2026-12-08T15:04:41+08:00",
+  "sourceSha256": "eb85629e1fbfbdccf667728507572057e022e491cda1cbeba35ceab4cf46f873",
   "dataStartDate": "2021-01-04",
   "dataEndDate": "2026-12-07",
   "tradingDays": 1475,
@@ -18,13 +18,13 @@
   "pages": [
     {
       "file": "信号扫描_web.html",
-      "bytes": 8814237,
-      "sha256": "e5aa813b245ccee2e26ef05dfa5fa2da3ff2a7c450fae84c21af227ba732bcfe"
+      "bytes": 8814538,
+      "sha256": "beb140cea326ddbcbb2d2b36d244c6132282955d3877d76d2679dfc0a5c995af"
     },
     {
       "file": "信号工作台.html",
-      "bytes": 8595434,
-      "sha256": "73f153c31e3a14263d8c4cd7de153775a6dfe99b56a6fdc5fde99bc975233df9"
+      "bytes": 8599369,
+      "sha256": "f077bc757bb3207108971422e961f6a71b5c86f4255f5e8f3a2e5266f667ccea"
     }
   ],
   "validation": {
