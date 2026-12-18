@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T10:55:52+08:00",
+  "generatedAt": "2026-12-18T11:04:41+08:00",
   "sourceSha256": "d9b0c5c2589a993a0342a4578778d1d1654b6e5c0798639c13252b2b1db9a41d",
   "dataStartDate": "2021-01-04",
   "dataEndDate": "2026-12-17",
@@ -23,8 +23,8 @@
     },
     {
       "file": "信号工作台.html",
-      "bytes": 8605490,
-      "sha256": "5dcc5d86f4855732f2e586903185f4f7a780ec9965651f8a19859d744b2937c8"
+      "bytes": 8610176,
+      "sha256": "a5ff22399117c1ced0448e205eacc38c97b75baa68edec0fe5239e3045499296"
     }
   ],
   "validation": {
