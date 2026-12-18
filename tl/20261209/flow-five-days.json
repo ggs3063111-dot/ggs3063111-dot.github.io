@@ -1,0 +1,3173 @@
+{
+  "as_of": "2026-12-09",
+  "days": [
+    {
+      "date": "2026-12-03",
+      "contract": "TL2703",
+      "summary": {
+        "vol": 128371.0,
+        "oi": 4970.0,
+        "buy": 64333.0,
+        "sell": 64038.0,
+        "bs_ratio": 1.0046066398076143,
+        "px0": 117.96,
+        "px1": 118.11,
+        "多开": 31488.0,
+        "空开": 28205.0,
+        "双开": 4142.0,
+        "多平": 27696.0,
+        "空平": 23101.0,
+        "双平": 3179.0,
+        "多换": 5936.0,
+        "空换": 4624.0,
+        "开仓量": 63835.0,
+        "平仓量": 53976.0,
+        "换手量": 10560.0,
+        "开仓净多": 3283.0,
+        "平仓净多": 4595.0
+      },
+      "series": [
+        {
+          "time": "09:30",
+          "price": 117.96,
+          "volume": 77,
+          "oi": 2,
+          "open_net": -30,
+          "open_cumulative": -30,
+          "oi_cumulative": 2
+        },
+        {
+          "time": "09:35",
+          "price": 117.95,
+          "volume": 4182,
+          "oi": -81,
+          "open_net": 51,
+          "open_cumulative": 21,
+          "oi_cumulative": -79
+        },
+        {
+          "time": "09:40",
+          "price": 117.94,
+          "volume": 2498,
+          "oi": -45,
+          "open_net": -311,
+          "open_cumulative": -290,
+          "oi_cumulative": -124
+        },
+        {
+          "time": "09:45",
+          "price": 117.92,
+          "volume": 2457,
+          "oi": -152,
+          "open_net": 175,
+          "open_cumulative": -115,
+          "oi_cumulative": -276
+        },
+        {
+          "time": "09:50",
+          "price": 117.97,
+          "volume": 2173,
+          "oi": 101,
+          "open_net": 119,
+          "open_cumulative": 4,
+          "oi_cumulative": -175
+        },
+        {
+          "time": "09:55",
+          "price": 118.0,
+          "volume": 2845,
+          "oi": 173,
+          "open_net": 100,
+          "open_cumulative": 104,
+          "oi_cumulative": -2
+        },
+        {
+          "time": "10:00",
+          "price": 118.07,
+          "volume": 2636,
+          "oi": 190,
+          "open_net": -19,
+          "open_cumulative": 85,
+          "oi_cumulative": 188
+        },
+        {
+          "time": "10:05",
+          "price": 118.09,
+          "volume": 2384,
+          "oi": 161,
+          "open_net": 356,
+          "open_cumulative": 441,
+          "oi_cumulative": 349
+        },
+        {
+          "time": "10:10",
+          "price": 118.1,
+          "volume": 2680,
+          "oi": -101,
+          "open_net": 541,
+          "open_cumulative": 982,
+          "oi_cumulative": 248
+        },
+        {
+          "time": "10:15",
+          "price": 118.14,
+          "volume": 2034,
+          "oi": 81,
+          "open_net": 273,
+          "open_cumulative": 1255,
+          "oi_cumulative": 329
+        },
+        {
+          "time": "10:20",
+          "price": 118.2,
+          "volume": 4778,
+          "oi": 943,
+          "open_net": 1042,
+          "open_cumulative": 2297,
+          "oi_cumulative": 1272
+        },
+        {
+          "time": "10:25",
+          "price": 118.17,
+          "volume": 3567,
+          "oi": 369,
+          "open_net": -556,
+          "open_cumulative": 1741,
+          "oi_cumulative": 1641
+        },
+        {
+          "time": "10:30",
+          "price": 118.16,
+          "volume": 1656,
+          "oi": 90,
+          "open_net": -209,
+          "open_cumulative": 1532,
+          "oi_cumulative": 1731
+        },
+        {
+          "time": "10:35",
+          "price": 118.2,
+          "volume": 2534,
+          "oi": 337,
+          "open_net": 645,
+          "open_cumulative": 2177,
+          "oi_cumulative": 2068
+        },
+        {
+          "time": "10:40",
+          "price": 118.2,
+          "volume": 1918,
+          "oi": 110,
+          "open_net": 252,
+          "open_cumulative": 2429,
+          "oi_cumulative": 2178
+        },
+        {
+          "time": "10:45",
+          "price": 118.17,
+          "volume": 979,
+          "oi": -184,
+          "open_net": -87,
+          "open_cumulative": 2342,
+          "oi_cumulative": 1994
+        },
+        {
+          "time": "10:50",
+          "price": 118.22,
+          "volume": 2594,
+          "oi": 436,
+          "open_net": 442,
+          "open_cumulative": 2784,
+          "oi_cumulative": 2430
+        },
+        {
+          "time": "10:55",
+          "price": 118.25,
+          "volume": 2786,
+          "oi": 147,
+          "open_net": 320,
+          "open_cumulative": 3104,
+          "oi_cumulative": 2577
+        },
+        {
+          "time": "11:00",
+          "price": 118.25,
+          "volume": 2397,
+          "oi": 415,
+          "open_net": 132,
+          "open_cumulative": 3236,
+          "oi_cumulative": 2992
+        },
+        {
+          "time": "11:05",
+          "price": 118.29,
+          "volume": 3403,
+          "oi": 448,
+          "open_net": 240,
+          "open_cumulative": 3476,
+          "oi_cumulative": 3440
+        },
+        {
+          "time": "11:10",
+          "price": 118.33,
+          "volume": 3790,
+          "oi": 651,
+          "open_net": 314,
+          "open_cumulative": 3790,
+          "oi_cumulative": 4091
+        },
+        {
+          "time": "11:15",
+          "price": 118.29,
+          "volume": 2545,
+          "oi": -225,
+          "open_net": -131,
+          "open_cumulative": 3659,
+          "oi_cumulative": 3866
+        },
+        {
+          "time": "11:20",
+          "price": 118.26,
+          "volume": 2646,
+          "oi": -107,
+          "open_net": 46,
+          "open_cumulative": 3705,
+          "oi_cumulative": 3759
+        },
+        {
+          "time": "11:25",
+          "price": 118.26,
+          "volume": 2692,
+          "oi": -338,
+          "open_net": 59,
+          "open_cumulative": 3764,
+          "oi_cumulative": 3421
+        },
+        {
+          "time": "11:30",
+          "price": 118.25,
+          "volume": 1268,
+          "oi": 4,
+          "open_net": -113,
+          "open_cumulative": 3651,
+          "oi_cumulative": 3425
+        },
+        {
+          "time": "13:00",
+          "price": 118.25,
+          "volume": 18,
+          "oi": 0,
+          "open_net": 0,
+          "open_cumulative": 3651,
+          "oi_cumulative": 3425
+        },
+        {
+          "time": "13:05",
+          "price": 118.3,
+          "volume": 2254,
+          "oi": 177,
+          "open_net": 469,
+          "open_cumulative": 4120,
+          "oi_cumulative": 3602
+        },
+        {
+          "time": "13:10",
+          "price": 118.29,
+          "volume": 1388,
+          "oi": 315,
+          "open_net": 24,
+          "open_cumulative": 4144,
+          "oi_cumulative": 3917
+        },
+        {
+          "time": "13:15",
+          "price": 118.3,
+          "volume": 1250,
+          "oi": 124,
+          "open_net": 25,
+          "open_cumulative": 4169,
+          "oi_cumulative": 4041
+        },
+        {
+          "time": "13:20",
+          "price": 118.35,
+          "volume": 2643,
+          "oi": 473,
+          "open_net": 200,
+          "open_cumulative": 4369,
+          "oi_cumulative": 4514
+        },
+        {
+          "time": "13:25",
+          "price": 118.35,
+          "volume": 2855,
+          "oi": -142,
+          "open_net": 155,
+          "open_cumulative": 4524,
+          "oi_cumulative": 4372
+        },
+        {
+          "time": "13:30",
+          "price": 118.37,
+          "volume": 1735,
+          "oi": 149,
+          "open_net": 27,
+          "open_cumulative": 4551,
+          "oi_cumulative": 4521
+        },
+        {
+          "time": "13:35",
+          "price": 118.38,
+          "volume": 3047,
+          "oi": 776,
+          "open_net": 131,
+          "open_cumulative": 4682,
+          "oi_cumulative": 5297
+        },
+        {
+          "time": "13:40",
+          "price": 118.32,
+          "volume": 1614,
+          "oi": 14,
+          "open_net": -162,
+          "open_cumulative": 4520,
+          "oi_cumulative": 5311
+        },
+        {
+          "time": "13:45",
+          "price": 118.15,
+          "volume": 7895,
+          "oi": 75,
+          "open_net": -797,
+          "open_cumulative": 3723,
+          "oi_cumulative": 5386
+        },
+        {
+          "time": "13:50",
+          "price": 118.22,
+          "volume": 5840,
+          "oi": 168,
+          "open_net": 73,
+          "open_cumulative": 3796,
+          "oi_cumulative": 5554
+        },
+        {
+          "time": "13:55",
+          "price": 118.15,
+          "volume": 3377,
+          "oi": -72,
+          "open_net": -176,
+          "open_cumulative": 3620,
+          "oi_cumulative": 5482
+        },
+        {
+          "time": "14:00",
+          "price": 118.21,
+          "volume": 2956,
+          "oi": -199,
+          "open_net": -28,
+          "open_cumulative": 3592,
+          "oi_cumulative": 5283
+        },
+        {
+          "time": "14:05",
+          "price": 118.23,
+          "volume": 2153,
+          "oi": 330,
+          "open_net": -40,
+          "open_cumulative": 3552,
+          "oi_cumulative": 5613
+        },
+        {
+          "time": "14:10",
+          "price": 118.23,
+          "volume": 1553,
+          "oi": -75,
+          "open_net": 141,
+          "open_cumulative": 3693,
+          "oi_cumulative": 5538
+        },
+        {
+          "time": "14:15",
+          "price": 118.24,
+          "volume": 2213,
+          "oi": 227,
+          "open_net": -439,
+          "open_cumulative": 3254,
+          "oi_cumulative": 5765
+        },
+        {
+          "time": "14:20",
+          "price": 118.28,
+          "volume": 1428,
+          "oi": -32,
+          "open_net": 90,
+          "open_cumulative": 3344,
+          "oi_cumulative": 5733
+        },
+        {
+          "time": "14:25",
+          "price": 118.28,
+          "volume": 1936,
+          "oi": 146,
+          "open_net": 117,
+          "open_cumulative": 3461,
+          "oi_cumulative": 5879
+        },
+        {
+          "time": "14:30",
+          "price": 118.32,
+          "volume": 1525,
+          "oi": 73,
+          "open_net": 291,
+          "open_cumulative": 3752,
+          "oi_cumulative": 5952
+        },
+        {
+          "time": "14:35",
+          "price": 118.26,
+          "volume": 2226,
+          "oi": -109,
+          "open_net": -133,
+          "open_cumulative": 3619,
+          "oi_cumulative": 5843
+        },
+        {
+          "time": "14:40",
+          "price": 118.24,
+          "volume": 724,
+          "oi": 47,
+          "open_net": 8,
+          "open_cumulative": 3627,
+          "oi_cumulative": 5890
+        },
+        {
+          "time": "14:45",
+          "price": 118.17,
+          "volume": 1743,
+          "oi": -377,
+          "open_net": -119,
+          "open_cumulative": 3508,
+          "oi_cumulative": 5513
+        },
+        {
+          "time": "14:50",
+          "price": 118.2,
+          "volume": 1152,
+          "oi": 122,
+          "open_net": 236,
+          "open_cumulative": 3744,
+          "oi_cumulative": 5635
+        },
+        {
+          "time": "14:55",
+          "price": 118.26,
+          "volume": 1722,
+          "oi": -158,
+          "open_net": 187,
+          "open_cumulative": 3931,
+          "oi_cumulative": 5477
+        },
+        {
+          "time": "15:00",
+          "price": 118.2,
+          "volume": 1591,
+          "oi": -67,
+          "open_net": 95,
+          "open_cumulative": 4026,
+          "oi_cumulative": 5410
+        },
+        {
+          "time": "15:05",
+          "price": 118.18,
+          "volume": 2137,
+          "oi": 83,
+          "open_net": -89,
+          "open_cumulative": 3937,
+          "oi_cumulative": 5493
+        },
+        {
+          "time": "15:10",
+          "price": 118.17,
+          "volume": 2658,
+          "oi": -226,
+          "open_net": -248,
+          "open_cumulative": 3689,
+          "oi_cumulative": 5267
+        },
+        {
+          "time": "15:15",
+          "price": 118.11,
+          "volume": 3219,
+          "oi": -297,
+          "open_net": -406,
+          "open_cumulative": 3283,
+          "oi_cumulative": 4970
+        }
+      ],
+      "segments": [
+        {
+          "name": "早盘",
+          "vol": 63519.0,
+          "oi": 3425.0,
+          "buy": 33400.0,
+          "sell": 30119.0,
+          "bs_ratio": 1.1089345595803313,
+          "px0": 117.96,
+          "px1": 118.25,
+          "多开": 16885.0,
+          "空开": 13234.0,
+          "双开": 2083.0,
+          "多平": 12905.0,
+          "空平": 11566.0,
+          "双平": 1511.0,
+          "多换": 3043.0,
+          "空换": 2292.0,
+          "开仓量": 32202.0,
+          "平仓量": 25982.0,
+          "换手量": 5335.0,
+          "开仓净多": 3651.0,
+          "平仓净多": 1339.0
+        },
+        {
+          "name": "午后",
+          "vol": 36807.0,
+          "oi": 1824.0,
+          "buy": 17183.0,
+          "sell": 19624.0,
+          "bs_ratio": 0.8756114961271912,
+          "px0": 118.25,
+          "px1": 118.2,
+          "多开": 9003.0,
+          "空开": 9127.0,
+          "双开": 1087.0,
+          "多平": 8410.0,
+          "空平": 5822.0,
+          "双平": 733.0,
+          "多换": 1450.0,
+          "空换": 1175.0,
+          "开仓量": 19217.0,
+          "平仓量": 14965.0,
+          "换手量": 2625.0,
+          "开仓净多": -124.0,
+          "平仓净多": 2588.0
+        },
+        {
+          "name": "尾盘",
+          "vol": 28045.0,
+          "oi": -279.0,
+          "buy": 13750.0,
+          "sell": 14295.0,
+          "bs_ratio": 0.9618747813920951,
+          "px0": 118.2,
+          "px1": 118.11,
+          "多开": 5600.0,
+          "空开": 5844.0,
+          "双开": 972.0,
+          "多平": 6381.0,
+          "空平": 5713.0,
+          "双平": 935.0,
+          "多换": 1443.0,
+          "空换": 1157.0,
+          "开仓量": 12416.0,
+          "平仓量": 13029.0,
+          "换手量": 2600.0,
+          "开仓净多": -244.0,
+          "平仓净多": 668.0
+        },
+        {
+          "name": "最后30分钟",
+          "vol": 12488.0,
+          "oi": -543.0,
+          "buy": 5991.0,
+          "sell": 6497.0,
+          "bs_ratio": 0.9221179005694936,
+          "px0": 118.18,
+          "px1": 118.11,
+          "多开": 2272.0,
+          "空开": 2497.0,
+          "双开": 421.0,
+          "多平": 3073.0,
+          "空平": 2578.0,
+          "双平": 414.0,
+          "多换": 706.0,
+          "空换": 527.0,
+          "开仓量": 5190.0,
+          "平仓量": 6065.0,
+          "换手量": 1233.0,
+          "开仓净多": -225.0,
+          "平仓净多": 495.0
+        }
+      ],
+      "bands": [
+        {
+          "name": "高位带",
+          "lo": 118.24,
+          "hi": 118.4,
+          "vol": 50131.0,
+          "oi": 3379.0,
+          "share": 39.051654968801365
+        },
+        {
+          "name": "中位带",
+          "lo": 118.08,
+          "hi": 118.23,
+          "vol": 60657.0,
+          "oi": 1388.0,
+          "share": 47.251326234118295
+        },
+        {
+          "name": "低位带",
+          "lo": 117.91,
+          "hi": 118.07,
+          "vol": 17583.0,
+          "oi": 203.0,
+          "share": 13.697018797080338
+        }
+      ],
+      "snapshot_count": 12357,
+      "validation": {
+        "volume": true,
+        "same_contract_oi": true,
+        "close": true
+      },
+      "snapshot_high": 118.4,
+      "daily_high": 118.4
+    },
+    {
+      "date": "2026-12-04",
+      "contract": "TL2703",
+      "summary": {
+        "vol": 120033.0,
+        "oi": 3457.0,
+        "buy": 55683.0,
+        "sell": 64350.0,
+        "bs_ratio": 0.8653146853146854,
+        "px0": 118.19,
+        "px1": 118.0,
+        "多开": 25396.0,
+        "空开": 29740.0,
+        "双开": 3677.0,
+        "多平": 24312.0,
+        "空平": 22377.0,
+        "双平": 3887.0,
+        "多换": 4777.0,
+        "空换": 5867.0,
+        "开仓量": 58813.0,
+        "平仓量": 50576.0,
+        "换手量": 10644.0,
+        "开仓净多": -4344.0,
+        "平仓净多": 1935.0
+      },
+      "series": [
+        {
+          "time": "09:30",
+          "price": 118.2,
+          "volume": 206,
+          "oi": 33,
+          "open_net": 169,
+          "open_cumulative": 169,
+          "oi_cumulative": 33
+        },
+        {
+          "time": "09:35",
+          "price": 118.16,
+          "volume": 4972,
+          "oi": 259,
+          "open_net": 618,
+          "open_cumulative": 787,
+          "oi_cumulative": 292
+        },
+        {
+          "time": "09:40",
+          "price": 118.12,
+          "volume": 3219,
+          "oi": 99,
+          "open_net": -137,
+          "open_cumulative": 650,
+          "oi_cumulative": 391
+        },
+        {
+          "time": "09:45",
+          "price": 118.12,
+          "volume": 2976,
+          "oi": 180,
+          "open_net": 260,
+          "open_cumulative": 910,
+          "oi_cumulative": 571
+        },
+        {
+          "time": "09:50",
+          "price": 118.09,
+          "volume": 3375,
+          "oi": 33,
+          "open_net": -116,
+          "open_cumulative": 794,
+          "oi_cumulative": 604
+        },
+        {
+          "time": "09:55",
+          "price": 118.11,
+          "volume": 1787,
+          "oi": -214,
+          "open_net": 194,
+          "open_cumulative": 988,
+          "oi_cumulative": 390
+        },
+        {
+          "time": "10:00",
+          "price": 118.16,
+          "volume": 2873,
+          "oi": 149,
+          "open_net": -64,
+          "open_cumulative": 924,
+          "oi_cumulative": 539
+        },
+        {
+          "time": "10:05",
+          "price": 118.13,
+          "volume": 2067,
+          "oi": 130,
+          "open_net": -236,
+          "open_cumulative": 688,
+          "oi_cumulative": 669
+        },
+        {
+          "time": "10:10",
+          "price": 118.1,
+          "volume": 2586,
+          "oi": -99,
+          "open_net": -366,
+          "open_cumulative": 322,
+          "oi_cumulative": 570
+        },
+        {
+          "time": "10:15",
+          "price": 118.1,
+          "volume": 1077,
+          "oi": 77,
+          "open_net": 79,
+          "open_cumulative": 401,
+          "oi_cumulative": 647
+        },
+        {
+          "time": "10:20",
+          "price": 118.04,
+          "volume": 3193,
+          "oi": 36,
+          "open_net": -650,
+          "open_cumulative": -249,
+          "oi_cumulative": 683
+        },
+        {
+          "time": "10:25",
+          "price": 118.07,
+          "volume": 2198,
+          "oi": 237,
+          "open_net": 155,
+          "open_cumulative": -94,
+          "oi_cumulative": 920
+        },
+        {
+          "time": "10:30",
+          "price": 118.06,
+          "volume": 1520,
+          "oi": 83,
+          "open_net": -13,
+          "open_cumulative": -107,
+          "oi_cumulative": 1003
+        },
+        {
+          "time": "10:35",
+          "price": 118.13,
+          "volume": 2711,
+          "oi": 103,
+          "open_net": -42,
+          "open_cumulative": -149,
+          "oi_cumulative": 1106
+        },
+        {
+          "time": "10:40",
+          "price": 118.15,
+          "volume": 2207,
+          "oi": 279,
+          "open_net": 11,
+          "open_cumulative": -138,
+          "oi_cumulative": 1385
+        },
+        {
+          "time": "10:45",
+          "price": 118.23,
+          "volume": 2675,
+          "oi": 431,
+          "open_net": 723,
+          "open_cumulative": 585,
+          "oi_cumulative": 1816
+        },
+        {
+          "time": "10:50",
+          "price": 118.19,
+          "volume": 3244,
+          "oi": 289,
+          "open_net": -422,
+          "open_cumulative": 163,
+          "oi_cumulative": 2105
+        },
+        {
+          "time": "10:55",
+          "price": 118.16,
+          "volume": 1095,
+          "oi": -23,
+          "open_net": 24,
+          "open_cumulative": 187,
+          "oi_cumulative": 2082
+        },
+        {
+          "time": "11:00",
+          "price": 118.15,
+          "volume": 897,
+          "oi": 97,
+          "open_net": 38,
+          "open_cumulative": 225,
+          "oi_cumulative": 2179
+        },
+        {
+          "time": "11:05",
+          "price": 118.16,
+          "volume": 1624,
+          "oi": -42,
+          "open_net": 21,
+          "open_cumulative": 246,
+          "oi_cumulative": 2137
+        },
+        {
+          "time": "11:10",
+          "price": 118.15,
+          "volume": 840,
+          "oi": -67,
+          "open_net": 4,
+          "open_cumulative": 250,
+          "oi_cumulative": 2070
+        },
+        {
+          "time": "11:15",
+          "price": 118.18,
+          "volume": 1271,
+          "oi": -85,
+          "open_net": 204,
+          "open_cumulative": 454,
+          "oi_cumulative": 1985
+        },
+        {
+          "time": "11:20",
+          "price": 118.25,
+          "volume": 3126,
+          "oi": 297,
+          "open_net": 430,
+          "open_cumulative": 884,
+          "oi_cumulative": 2282
+        },
+        {
+          "time": "11:25",
+          "price": 118.24,
+          "volume": 1574,
+          "oi": 18,
+          "open_net": 7,
+          "open_cumulative": 891,
+          "oi_cumulative": 2300
+        },
+        {
+          "time": "11:30",
+          "price": 118.15,
+          "volume": 1852,
+          "oi": -190,
+          "open_net": -211,
+          "open_cumulative": 680,
+          "oi_cumulative": 2110
+        },
+        {
+          "time": "13:00",
+          "price": 118.14,
+          "volume": 19,
+          "oi": -5,
+          "open_net": 0,
+          "open_cumulative": 680,
+          "oi_cumulative": 2105
+        },
+        {
+          "time": "13:05",
+          "price": 118.09,
+          "volume": 2784,
+          "oi": -193,
+          "open_net": -81,
+          "open_cumulative": 599,
+          "oi_cumulative": 1912
+        },
+        {
+          "time": "13:10",
+          "price": 118.13,
+          "volume": 1797,
+          "oi": 170,
+          "open_net": 172,
+          "open_cumulative": 771,
+          "oi_cumulative": 2082
+        },
+        {
+          "time": "13:15",
+          "price": 118.17,
+          "volume": 1236,
+          "oi": 55,
+          "open_net": 285,
+          "open_cumulative": 1056,
+          "oi_cumulative": 2137
+        },
+        {
+          "time": "13:20",
+          "price": 118.21,
+          "volume": 1804,
+          "oi": 309,
+          "open_net": -141,
+          "open_cumulative": 915,
+          "oi_cumulative": 2446
+        },
+        {
+          "time": "13:25",
+          "price": 118.23,
+          "volume": 2796,
+          "oi": 483,
+          "open_net": -161,
+          "open_cumulative": 754,
+          "oi_cumulative": 2929
+        },
+        {
+          "time": "13:30",
+          "price": 118.17,
+          "volume": 2268,
+          "oi": -9,
+          "open_net": -387,
+          "open_cumulative": 367,
+          "oi_cumulative": 2920
+        },
+        {
+          "time": "13:35",
+          "price": 118.14,
+          "volume": 1806,
+          "oi": 86,
+          "open_net": -291,
+          "open_cumulative": 76,
+          "oi_cumulative": 3006
+        },
+        {
+          "time": "13:40",
+          "price": 118.15,
+          "volume": 978,
+          "oi": -56,
+          "open_net": 67,
+          "open_cumulative": 143,
+          "oi_cumulative": 2950
+        },
+        {
+          "time": "13:45",
+          "price": 118.2,
+          "volume": 1405,
+          "oi": 2,
+          "open_net": 141,
+          "open_cumulative": 284,
+          "oi_cumulative": 2952
+        },
+        {
+          "time": "13:50",
+          "price": 118.17,
+          "volume": 798,
+          "oi": -32,
+          "open_net": -15,
+          "open_cumulative": 269,
+          "oi_cumulative": 2920
+        },
+        {
+          "time": "13:55",
+          "price": 118.15,
+          "volume": 708,
+          "oi": -12,
+          "open_net": -176,
+          "open_cumulative": 93,
+          "oi_cumulative": 2908
+        },
+        {
+          "time": "14:00",
+          "price": 118.08,
+          "volume": 1855,
+          "oi": 31,
+          "open_net": -248,
+          "open_cumulative": -155,
+          "oi_cumulative": 2939
+        },
+        {
+          "time": "14:05",
+          "price": 118.06,
+          "volume": 3394,
+          "oi": 146,
+          "open_net": -147,
+          "open_cumulative": -302,
+          "oi_cumulative": 3085
+        },
+        {
+          "time": "14:10",
+          "price": 118.06,
+          "volume": 2520,
+          "oi": 361,
+          "open_net": -458,
+          "open_cumulative": -760,
+          "oi_cumulative": 3446
+        },
+        {
+          "time": "14:15",
+          "price": 118.02,
+          "volume": 4261,
+          "oi": 186,
+          "open_net": -1236,
+          "open_cumulative": -1996,
+          "oi_cumulative": 3632
+        },
+        {
+          "time": "14:20",
+          "price": 117.96,
+          "volume": 4336,
+          "oi": 546,
+          "open_net": -375,
+          "open_cumulative": -2371,
+          "oi_cumulative": 4178
+        },
+        {
+          "time": "14:25",
+          "price": 117.97,
+          "volume": 3908,
+          "oi": 262,
+          "open_net": -10,
+          "open_cumulative": -2381,
+          "oi_cumulative": 4440
+        },
+        {
+          "time": "14:30",
+          "price": 117.96,
+          "volume": 3638,
+          "oi": -124,
+          "open_net": -792,
+          "open_cumulative": -3173,
+          "oi_cumulative": 4316
+        },
+        {
+          "time": "14:35",
+          "price": 117.93,
+          "volume": 2217,
+          "oi": -4,
+          "open_net": -107,
+          "open_cumulative": -3280,
+          "oi_cumulative": 4312
+        },
+        {
+          "time": "14:40",
+          "price": 117.89,
+          "volume": 2426,
+          "oi": 272,
+          "open_net": -630,
+          "open_cumulative": -3910,
+          "oi_cumulative": 4584
+        },
+        {
+          "time": "14:45",
+          "price": 117.87,
+          "volume": 4609,
+          "oi": 461,
+          "open_net": -491,
+          "open_cumulative": -4401,
+          "oi_cumulative": 5045
+        },
+        {
+          "time": "14:50",
+          "price": 117.92,
+          "volume": 3309,
+          "oi": -460,
+          "open_net": -183,
+          "open_cumulative": -4584,
+          "oi_cumulative": 4585
+        },
+        {
+          "time": "14:55",
+          "price": 117.91,
+          "volume": 1387,
+          "oi": -125,
+          "open_net": 45,
+          "open_cumulative": -4539,
+          "oi_cumulative": 4460
+        },
+        {
+          "time": "15:00",
+          "price": 117.96,
+          "volume": 3587,
+          "oi": -393,
+          "open_net": 201,
+          "open_cumulative": -4338,
+          "oi_cumulative": 4067
+        },
+        {
+          "time": "15:05",
+          "price": 117.95,
+          "volume": 1631,
+          "oi": -57,
+          "open_net": 81,
+          "open_cumulative": -4257,
+          "oi_cumulative": 4010
+        },
+        {
+          "time": "15:10",
+          "price": 117.97,
+          "volume": 1381,
+          "oi": -187,
+          "open_net": 14,
+          "open_cumulative": -4243,
+          "oi_cumulative": 3823
+        },
+        {
+          "time": "15:15",
+          "price": 118.0,
+          "volume": 2010,
+          "oi": -366,
+          "open_net": -101,
+          "open_cumulative": -4344,
+          "oi_cumulative": 3457
+        }
+      ],
+      "segments": [
+        {
+          "name": "早盘",
+          "vol": 55165.0,
+          "oi": 2110.0,
+          "buy": 26421.0,
+          "sell": 28744.0,
+          "bs_ratio": 0.9191831338714166,
+          "px0": 118.19,
+          "px1": 118.15,
+          "多开": 13193.0,
+          "空开": 12513.0,
+          "双开": 1810.0,
+          "多平": 11493.0,
+          "空平": 9805.0,
+          "双平": 1675.0,
+          "多换": 2090.0,
+          "空换": 2586.0,
+          "开仓量": 27516.0,
+          "平仓量": 22973.0,
+          "换手量": 4676.0,
+          "开仓净多": 680.0,
+          "平仓净多": 1688.0
+        },
+        {
+          "name": "午后",
+          "vol": 20222.0,
+          "oi": 846.0,
+          "buy": 9515.0,
+          "sell": 10707.0,
+          "bs_ratio": 0.8886709629214532,
+          "px0": 118.14,
+          "px1": 118.09,
+          "多开": 4334.0,
+          "空开": 5169.0,
+          "双开": 702.0,
+          "多平": 3974.0,
+          "空平": 3488.0,
+          "双平": 686.0,
+          "多换": 953.0,
+          "空换": 916.0,
+          "开仓量": 10205.0,
+          "平仓量": 8148.0,
+          "换手量": 1869.0,
+          "开仓净多": -835.0,
+          "平仓净多": 486.0
+        },
+        {
+          "name": "尾盘",
+          "vol": 44646.0,
+          "oi": 501.0,
+          "buy": 19747.0,
+          "sell": 24899.0,
+          "bs_ratio": 0.7930840596007872,
+          "px0": 118.09,
+          "px1": 118.0,
+          "多开": 7869.0,
+          "空开": 12058.0,
+          "双开": 1165.0,
+          "多平": 8845.0,
+          "空平": 9084.0,
+          "双平": 1526.0,
+          "多换": 1734.0,
+          "空换": 2365.0,
+          "开仓量": 21092.0,
+          "平仓量": 19455.0,
+          "换手量": 4099.0,
+          "开仓净多": -4189.0,
+          "平仓净多": -239.0
+        },
+        {
+          "name": "最后30分钟",
+          "vol": 13305.0,
+          "oi": -1588.0,
+          "buy": 7247.0,
+          "sell": 6058.0,
+          "bs_ratio": 1.1962693958402113,
+          "px0": 117.87,
+          "px1": 118.0,
+          "多开": 2253.0,
+          "空开": 2196.0,
+          "双开": 309.0,
+          "多平": 2560.0,
+          "空平": 3749.0,
+          "双平": 877.0,
+          "多换": 654.0,
+          "空换": 707.0,
+          "开仓量": 4758.0,
+          "平仓量": 7186.0,
+          "换手量": 1361.0,
+          "开仓净多": 57.0,
+          "平仓净多": -1189.0
+        }
+      ],
+      "bands": [
+        {
+          "name": "高位带",
+          "lo": 118.12,
+          "hi": 118.26,
+          "vol": 55381.0,
+          "oi": 2829.0,
+          "share": 46.13814534336391
+        },
+        {
+          "name": "中位带",
+          "lo": 117.98,
+          "hi": 118.11,
+          "vol": 35495.0,
+          "oi": 1093.0,
+          "share": 29.57103463214283
+        },
+        {
+          "name": "低位带",
+          "lo": 117.83,
+          "hi": 117.97,
+          "vol": 29157.0,
+          "oi": -465.0,
+          "share": 24.290820024493264
+        }
+      ],
+      "snapshot_count": 13589,
+      "validation": {
+        "volume": true,
+        "same_contract_oi": true,
+        "close": true
+      },
+      "snapshot_high": 118.26,
+      "daily_high": 118.26
+    },
+    {
+      "date": "2026-12-07",
+      "contract": "TL2703",
+      "summary": {
+        "vol": 132777.0,
+        "oi": 11946.0,
+        "buy": 71728.0,
+        "sell": 61049.0,
+        "bs_ratio": 1.1749250601975463,
+        "px0": 118.14,
+        "px1": 118.64,
+        "多开": 37171.0,
+        "空开": 29106.0,
+        "双开": 4874.0,
+        "多平": 24433.0,
+        "空平": 23610.0,
+        "双平": 3161.0,
+        "多换": 5985.0,
+        "空换": 4437.0,
+        "开仓量": 71151.0,
+        "平仓量": 51204.0,
+        "换手量": 10422.0,
+        "开仓净多": 8065.0,
+        "平仓净多": 823.0
+      },
+      "series": [
+        {
+          "time": "09:30",
+          "price": 118.14,
+          "volume": 98,
+          "oi": 30,
+          "open_net": 98,
+          "open_cumulative": 98,
+          "oi_cumulative": 30
+        },
+        {
+          "time": "09:35",
+          "price": 118.21,
+          "volume": 5661,
+          "oi": -102,
+          "open_net": 587,
+          "open_cumulative": 685,
+          "oi_cumulative": -72
+        },
+        {
+          "time": "09:40",
+          "price": 118.26,
+          "volume": 5233,
+          "oi": 676,
+          "open_net": -178,
+          "open_cumulative": 507,
+          "oi_cumulative": 604
+        },
+        {
+          "time": "09:45",
+          "price": 118.35,
+          "volume": 5195,
+          "oi": 1010,
+          "open_net": 1108,
+          "open_cumulative": 1615,
+          "oi_cumulative": 1614
+        },
+        {
+          "time": "09:50",
+          "price": 118.42,
+          "volume": 7712,
+          "oi": 1227,
+          "open_net": 820,
+          "open_cumulative": 2435,
+          "oi_cumulative": 2841
+        },
+        {
+          "time": "09:55",
+          "price": 118.44,
+          "volume": 5396,
+          "oi": 300,
+          "open_net": -3,
+          "open_cumulative": 2432,
+          "oi_cumulative": 3141
+        },
+        {
+          "time": "10:00",
+          "price": 118.44,
+          "volume": 5681,
+          "oi": 733,
+          "open_net": 220,
+          "open_cumulative": 2652,
+          "oi_cumulative": 3874
+        },
+        {
+          "time": "10:05",
+          "price": 118.44,
+          "volume": 2622,
+          "oi": 549,
+          "open_net": -63,
+          "open_cumulative": 2589,
+          "oi_cumulative": 4423
+        },
+        {
+          "time": "10:10",
+          "price": 118.39,
+          "volume": 1763,
+          "oi": 407,
+          "open_net": -354,
+          "open_cumulative": 2235,
+          "oi_cumulative": 4830
+        },
+        {
+          "time": "10:15",
+          "price": 118.39,
+          "volume": 1470,
+          "oi": -149,
+          "open_net": -142,
+          "open_cumulative": 2093,
+          "oi_cumulative": 4681
+        },
+        {
+          "time": "10:20",
+          "price": 118.41,
+          "volume": 1521,
+          "oi": 341,
+          "open_net": 237,
+          "open_cumulative": 2330,
+          "oi_cumulative": 5022
+        },
+        {
+          "time": "10:25",
+          "price": 118.38,
+          "volume": 1071,
+          "oi": 236,
+          "open_net": 50,
+          "open_cumulative": 2380,
+          "oi_cumulative": 5258
+        },
+        {
+          "time": "10:30",
+          "price": 118.36,
+          "volume": 1315,
+          "oi": 39,
+          "open_net": -53,
+          "open_cumulative": 2327,
+          "oi_cumulative": 5297
+        },
+        {
+          "time": "10:35",
+          "price": 118.38,
+          "volume": 1871,
+          "oi": 166,
+          "open_net": 332,
+          "open_cumulative": 2659,
+          "oi_cumulative": 5463
+        },
+        {
+          "time": "10:40",
+          "price": 118.3,
+          "volume": 2818,
+          "oi": -545,
+          "open_net": -208,
+          "open_cumulative": 2451,
+          "oi_cumulative": 4918
+        },
+        {
+          "time": "10:45",
+          "price": 118.27,
+          "volume": 3047,
+          "oi": -262,
+          "open_net": -371,
+          "open_cumulative": 2080,
+          "oi_cumulative": 4656
+        },
+        {
+          "time": "10:50",
+          "price": 118.31,
+          "volume": 1847,
+          "oi": -21,
+          "open_net": -42,
+          "open_cumulative": 2038,
+          "oi_cumulative": 4635
+        },
+        {
+          "time": "10:55",
+          "price": 118.35,
+          "volume": 1704,
+          "oi": -158,
+          "open_net": 122,
+          "open_cumulative": 2160,
+          "oi_cumulative": 4477
+        },
+        {
+          "time": "11:00",
+          "price": 118.26,
+          "volume": 1205,
+          "oi": 69,
+          "open_net": -259,
+          "open_cumulative": 1901,
+          "oi_cumulative": 4546
+        },
+        {
+          "time": "11:05",
+          "price": 118.3,
+          "volume": 1371,
+          "oi": 293,
+          "open_net": 103,
+          "open_cumulative": 2004,
+          "oi_cumulative": 4839
+        },
+        {
+          "time": "11:10",
+          "price": 118.31,
+          "volume": 1098,
+          "oi": 104,
+          "open_net": -304,
+          "open_cumulative": 1700,
+          "oi_cumulative": 4943
+        },
+        {
+          "time": "11:15",
+          "price": 118.3,
+          "volume": 1201,
+          "oi": 76,
+          "open_net": 123,
+          "open_cumulative": 1823,
+          "oi_cumulative": 5019
+        },
+        {
+          "time": "11:20",
+          "price": 118.33,
+          "volume": 720,
+          "oi": 96,
+          "open_net": -32,
+          "open_cumulative": 1791,
+          "oi_cumulative": 5115
+        },
+        {
+          "time": "11:25",
+          "price": 118.28,
+          "volume": 1621,
+          "oi": 459,
+          "open_net": -91,
+          "open_cumulative": 1700,
+          "oi_cumulative": 5574
+        },
+        {
+          "time": "11:30",
+          "price": 118.29,
+          "volume": 876,
+          "oi": -152,
+          "open_net": -65,
+          "open_cumulative": 1635,
+          "oi_cumulative": 5422
+        },
+        {
+          "time": "13:05",
+          "price": 118.3,
+          "volume": 1007,
+          "oi": 38,
+          "open_net": -94,
+          "open_cumulative": 1541,
+          "oi_cumulative": 5460
+        },
+        {
+          "time": "13:10",
+          "price": 118.32,
+          "volume": 1086,
+          "oi": 332,
+          "open_net": 202,
+          "open_cumulative": 1743,
+          "oi_cumulative": 5792
+        },
+        {
+          "time": "13:15",
+          "price": 118.32,
+          "volume": 1426,
+          "oi": 149,
+          "open_net": -168,
+          "open_cumulative": 1575,
+          "oi_cumulative": 5941
+        },
+        {
+          "time": "13:20",
+          "price": 118.33,
+          "volume": 1538,
+          "oi": 228,
+          "open_net": 304,
+          "open_cumulative": 1879,
+          "oi_cumulative": 6169
+        },
+        {
+          "time": "13:25",
+          "price": 118.35,
+          "volume": 1164,
+          "oi": 73,
+          "open_net": 32,
+          "open_cumulative": 1911,
+          "oi_cumulative": 6242
+        },
+        {
+          "time": "13:30",
+          "price": 118.31,
+          "volume": 1692,
+          "oi": -374,
+          "open_net": -185,
+          "open_cumulative": 1726,
+          "oi_cumulative": 5868
+        },
+        {
+          "time": "13:35",
+          "price": 118.36,
+          "volume": 1739,
+          "oi": -28,
+          "open_net": 133,
+          "open_cumulative": 1859,
+          "oi_cumulative": 5840
+        },
+        {
+          "time": "13:40",
+          "price": 118.39,
+          "volume": 2146,
+          "oi": 205,
+          "open_net": 61,
+          "open_cumulative": 1920,
+          "oi_cumulative": 6045
+        },
+        {
+          "time": "13:45",
+          "price": 118.4,
+          "volume": 2351,
+          "oi": 204,
+          "open_net": 228,
+          "open_cumulative": 2148,
+          "oi_cumulative": 6249
+        },
+        {
+          "time": "13:50",
+          "price": 118.44,
+          "volume": 2352,
+          "oi": 528,
+          "open_net": 518,
+          "open_cumulative": 2666,
+          "oi_cumulative": 6777
+        },
+        {
+          "time": "13:55",
+          "price": 118.37,
+          "volume": 2649,
+          "oi": -54,
+          "open_net": -90,
+          "open_cumulative": 2576,
+          "oi_cumulative": 6723
+        },
+        {
+          "time": "14:00",
+          "price": 118.37,
+          "volume": 1051,
+          "oi": 59,
+          "open_net": -44,
+          "open_cumulative": 2532,
+          "oi_cumulative": 6782
+        },
+        {
+          "time": "14:05",
+          "price": 118.42,
+          "volume": 1173,
+          "oi": 245,
+          "open_net": 221,
+          "open_cumulative": 2753,
+          "oi_cumulative": 7027
+        },
+        {
+          "time": "14:10",
+          "price": 118.37,
+          "volume": 2097,
+          "oi": 272,
+          "open_net": -149,
+          "open_cumulative": 2604,
+          "oi_cumulative": 7299
+        },
+        {
+          "time": "14:15",
+          "price": 118.31,
+          "volume": 2302,
+          "oi": -33,
+          "open_net": -135,
+          "open_cumulative": 2469,
+          "oi_cumulative": 7266
+        },
+        {
+          "time": "14:20",
+          "price": 118.38,
+          "volume": 2918,
+          "oi": 16,
+          "open_net": 631,
+          "open_cumulative": 3100,
+          "oi_cumulative": 7282
+        },
+        {
+          "time": "14:25",
+          "price": 118.45,
+          "volume": 2910,
+          "oi": 661,
+          "open_net": 307,
+          "open_cumulative": 3407,
+          "oi_cumulative": 7943
+        },
+        {
+          "time": "14:30",
+          "price": 118.44,
+          "volume": 2692,
+          "oi": 469,
+          "open_net": 395,
+          "open_cumulative": 3802,
+          "oi_cumulative": 8412
+        },
+        {
+          "time": "14:35",
+          "price": 118.55,
+          "volume": 5059,
+          "oi": 1345,
+          "open_net": 1710,
+          "open_cumulative": 5512,
+          "oi_cumulative": 9757
+        },
+        {
+          "time": "14:40",
+          "price": 118.65,
+          "volume": 7027,
+          "oi": 2104,
+          "open_net": 1102,
+          "open_cumulative": 6614,
+          "oi_cumulative": 11861
+        },
+        {
+          "time": "14:45",
+          "price": 118.71,
+          "volume": 7438,
+          "oi": 861,
+          "open_net": 830,
+          "open_cumulative": 7444,
+          "oi_cumulative": 12722
+        },
+        {
+          "time": "14:50",
+          "price": 118.64,
+          "volume": 4549,
+          "oi": -198,
+          "open_net": -311,
+          "open_cumulative": 7133,
+          "oi_cumulative": 12524
+        },
+        {
+          "time": "14:55",
+          "price": 118.62,
+          "volume": 2068,
+          "oi": -162,
+          "open_net": -4,
+          "open_cumulative": 7129,
+          "oi_cumulative": 12362
+        },
+        {
+          "time": "15:00",
+          "price": 118.66,
+          "volume": 2918,
+          "oi": 191,
+          "open_net": 427,
+          "open_cumulative": 7556,
+          "oi_cumulative": 12553
+        },
+        {
+          "time": "15:05",
+          "price": 118.64,
+          "volume": 1907,
+          "oi": -144,
+          "open_net": 137,
+          "open_cumulative": 7693,
+          "oi_cumulative": 12409
+        },
+        {
+          "time": "15:10",
+          "price": 118.64,
+          "volume": 1210,
+          "oi": 67,
+          "open_net": 30,
+          "open_cumulative": 7723,
+          "oi_cumulative": 12476
+        },
+        {
+          "time": "15:15",
+          "price": 118.64,
+          "volume": 2191,
+          "oi": -530,
+          "open_net": 342,
+          "open_cumulative": 8065,
+          "oi_cumulative": 11946
+        }
+      ],
+      "segments": [
+        {
+          "name": "早盘",
+          "vol": 64117.0,
+          "oi": 5422.0,
+          "buy": 33253.0,
+          "sell": 30864.0,
+          "bs_ratio": 1.0774040953862105,
+          "px0": 118.14,
+          "px1": 118.29,
+          "多开": 17038.0,
+          "空开": 15403.0,
+          "双开": 1998.0,
+          "多平": 11758.0,
+          "空平": 11261.0,
+          "双平": 1546.0,
+          "多换": 2927.0,
+          "空换": 2186.0,
+          "开仓量": 34439.0,
+          "平仓量": 24565.0,
+          "换手量": 5113.0,
+          "开仓净多": 1635.0,
+          "平仓净多": 497.0
+        },
+        {
+          "name": "午后",
+          "vol": 20200.0,
+          "oi": 1361.0,
+          "buy": 11398.0,
+          "sell": 8802.0,
+          "bs_ratio": 1.2949329697795955,
+          "px0": 118.29,
+          "px1": 118.38,
+          "多开": 5119.0,
+          "空开": 4222.0,
+          "双开": 966.0,
+          "多平": 3637.0,
+          "空平": 4173.0,
+          "双平": 470.0,
+          "多换": 1045.0,
+          "空换": 568.0,
+          "开仓量": 10307.0,
+          "平仓量": 8280.0,
+          "换手量": 1613.0,
+          "开仓净多": 897.0,
+          "平仓净多": -536.0
+        },
+        {
+          "name": "尾盘",
+          "vol": 48460.0,
+          "oi": 5163.0,
+          "buy": 27077.0,
+          "sell": 21383.0,
+          "bs_ratio": 1.2662863022026845,
+          "px0": 118.37,
+          "px1": 118.64,
+          "多开": 15014.0,
+          "空开": 9481.0,
+          "双开": 1910.0,
+          "多平": 9038.0,
+          "空平": 8176.0,
+          "双平": 1145.0,
+          "多换": 2013.0,
+          "空换": 1683.0,
+          "开仓量": 26405.0,
+          "平仓量": 18359.0,
+          "换手量": 3696.0,
+          "开仓净多": 5533.0,
+          "平仓净多": 862.0
+        },
+        {
+          "name": "最后30分钟",
+          "vol": 14961.0,
+          "oi": -691.0,
+          "buy": 7054.0,
+          "sell": 7907.0,
+          "bs_ratio": 0.8921209055267485,
+          "px0": 118.71,
+          "px1": 118.64,
+          "多开": 3107.0,
+          "空开": 2530.0,
+          "双开": 515.0,
+          "多平": 4280.0,
+          "空平": 2475.0,
+          "双平": 611.0,
+          "多换": 859.0,
+          "空换": 584.0,
+          "开仓量": 6152.0,
+          "平仓量": 7366.0,
+          "换手量": 1443.0,
+          "开仓净多": 577.0,
+          "平仓净多": 1805.0
+        }
+      ],
+      "bands": [
+        {
+          "name": "高位带",
+          "lo": 118.54,
+          "hi": 118.74,
+          "vol": 30960.0,
+          "oi": 2681.0,
+          "share": 23.317291398359654
+        },
+        {
+          "name": "中位带",
+          "lo": 118.33,
+          "hi": 118.53,
+          "vol": 65932.0,
+          "oi": 8191.0,
+          "share": 49.656190454672114
+        },
+        {
+          "name": "低位带",
+          "lo": 118.12,
+          "hi": 118.32,
+          "vol": 35885.0,
+          "oi": 1074.0,
+          "share": 27.026518146968225
+        }
+      ],
+      "snapshot_count": 12356,
+      "validation": {
+        "volume": true,
+        "same_contract_oi": true,
+        "close": true
+      },
+      "snapshot_high": 118.74,
+      "daily_high": 118.74
+    },
+    {
+      "date": "2026-12-08",
+      "contract": "TL2703",
+      "summary": {
+        "vol": 79832.0,
+        "oi": -389.0,
+        "buy": 41112.0,
+        "sell": 38720.0,
+        "bs_ratio": 1.0617768595041321,
+        "px0": 118.84,
+        "px1": 118.73,
+        "多开": 16730.0,
+        "空开": 17528.0,
+        "双开": 2256.0,
+        "多平": 15238.0,
+        "空平": 17758.0,
+        "双平": 2940.0,
+        "多换": 3989.0,
+        "空换": 3393.0,
+        "开仓量": 36514.0,
+        "平仓量": 35936.0,
+        "换手量": 7382.0,
+        "开仓净多": -798.0,
+        "平仓净多": -2520.0
+      },
+      "series": [
+        {
+          "time": "09:30",
+          "price": 118.84,
+          "volume": 308,
+          "oi": -97,
+          "open_net": 0,
+          "open_cumulative": 0,
+          "oi_cumulative": -97
+        },
+        {
+          "time": "09:35",
+          "price": 118.82,
+          "volume": 9639,
+          "oi": -428,
+          "open_net": 110,
+          "open_cumulative": 110,
+          "oi_cumulative": -525
+        },
+        {
+          "time": "09:40",
+          "price": 118.85,
+          "volume": 3658,
+          "oi": 531,
+          "open_net": 315,
+          "open_cumulative": 425,
+          "oi_cumulative": 6
+        },
+        {
+          "time": "09:45",
+          "price": 118.8,
+          "volume": 3837,
+          "oi": 134,
+          "open_net": -84,
+          "open_cumulative": 341,
+          "oi_cumulative": 140
+        },
+        {
+          "time": "09:50",
+          "price": 118.79,
+          "volume": 2695,
+          "oi": -121,
+          "open_net": -39,
+          "open_cumulative": 302,
+          "oi_cumulative": 19
+        },
+        {
+          "time": "09:55",
+          "price": 118.79,
+          "volume": 2885,
+          "oi": 38,
+          "open_net": 87,
+          "open_cumulative": 389,
+          "oi_cumulative": 57
+        },
+        {
+          "time": "10:00",
+          "price": 118.76,
+          "volume": 1412,
+          "oi": -96,
+          "open_net": -2,
+          "open_cumulative": 387,
+          "oi_cumulative": -39
+        },
+        {
+          "time": "10:05",
+          "price": 118.75,
+          "volume": 1760,
+          "oi": -32,
+          "open_net": 15,
+          "open_cumulative": 402,
+          "oi_cumulative": -71
+        },
+        {
+          "time": "10:10",
+          "price": 118.75,
+          "volume": 1753,
+          "oi": -123,
+          "open_net": 45,
+          "open_cumulative": 447,
+          "oi_cumulative": -194
+        },
+        {
+          "time": "10:15",
+          "price": 118.78,
+          "volume": 1135,
+          "oi": -37,
+          "open_net": 47,
+          "open_cumulative": 494,
+          "oi_cumulative": -231
+        },
+        {
+          "time": "10:20",
+          "price": 118.81,
+          "volume": 1508,
+          "oi": 57,
+          "open_net": 324,
+          "open_cumulative": 818,
+          "oi_cumulative": -174
+        },
+        {
+          "time": "10:25",
+          "price": 118.83,
+          "volume": 1699,
+          "oi": -183,
+          "open_net": 288,
+          "open_cumulative": 1106,
+          "oi_cumulative": -357
+        },
+        {
+          "time": "10:30",
+          "price": 118.76,
+          "volume": 2141,
+          "oi": 63,
+          "open_net": 85,
+          "open_cumulative": 1191,
+          "oi_cumulative": -294
+        },
+        {
+          "time": "10:35",
+          "price": 118.79,
+          "volume": 1936,
+          "oi": 33,
+          "open_net": 185,
+          "open_cumulative": 1376,
+          "oi_cumulative": -261
+        },
+        {
+          "time": "10:40",
+          "price": 118.76,
+          "volume": 1541,
+          "oi": -54,
+          "open_net": -265,
+          "open_cumulative": 1111,
+          "oi_cumulative": -315
+        },
+        {
+          "time": "10:45",
+          "price": 118.82,
+          "volume": 1716,
+          "oi": 75,
+          "open_net": 114,
+          "open_cumulative": 1225,
+          "oi_cumulative": -240
+        },
+        {
+          "time": "10:50",
+          "price": 118.82,
+          "volume": 1143,
+          "oi": 27,
+          "open_net": -8,
+          "open_cumulative": 1217,
+          "oi_cumulative": -213
+        },
+        {
+          "time": "10:55",
+          "price": 118.79,
+          "volume": 1090,
+          "oi": -12,
+          "open_net": -79,
+          "open_cumulative": 1138,
+          "oi_cumulative": -225
+        },
+        {
+          "time": "11:00",
+          "price": 118.78,
+          "volume": 869,
+          "oi": -75,
+          "open_net": 41,
+          "open_cumulative": 1179,
+          "oi_cumulative": -300
+        },
+        {
+          "time": "11:05",
+          "price": 118.76,
+          "volume": 2034,
+          "oi": -93,
+          "open_net": -265,
+          "open_cumulative": 914,
+          "oi_cumulative": -393
+        },
+        {
+          "time": "11:10",
+          "price": 118.78,
+          "volume": 1564,
+          "oi": 314,
+          "open_net": 139,
+          "open_cumulative": 1053,
+          "oi_cumulative": -79
+        },
+        {
+          "time": "11:15",
+          "price": 118.79,
+          "volume": 1052,
+          "oi": -102,
+          "open_net": -64,
+          "open_cumulative": 989,
+          "oi_cumulative": -181
+        },
+        {
+          "time": "11:20",
+          "price": 118.78,
+          "volume": 982,
+          "oi": -166,
+          "open_net": -83,
+          "open_cumulative": 906,
+          "oi_cumulative": -347
+        },
+        {
+          "time": "11:25",
+          "price": 118.72,
+          "volume": 1377,
+          "oi": -7,
+          "open_net": -168,
+          "open_cumulative": 738,
+          "oi_cumulative": -354
+        },
+        {
+          "time": "11:30",
+          "price": 118.72,
+          "volume": 1848,
+          "oi": -285,
+          "open_net": -183,
+          "open_cumulative": 555,
+          "oi_cumulative": -639
+        },
+        {
+          "time": "13:00",
+          "price": 118.71,
+          "volume": 89,
+          "oi": 41,
+          "open_net": -89,
+          "open_cumulative": 466,
+          "oi_cumulative": -598
+        },
+        {
+          "time": "13:05",
+          "price": 118.76,
+          "volume": 1703,
+          "oi": 40,
+          "open_net": -269,
+          "open_cumulative": 197,
+          "oi_cumulative": -558
+        },
+        {
+          "time": "13:10",
+          "price": 118.75,
+          "volume": 790,
+          "oi": -20,
+          "open_net": -112,
+          "open_cumulative": 85,
+          "oi_cumulative": -578
+        },
+        {
+          "time": "13:15",
+          "price": 118.72,
+          "volume": 878,
+          "oi": 63,
+          "open_net": -140,
+          "open_cumulative": -55,
+          "oi_cumulative": -515
+        },
+        {
+          "time": "13:20",
+          "price": 118.71,
+          "volume": 1284,
+          "oi": 7,
+          "open_net": -44,
+          "open_cumulative": -99,
+          "oi_cumulative": -508
+        },
+        {
+          "time": "13:25",
+          "price": 118.74,
+          "volume": 836,
+          "oi": -13,
+          "open_net": -117,
+          "open_cumulative": -216,
+          "oi_cumulative": -521
+        },
+        {
+          "time": "13:30",
+          "price": 118.75,
+          "volume": 1019,
+          "oi": 61,
+          "open_net": -55,
+          "open_cumulative": -271,
+          "oi_cumulative": -460
+        },
+        {
+          "time": "13:35",
+          "price": 118.7,
+          "volume": 1633,
+          "oi": 148,
+          "open_net": -288,
+          "open_cumulative": -559,
+          "oi_cumulative": -312
+        },
+        {
+          "time": "13:40",
+          "price": 118.72,
+          "volume": 1486,
+          "oi": 126,
+          "open_net": -173,
+          "open_cumulative": -732,
+          "oi_cumulative": -186
+        },
+        {
+          "time": "13:45",
+          "price": 118.7,
+          "volume": 627,
+          "oi": -15,
+          "open_net": -94,
+          "open_cumulative": -826,
+          "oi_cumulative": -201
+        },
+        {
+          "time": "13:50",
+          "price": 118.74,
+          "volume": 821,
+          "oi": -25,
+          "open_net": 121,
+          "open_cumulative": -705,
+          "oi_cumulative": -226
+        },
+        {
+          "time": "13:55",
+          "price": 118.75,
+          "volume": 863,
+          "oi": -2,
+          "open_net": 117,
+          "open_cumulative": -588,
+          "oi_cumulative": -228
+        },
+        {
+          "time": "14:00",
+          "price": 118.74,
+          "volume": 1046,
+          "oi": 95,
+          "open_net": -175,
+          "open_cumulative": -763,
+          "oi_cumulative": -133
+        },
+        {
+          "time": "14:05",
+          "price": 118.76,
+          "volume": 893,
+          "oi": 57,
+          "open_net": 104,
+          "open_cumulative": -659,
+          "oi_cumulative": -76
+        },
+        {
+          "time": "14:10",
+          "price": 118.74,
+          "volume": 933,
+          "oi": -49,
+          "open_net": -1,
+          "open_cumulative": -660,
+          "oi_cumulative": -125
+        },
+        {
+          "time": "14:15",
+          "price": 118.77,
+          "volume": 1332,
+          "oi": 41,
+          "open_net": 158,
+          "open_cumulative": -502,
+          "oi_cumulative": -84
+        },
+        {
+          "time": "14:20",
+          "price": 118.79,
+          "volume": 990,
+          "oi": 115,
+          "open_net": 215,
+          "open_cumulative": -287,
+          "oi_cumulative": 31
+        },
+        {
+          "time": "14:25",
+          "price": 118.78,
+          "volume": 1532,
+          "oi": -66,
+          "open_net": -105,
+          "open_cumulative": -392,
+          "oi_cumulative": -35
+        },
+        {
+          "time": "14:30",
+          "price": 118.78,
+          "volume": 685,
+          "oi": -105,
+          "open_net": 20,
+          "open_cumulative": -372,
+          "oi_cumulative": -140
+        },
+        {
+          "time": "14:35",
+          "price": 118.74,
+          "volume": 914,
+          "oi": -78,
+          "open_net": 89,
+          "open_cumulative": -283,
+          "oi_cumulative": -218
+        },
+        {
+          "time": "14:40",
+          "price": 118.74,
+          "volume": 1903,
+          "oi": -233,
+          "open_net": -238,
+          "open_cumulative": -521,
+          "oi_cumulative": -451
+        },
+        {
+          "time": "14:45",
+          "price": 118.78,
+          "volume": 799,
+          "oi": -174,
+          "open_net": 150,
+          "open_cumulative": -371,
+          "oi_cumulative": -625
+        },
+        {
+          "time": "14:50",
+          "price": 118.77,
+          "volume": 581,
+          "oi": -5,
+          "open_net": -13,
+          "open_cumulative": -384,
+          "oi_cumulative": -630
+        },
+        {
+          "time": "14:55",
+          "price": 118.74,
+          "volume": 1152,
+          "oi": 304,
+          "open_net": -113,
+          "open_cumulative": -497,
+          "oi_cumulative": -326
+        },
+        {
+          "time": "15:00",
+          "price": 118.74,
+          "volume": 477,
+          "oi": -42,
+          "open_net": -13,
+          "open_cumulative": -510,
+          "oi_cumulative": -368
+        },
+        {
+          "time": "15:05",
+          "price": 118.73,
+          "volume": 1015,
+          "oi": -4,
+          "open_net": 34,
+          "open_cumulative": -476,
+          "oi_cumulative": -372
+        },
+        {
+          "time": "15:10",
+          "price": 118.74,
+          "volume": 394,
+          "oi": 28,
+          "open_net": -24,
+          "open_cumulative": -500,
+          "oi_cumulative": -344
+        },
+        {
+          "time": "15:15",
+          "price": 118.73,
+          "volume": 1575,
+          "oi": -45,
+          "open_net": -298,
+          "open_cumulative": -798,
+          "oi_cumulative": -389
+        }
+      ],
+      "segments": [
+        {
+          "name": "早盘",
+          "vol": 51582.0,
+          "oi": -639.0,
+          "buy": 27116.0,
+          "sell": 24466.0,
+          "bs_ratio": 1.1083135780266493,
+          "px0": 118.84,
+          "px1": 118.72,
+          "多开": 11217.0,
+          "空开": 10662.0,
+          "双开": 1165.0,
+          "多平": 10468.0,
+          "空平": 12117.0,
+          "双平": 1693.0,
+          "多换": 2322.0,
+          "空换": 1938.0,
+          "开仓量": 23044.0,
+          "平仓量": 24278.0,
+          "换手量": 4260.0,
+          "开仓净多": 555.0,
+          "平仓净多": -1649.0
+        },
+        {
+          "name": "午后",
+          "vol": 13071.0,
+          "oi": 510.0,
+          "buy": 6042.0,
+          "sell": 7029.0,
+          "bs_ratio": 0.8595817328211695,
+          "px0": 118.71,
+          "px1": 118.75,
+          "多开": 2541.0,
+          "空开": 3859.0,
+          "双开": 388.0,
+          "多平": 2079.0,
+          "空平": 2517.0,
+          "双平": 496.0,
+          "多换": 586.0,
+          "空换": 605.0,
+          "开仓量": 6788.0,
+          "平仓量": 5092.0,
+          "换手量": 1191.0,
+          "开仓净多": -1318.0,
+          "平仓净多": -438.0
+        },
+        {
+          "name": "尾盘",
+          "vol": 15179.0,
+          "oi": -260.0,
+          "buy": 7954.0,
+          "sell": 7225.0,
+          "bs_ratio": 1.1008996539792388,
+          "px0": 118.74,
+          "px1": 118.73,
+          "多开": 2972.0,
+          "空开": 3007.0,
+          "双开": 703.0,
+          "多平": 2691.0,
+          "空平": 3124.0,
+          "双平": 751.0,
+          "多换": 1081.0,
+          "空换": 850.0,
+          "开仓量": 6682.0,
+          "平仓量": 6566.0,
+          "换手量": 1931.0,
+          "开仓净多": -35.0,
+          "平仓净多": -433.0
+        },
+        {
+          "name": "最后30分钟",
+          "vol": 5194.0,
+          "oi": 236.0,
+          "buy": 2720.0,
+          "sell": 2474.0,
+          "bs_ratio": 1.099434114793856,
+          "px0": 118.78,
+          "px1": 118.73,
+          "多开": 776.0,
+          "空开": 1203.0,
+          "双开": 378.0,
+          "多平": 816.0,
+          "空平": 1021.0,
+          "双平": 225.0,
+          "多换": 519.0,
+          "空换": 256.0,
+          "开仓量": 2357.0,
+          "平仓量": 2062.0,
+          "换手量": 775.0,
+          "开仓净多": -427.0,
+          "平仓净多": -205.0
+        }
+      ],
+      "bands": [
+        {
+          "name": "高位带",
+          "lo": 118.83,
+          "hi": 118.9,
+          "vol": 15074.0,
+          "oi": 524.0,
+          "share": 18.882152520292614
+        },
+        {
+          "name": "中位带",
+          "lo": 118.76,
+          "hi": 118.82,
+          "vol": 39686.0,
+          "oi": -127.0,
+          "share": 49.71189497945686
+        },
+        {
+          "name": "低位带",
+          "lo": 118.69,
+          "hi": 118.75,
+          "vol": 25072.0,
+          "oi": -786.0,
+          "share": 31.405952500250528
+        }
+      ],
+      "snapshot_count": 9205,
+      "validation": {
+        "volume": true,
+        "same_contract_oi": true,
+        "close": true
+      },
+      "snapshot_high": 118.9,
+      "daily_high": 118.9
+    },
+    {
+      "date": "2026-12-09",
+      "contract": "TL2703",
+      "summary": {
+        "vol": 82424.0,
+        "oi": 2219.0,
+        "buy": 38582.0,
+        "sell": 43842.0,
+        "bs_ratio": 0.88002372154555,
+        "px0": 118.72,
+        "px1": 118.8,
+        "多开": 17519.0,
+        "空开": 18673.0,
+        "双开": 3173.0,
+        "多平": 17733.0,
+        "空平": 14785.0,
+        "双平": 2590.0,
+        "多换": 3732.0,
+        "空换": 4219.0,
+        "开仓量": 39365.0,
+        "平仓量": 35108.0,
+        "换手量": 7951.0,
+        "开仓净多": -1154.0,
+        "平仓净多": 2948.0
+      },
+      "series": [
+        {
+          "time": "09:30",
+          "price": 118.72,
+          "volume": 163,
+          "oi": 35,
+          "open_net": -95,
+          "open_cumulative": -95,
+          "oi_cumulative": 35
+        },
+        {
+          "time": "09:35",
+          "price": 118.76,
+          "volume": 5699,
+          "oi": 185,
+          "open_net": -283,
+          "open_cumulative": -378,
+          "oi_cumulative": 220
+        },
+        {
+          "time": "09:40",
+          "price": 118.7,
+          "volume": 3074,
+          "oi": 19,
+          "open_net": 1,
+          "open_cumulative": -377,
+          "oi_cumulative": 239
+        },
+        {
+          "time": "09:45",
+          "price": 118.7,
+          "volume": 3289,
+          "oi": 17,
+          "open_net": 194,
+          "open_cumulative": -183,
+          "oi_cumulative": 256
+        },
+        {
+          "time": "09:50",
+          "price": 118.7,
+          "volume": 1661,
+          "oi": 15,
+          "open_net": -37,
+          "open_cumulative": -220,
+          "oi_cumulative": 271
+        },
+        {
+          "time": "09:55",
+          "price": 118.73,
+          "volume": 1848,
+          "oi": -43,
+          "open_net": 203,
+          "open_cumulative": -17,
+          "oi_cumulative": 228
+        },
+        {
+          "time": "10:00",
+          "price": 118.71,
+          "volume": 1173,
+          "oi": 31,
+          "open_net": -28,
+          "open_cumulative": -45,
+          "oi_cumulative": 259
+        },
+        {
+          "time": "10:05",
+          "price": 118.65,
+          "volume": 2555,
+          "oi": 349,
+          "open_net": -327,
+          "open_cumulative": -372,
+          "oi_cumulative": 608
+        },
+        {
+          "time": "10:10",
+          "price": 118.69,
+          "volume": 1799,
+          "oi": 207,
+          "open_net": 177,
+          "open_cumulative": -195,
+          "oi_cumulative": 815
+        },
+        {
+          "time": "10:15",
+          "price": 118.68,
+          "volume": 719,
+          "oi": -18,
+          "open_net": 20,
+          "open_cumulative": -175,
+          "oi_cumulative": 797
+        },
+        {
+          "time": "10:20",
+          "price": 118.67,
+          "volume": 1448,
+          "oi": 155,
+          "open_net": -150,
+          "open_cumulative": -325,
+          "oi_cumulative": 952
+        },
+        {
+          "time": "10:25",
+          "price": 118.63,
+          "volume": 2565,
+          "oi": 255,
+          "open_net": -805,
+          "open_cumulative": -1130,
+          "oi_cumulative": 1207
+        },
+        {
+          "time": "10:30",
+          "price": 118.64,
+          "volume": 2282,
+          "oi": -310,
+          "open_net": -261,
+          "open_cumulative": -1391,
+          "oi_cumulative": 897
+        },
+        {
+          "time": "10:35",
+          "price": 118.7,
+          "volume": 2708,
+          "oi": 332,
+          "open_net": 538,
+          "open_cumulative": -853,
+          "oi_cumulative": 1229
+        },
+        {
+          "time": "10:40",
+          "price": 118.68,
+          "volume": 1377,
+          "oi": 18,
+          "open_net": -171,
+          "open_cumulative": -1024,
+          "oi_cumulative": 1247
+        },
+        {
+          "time": "10:45",
+          "price": 118.67,
+          "volume": 621,
+          "oi": 91,
+          "open_net": 25,
+          "open_cumulative": -999,
+          "oi_cumulative": 1338
+        },
+        {
+          "time": "10:50",
+          "price": 118.67,
+          "volume": 343,
+          "oi": 74,
+          "open_net": 59,
+          "open_cumulative": -940,
+          "oi_cumulative": 1412
+        },
+        {
+          "time": "10:55",
+          "price": 118.66,
+          "volume": 1126,
+          "oi": -68,
+          "open_net": 132,
+          "open_cumulative": -808,
+          "oi_cumulative": 1344
+        },
+        {
+          "time": "11:00",
+          "price": 118.66,
+          "volume": 1249,
+          "oi": 18,
+          "open_net": -368,
+          "open_cumulative": -1176,
+          "oi_cumulative": 1362
+        },
+        {
+          "time": "11:05",
+          "price": 118.68,
+          "volume": 971,
+          "oi": 171,
+          "open_net": 200,
+          "open_cumulative": -976,
+          "oi_cumulative": 1533
+        },
+        {
+          "time": "11:10",
+          "price": 118.65,
+          "volume": 585,
+          "oi": -39,
+          "open_net": -81,
+          "open_cumulative": -1057,
+          "oi_cumulative": 1494
+        },
+        {
+          "time": "11:15",
+          "price": 118.66,
+          "volume": 930,
+          "oi": -116,
+          "open_net": -10,
+          "open_cumulative": -1067,
+          "oi_cumulative": 1378
+        },
+        {
+          "time": "11:20",
+          "price": 118.64,
+          "volume": 397,
+          "oi": -46,
+          "open_net": 28,
+          "open_cumulative": -1039,
+          "oi_cumulative": 1332
+        },
+        {
+          "time": "11:25",
+          "price": 118.66,
+          "volume": 687,
+          "oi": 15,
+          "open_net": 102,
+          "open_cumulative": -937,
+          "oi_cumulative": 1347
+        },
+        {
+          "time": "11:30",
+          "price": 118.64,
+          "volume": 908,
+          "oi": -115,
+          "open_net": -116,
+          "open_cumulative": -1053,
+          "oi_cumulative": 1232
+        },
+        {
+          "time": "13:00",
+          "price": 118.64,
+          "volume": 2,
+          "oi": 0,
+          "open_net": 0,
+          "open_cumulative": -1053,
+          "oi_cumulative": 1232
+        },
+        {
+          "time": "13:05",
+          "price": 118.67,
+          "volume": 1718,
+          "oi": -22,
+          "open_net": -95,
+          "open_cumulative": -1148,
+          "oi_cumulative": 1210
+        },
+        {
+          "time": "13:10",
+          "price": 118.66,
+          "volume": 641,
+          "oi": -38,
+          "open_net": 74,
+          "open_cumulative": -1074,
+          "oi_cumulative": 1172
+        },
+        {
+          "time": "13:15",
+          "price": 118.61,
+          "volume": 2427,
+          "oi": 118,
+          "open_net": -568,
+          "open_cumulative": -1642,
+          "oi_cumulative": 1290
+        },
+        {
+          "time": "13:20",
+          "price": 118.6,
+          "volume": 1342,
+          "oi": 61,
+          "open_net": -120,
+          "open_cumulative": -1762,
+          "oi_cumulative": 1351
+        },
+        {
+          "time": "13:25",
+          "price": 118.58,
+          "volume": 3233,
+          "oi": 184,
+          "open_net": -336,
+          "open_cumulative": -2098,
+          "oi_cumulative": 1535
+        },
+        {
+          "time": "13:30",
+          "price": 118.62,
+          "volume": 1987,
+          "oi": 362,
+          "open_net": 124,
+          "open_cumulative": -1974,
+          "oi_cumulative": 1897
+        },
+        {
+          "time": "13:35",
+          "price": 118.63,
+          "volume": 1300,
+          "oi": -25,
+          "open_net": 53,
+          "open_cumulative": -1921,
+          "oi_cumulative": 1872
+        },
+        {
+          "time": "13:40",
+          "price": 118.63,
+          "volume": 1080,
+          "oi": 91,
+          "open_net": -3,
+          "open_cumulative": -1924,
+          "oi_cumulative": 1963
+        },
+        {
+          "time": "13:45",
+          "price": 118.63,
+          "volume": 661,
+          "oi": 166,
+          "open_net": 191,
+          "open_cumulative": -1733,
+          "oi_cumulative": 2129
+        },
+        {
+          "time": "13:50",
+          "price": 118.69,
+          "volume": 1845,
+          "oi": 92,
+          "open_net": 229,
+          "open_cumulative": -1504,
+          "oi_cumulative": 2221
+        },
+        {
+          "time": "13:55",
+          "price": 118.66,
+          "volume": 1298,
+          "oi": -176,
+          "open_net": -55,
+          "open_cumulative": -1559,
+          "oi_cumulative": 2045
+        },
+        {
+          "time": "14:00",
+          "price": 118.65,
+          "volume": 1051,
+          "oi": -37,
+          "open_net": -226,
+          "open_cumulative": -1785,
+          "oi_cumulative": 2008
+        },
+        {
+          "time": "14:05",
+          "price": 118.65,
+          "volume": 810,
+          "oi": -61,
+          "open_net": 29,
+          "open_cumulative": -1756,
+          "oi_cumulative": 1947
+        },
+        {
+          "time": "14:10",
+          "price": 118.66,
+          "volume": 1374,
+          "oi": 300,
+          "open_net": 129,
+          "open_cumulative": -1627,
+          "oi_cumulative": 2247
+        },
+        {
+          "time": "14:15",
+          "price": 118.67,
+          "volume": 905,
+          "oi": 20,
+          "open_net": -68,
+          "open_cumulative": -1695,
+          "oi_cumulative": 2267
+        },
+        {
+          "time": "14:20",
+          "price": 118.71,
+          "volume": 1379,
+          "oi": 171,
+          "open_net": 293,
+          "open_cumulative": -1402,
+          "oi_cumulative": 2438
+        },
+        {
+          "time": "14:25",
+          "price": 118.77,
+          "volume": 2614,
+          "oi": -146,
+          "open_net": 136,
+          "open_cumulative": -1266,
+          "oi_cumulative": 2292
+        },
+        {
+          "time": "14:30",
+          "price": 118.83,
+          "volume": 2590,
+          "oi": 125,
+          "open_net": 116,
+          "open_cumulative": -1150,
+          "oi_cumulative": 2417
+        },
+        {
+          "time": "14:35",
+          "price": 118.78,
+          "volume": 2490,
+          "oi": 123,
+          "open_net": -369,
+          "open_cumulative": -1519,
+          "oi_cumulative": 2540
+        },
+        {
+          "time": "14:40",
+          "price": 118.76,
+          "volume": 1916,
+          "oi": -501,
+          "open_net": -69,
+          "open_cumulative": -1588,
+          "oi_cumulative": 2039
+        },
+        {
+          "time": "14:45",
+          "price": 118.77,
+          "volume": 1087,
+          "oi": 79,
+          "open_net": 151,
+          "open_cumulative": -1437,
+          "oi_cumulative": 2118
+        },
+        {
+          "time": "14:50",
+          "price": 118.79,
+          "volume": 803,
+          "oi": -152,
+          "open_net": -20,
+          "open_cumulative": -1457,
+          "oi_cumulative": 1966
+        },
+        {
+          "time": "14:55",
+          "price": 118.81,
+          "volume": 1681,
+          "oi": 284,
+          "open_net": 161,
+          "open_cumulative": -1296,
+          "oi_cumulative": 2250
+        },
+        {
+          "time": "15:00",
+          "price": 118.78,
+          "volume": 1176,
+          "oi": 203,
+          "open_net": -221,
+          "open_cumulative": -1517,
+          "oi_cumulative": 2453
+        },
+        {
+          "time": "15:05",
+          "price": 118.79,
+          "volume": 1968,
+          "oi": 95,
+          "open_net": 423,
+          "open_cumulative": -1094,
+          "oi_cumulative": 2548
+        },
+        {
+          "time": "15:10",
+          "price": 118.78,
+          "volume": 1337,
+          "oi": -186,
+          "open_net": -96,
+          "open_cumulative": -1190,
+          "oi_cumulative": 2362
+        },
+        {
+          "time": "15:15",
+          "price": 118.8,
+          "volume": 1532,
+          "oi": -143,
+          "open_net": 36,
+          "open_cumulative": -1154,
+          "oi_cumulative": 2219
+        }
+      ],
+      "segments": [
+        {
+          "name": "早盘",
+          "vol": 40177.0,
+          "oi": 1232.0,
+          "buy": 18062.0,
+          "sell": 22115.0,
+          "bs_ratio": 0.8167307257517522,
+          "px0": 118.72,
+          "px1": 118.64,
+          "多开": 8336.0,
+          "空开": 9389.0,
+          "双开": 1424.0,
+          "多平": 9184.0,
+          "空平": 6796.0,
+          "双平": 1256.0,
+          "多换": 1768.0,
+          "空换": 2024.0,
+          "开仓量": 19149.0,
+          "平仓量": 17236.0,
+          "换手量": 3792.0,
+          "开仓净多": -1053.0,
+          "平仓净多": 2388.0
+        },
+        {
+          "name": "午后",
+          "vol": 18585.0,
+          "oi": 776.0,
+          "buy": 8223.0,
+          "sell": 10362.0,
+          "bs_ratio": 0.7935726693688477,
+          "px0": 118.64,
+          "px1": 118.65,
+          "多开": 3912.0,
+          "空开": 4644.0,
+          "双开": 636.0,
+          "多平": 4005.0,
+          "空平": 3112.0,
+          "双平": 510.0,
+          "多换": 733.0,
+          "空换": 1033.0,
+          "开仓量": 9192.0,
+          "平仓量": 7627.0,
+          "换手量": 1766.0,
+          "开仓净多": -732.0,
+          "平仓净多": 893.0
+        },
+        {
+          "name": "尾盘",
+          "vol": 23662.0,
+          "oi": 211.0,
+          "buy": 12297.0,
+          "sell": 11365.0,
+          "bs_ratio": 1.0820061592608887,
+          "px0": 118.65,
+          "px1": 118.8,
+          "多开": 5271.0,
+          "空开": 4640.0,
+          "双开": 1113.0,
+          "多平": 4544.0,
+          "空平": 4877.0,
+          "双平": 824.0,
+          "多换": 1231.0,
+          "空换": 1162.0,
+          "开仓量": 11024.0,
+          "平仓量": 10245.0,
+          "换手量": 2393.0,
+          "开仓净多": 631.0,
+          "平仓净多": -333.0
+        },
+        {
+          "name": "最后30分钟",
+          "vol": 8497.0,
+          "oi": 101.0,
+          "buy": 4626.0,
+          "sell": 3871.0,
+          "bs_ratio": 1.195040041332989,
+          "px0": 118.76,
+          "px1": 118.8,
+          "多开": 1964.0,
+          "空开": 1681.0,
+          "双开": 544.0,
+          "多平": 1315.0,
+          "空平": 1744.0,
+          "双平": 314.0,
+          "多换": 514.0,
+          "空换": 421.0,
+          "开仓量": 4189.0,
+          "平仓量": 3373.0,
+          "换手量": 935.0,
+          "开仓净多": 283.0,
+          "平仓净多": -429.0
+        }
+      ],
+      "bands": [
+        {
+          "name": "高位带",
+          "lo": 118.75,
+          "hi": 118.84,
+          "vol": 19686.0,
+          "oi": 81.0,
+          "share": 23.88382024653014
+        },
+        {
+          "name": "中位带",
+          "lo": 118.64,
+          "hi": 118.74,
+          "vol": 46220.0,
+          "oi": 1647.0,
+          "share": 56.075900223235955
+        },
+        {
+          "name": "低位带",
+          "lo": 118.54,
+          "hi": 118.63,
+          "vol": 16518.0,
+          "oi": 491.0,
+          "share": 20.040279530233914
+        }
+      ],
+      "snapshot_count": 8804,
+      "validation": {
+        "volume": true,
+        "same_contract_oi": true,
+        "close": true
+      },
+      "snapshot_high": 118.84,
+      "daily_high": 118.84
+    }
+  ],
+  "kind_order": [
+    "多开",
+    "空开",
+    "双开",
+    "多平",
+    "空平",
+    "双平",
+    "多换",
+    "空换"
+  ],
+  "source": "同花顺 iFinD THS_Snapshot",
+  "method": "成交方向和开平性质由快照推导，属于描述性跟踪。净增仓按同一合约前收持仓核对；换月期间不等同于全品种资金流入。"
+}
