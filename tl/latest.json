@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "dominant_contract": "TL2703",
-  "daily_score": 19.1502009307,
-  "daily_roll_trial": 19.0174825602,
-  "minute_score": -10.0740063959,
-  "minute_roll_trial": -12.1208138717,
+  "daily_score": 23.2624942364,
+  "daily_roll_trial": 23.5730012425,
+  "minute_score": -2.7656039113,
+  "minute_roll_trial": -2.8424472047,
   "missing": [
     "CTD基差/净基差/IRR",
-    "12月11日TL2612到期，日成交与日终持仓均为零。当日分钟试算只合计两份仍在交易的合约。"
+    "12月11日 TL2612 到期，日成交和日终持仓均为零。该合约缺少 5 根 60 分钟记录，对应时点的试算仅汇总其余两个合约。"
   ],
-  "report_url": "https://www.fixcmulti.top/tl/20261223/",
+  "report_url": "https://www.fixcmulti.top/tl/20261224/",
   "files": {
-    "brief.txt": "905a1c9aa7984d8876029003ff2acb668a73971a9d8873ae3628201684cfe25e",
-    "daily-outlook.png": "24c63d51891e98f531b30ec62607252c3b6d4fbdea46fe013b03986791a30b48",
-    "daily-signals.png": "f60d85bb3195f384aefc3420a8fffcfeeb31765730944f32a2e1962889bc21a8",
-    "data-status.txt": "89d6cd106968228ab412e042bb81a3c5dd3ddd89add71b4fdcddc2538d1b60ca",
-    "flow-five-days.json": "ae043ae2e805cf0bf2c7236a744047e023a88825310dba461edfc07f940d5c46",
-    "flow.txt": "b383d020736ffe05e0ca56ac8074a83e5961e6d4af12e3d417fb4c9f04937705",
-    "index.html": "a757d4cef86a62d418a1a2eba341af32e97e3a692cb136345611e137e7eec96e",
-    "intraday.html": "7c9c39fed454054bb2a4b2e47a28357eda5dd6ca6e771f4a65114e50872003e3",
-    "overview.png": "3681a8694536a9bc0c785dc1176a30389f7ee3c18dddabcf7ca59bbbb9c157bc",
-    "panorama.html": "caa8ca20c40c0c0448dec45650b7a69f0e13856a97750173c59b7bc6b52f3dc7",
-    "review.html": "5581a18ef06ed0fe759f9d3b0e9588b75c9bac0c1c77d411febc25506c8ee429",
-    "review.txt": "17836f9142292c2e0876c77142bda29b20d01e64e081862ba35268f8c8cafe69",
-    "rollover.txt": "966a5bcd292813cf8543b26fd04330ad9461215cffa78649d300bd13c578648f",
-    "seats.txt": "865697064da22d380e4559dc22632b58c88999e5ef5ea367c026cf6bc26bd904"
+    "brief.txt": "ed5d0b0c4f9f8b662601cdd53059919e4a417b7140e0de208b29c5e3ddc310cd",
+    "daily-outlook.png": "51b0a441749852467176c578b1dad259e4921c3101dc3fa939b59f511a6dd1d0",
+    "daily-signals.png": "c8f70b087d503884dd8cce097cfddc5a01e0545dec6fb1c6e647b48b9738a2e6",
+    "data-status.txt": "508666b13945c639ee228400869f830c97580d7415c337ae77366bfd2df9bde4",
+    "flow-five-days.json": "2911f9766c85ade37189157b62ebe8f8fe785f13506f713caf9e68ff821cb634",
+    "flow.txt": "26c7fbc8190615062aa95cdd7f3cf26e4d096e7da9f8e6d37fb54125e9b4f718",
+    "index.html": "b3005ff59b332df4c77883fdc7f70ca9ac91561fef3f0db26f88fb773c88f45c",
+    "intraday.html": "e63e4d0e87a06b18547af4064c66db5c27402f0cfa3a9dc54424f27cfabbb71d",
+    "overview.png": "be6221a61ff7d97e49683037ca8473dad3d49db72e6bcf20e8b830f071ebd7e5",
+    "panorama.html": "5aadd2d9a555c277c4542afbcce4b488bdb0919bc08ad7bc5d6e5598f9dc292b",
+    "review.html": "4e7a2829b429576411755664b2331d0c9c087d3b25b8c6444335f1edebfbe53d",
+    "review.txt": "41a87da727434bddb1bad3dea735bde0ba6ca452215d623a25947d57be857f3e",
+    "rollover.txt": "ab63b6a18bdcc1070b372c8b621dfdec39ca02a9c5bd800642876c635c515044",
+    "seats.txt": "e1d0aec35a7f56eb13d2f25849cd7282537e5f4669353d693f873faf7472d6a3"
   }
 }
