@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T12:44:37+08:00",
-  "sourceSha256": "55f28f9a4d7c694b7db0019e710402845dd08ee5491485f42e8f0a44b1b79a6c",
+  "generatedAt": "2026-12-30T16:35:40+08:00",
+  "sourceSha256": "ce2f08ebc4b235cd04568bbed45dca14cf357f9b2c5834bb82534cca7f3e6237",
   "dataStartDate": "2021-01-04",
-  "dataEndDate": "2026-12-25",
-  "tradingDays": 1489,
+  "dataEndDate": "2026-12-29",
+  "tradingDays": 1491,
   "counts": {
     "institutions": 8,
     "combos": 44,
@@ -18,13 +18,13 @@
   "pages": [
     {
       "file": "信号扫描_web.html",
-      "bytes": 8978880,
-      "sha256": "88eb7bc40307c9cd482d9179875deacbcc170839e6d7435e0ebb9a3c19975dfa"
+      "bytes": 9001811,
+      "sha256": "ee8c8569b554a6a6e64ffecd6c18463b275857ee8818a528e284dda374a0c47e"
     },
     {
       "file": "信号工作台.html",
-      "bytes": 8599672,
-      "sha256": "39beb0dbd96afa5b5450470d91141ad32580eaf3b7dbbf69d45f678155e0a0d2"
+      "bytes": 8603412,
+      "sha256": "67bb01128c4c0deef91bbff91eba3be975acd242ece046b2de1ca97611fb2b72"
     }
   ],
   "validation": {
